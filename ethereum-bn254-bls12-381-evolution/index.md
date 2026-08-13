@@ -1,139 +1,122 @@
-# Ethereum 中配对友好曲线的演化路径：从 BN254 到 BLS12-381
+# Ethereum 配对曲线接口史：BN254 与 Pectra 后的 BLS12-381
 
 
-> Reading: Ethereum curve history is interface history first.
+> Fact boundary, 2026-08-08. Pectra 已于 2025-05-07 10:05:11 UTC 在 Ethereum 主网激活，EIP-2537 已成为执行层能力。本文讨论上线后的 ABI、gas、subgroup checks 与采用边界。
 
-上一篇已经把 pairing-friendly curves 的数学接口说清了，但 Ethereum 的工程现实从来不只是“知道 pairing 有用”这么简单。真正决定协议能不能落地的，往往不是抽象上的 verifier compression，而是 execution layer 到底暴露了什么接口、这些接口的 gas 怎么定价、以及库和工具链是否能稳定消费这些接口。
-
-所以 Ethereum 中配对友好曲线的演化路径，首先是一段接口史。BN254/alt_bn128 之所以先进入链上主流，不是因为今天回头看它最优雅，而是因为它先被 precompile 暴露成了真实可调用能力。相反，BLS12-381 虽然在安全 margin 和现代生态上形成了明显的 upgrade pressure，但 deployment friction 也更真实，执行层并不会因为“它看起来更好”就自动完成迁移。[^eip196] [^eip197] [^eip2537]
-
-这一篇的重点因此不是“比较两条曲线谁更先进”，而是按时间线回答三件事：为什么 Ethereum adopted BN254/alt_bn128 precompiles early，gas-cost considerations 怎样直接改变 protocol feasibility，以及 BLS12-381 为什么持续构成升级压力却又没有简单替换掉 BN254。文末再把这条时间线压成工程实现对接清单。[^eip1108]
-
-> Quick Note.
-> This article explains why Ethereum adopted BN254/alt_bn128 precompiles early. It also contrasts BN254 and BLS12-381 in security margin, ecosystem maturity, and deployment friction, maps Ethereum precompile history to cryptographic capability changes, relates curve choice to verifier cost and deployability, and ties gas pricing and precompile availability to protocol feasibility.
+Ethereum 的配对曲线历史由三次接口变化组成：Byzantium 加入 BN254 precompiles，Istanbul 通过 EIP-1108 repricing，Pectra 再加入七个 BLS12-381 precompiles。曲线安全性解释升级动机，precompile 地址和成本决定合约能否消费它。
 
 <!--more-->
 
-## 为什么 Ethereum 的曲线演化首先是接口史
+## 时间线与能力变化
 
-如果只站在密码学教科书里看，问题很容易被写成“哪条 pairing-friendly curve 更好”。但在 Ethereum 里，真正更接近一线工程的问题是：EVM 有没有把相关运算暴露成可调用接口？如果没有，那么再漂亮的配对友好曲线也只是 paper design，不是 deployable protocol surface。
+| 阶段 | 规范 | 新能力 | 对协议的直接影响 |
+| --- | --- | --- | --- |
+| Byzantium | EIP-196 | BN254 add `0x06`、mul `0x07` | 合约可低成本做 G1 运算 |
+| Byzantium | EIP-197 | BN254 pairing check `0x08` | Groth16 等 pairing verifier 获得链上接口 |
+| Istanbul | EIP-1108 | BN254 gas repricing | 相同 verifier 的执行成本显著下降 |
+| Dencun | EIP-4844 | KZG point evaluation `0x0a` | 为 blob/KZG 特定 opening 提供固定接口 |
+| Pectra | EIP-2537 | BLS12-381 `0x0b`--`0x11` | 合约可调用通用 G1/G2、MSM、pairing 和 map-to-curve 运算 |
 
-这就是为什么 execution layer availability 必须比抽象优雅先进入讨论。对链上 verifier 来说，pairing 不是“最好有”，而是“没有接口就根本做不了”。而一旦接口真的存在，gas pricing 和 precompile availability 就会直接决定哪类证明系统、哪类 verifier 和哪类 curve choice 变得可行。
+EIP-4844 的 `0x0a` 与 EIP-2537 的七个地址职责不同。前者验证一个带 versioned hash 的 KZG evaluation claim；后者提供通用 BLS12-381 arithmetic。应用不能把二者互换。
 
-This article ties gas pricing and precompile availability to protocol feasibility.
+## BN254：可部署性如何形成路径依赖
 
-## BN254 / alt_bn128 为什么先落地
+EIP-196 规定 32-byte big-endian field elements、`(x,y)` 点编码和 infinity `(0,0)`。EIP-197 的 pairing 输入按每对 192 bytes 解析，并对 G2 做 subgroup-order 检查。[^eip196] [^eip197]
 
-### EIP-196 与 EIP-197
+初始 gas 与 EIP-1108 后 gas 如下：
 
-Ethereum 早期给 pairing-friendly curve 打开的入口，是 `alt_bn128 precompiles`。EIP-196 提供了椭圆曲线加法和标量乘预编译，EIP-197 则把 pairing check 也带进了执行层。到这里，链上合约第一次拥有了一个现实意义上的 pairing verifier surface。[^eip196] [^eip197]
+| BN254 operation | Address | 初始 gas | EIP-1108 后 |
+| --- | --- | ---: | ---: |
+| ECADD | `0x06` | 500 | 150 |
+| ECMUL | `0x07` | 40,000 | 6,000 |
+| pairing, \(k\) pairs | `0x08` | \(80{,}000k+100{,}000\) | \(34{,}000k+45{,}000\) |
 
-从 capability 角度看，这一步的变化很具体：
+repricing 改变了 verifier 的可行成本，没有改变曲线、proof system 或既有合约。BN254 随后形成路径依赖：verifying keys、proving stacks、Solidity wrappers 和审计经验都围绕这些地址积累。[^eip1108]
 
-- 没有 precompile 之前，链上几乎不可能承受 pairing 运算
-- 有了 add / mul / pairing check 之后，证明系统的 verifier 才具备进入合约的机会
+EIP-2537 的动机把 BN254 precompile 的安全级别概括为约 80 bits，将 BLS12-381 定位为 120+ bits。这个数字是协议升级动机中的工程判断；具体安全估计仍受攻击模型和实现影响。[^eip2537]
 
-This section maps Ethereum precompile history to cryptographic capability changes.
+## Pectra 后的 BLS12-381 能力表
 
-### 为什么链上 verifier 因此变得可行
+Pectra 公告将 EIP-2537 列为主网升级内容，并给出 epoch 364032 的激活时间。七个 precompiles 为：[^pectra]
 
-对 zk verifier 来说，问题从来不是“pairing 在数学上能不能定义”，而是“pairing equation 能不能在智能合约里以可承受成本被执行”。当 EIP-196 和 EIP-197 把 BN254/alt_bn128 相关操作标准化为 precompile 之后，早期链上 verifier 的 deployability 才真正成立。
+| Address | Operation | 固定或基础 gas |
+| --- | --- | ---: |
+| `0x0b` | G1 addition | 375 |
+| `0x0c` | G1 MSM | \(12{,}000k\cdot d_1(k)/1000\) |
+| `0x0d` | G2 addition | 600 |
+| `0x0e` | G2 MSM | \(22{,}500k\cdot d_2(k)/1000\) |
+| `0x0f` | pairing check, \(k\) pairs | \(32{,}600k+37{,}700\) |
+| `0x10` | Fp to G1 | 5,500 |
+| `0x11` | Fp2 to G2 | 23,800 |
 
-换句话说，Ethereum adopted BN254/alt_bn128 precompiles early 不是因为它预言了未来几十年的最优曲线，而是因为当时 execution-layer capability 需要一个现实可用、实现边界相对清楚的 pairing-friendly interface，而 BN254 先被做成了这个接口。
+\(d_1,d_2\) 是 EIP-2537 对 MSM 数量给出的折扣表，\(k>128\) 时使用 capped discount。表中的单点 multiplication 费用来自 MSM 在 \(k=1\) 的情形；规范没有设置独立 MUL 地址。
 
-## EIP-1108：gas repricing 如何改变协议现实
+### ABI 与 Encoding
 
-### 为什么 gas 调整会改变 verifier choice
+EIP-2537 使用未压缩、32-byte aligned 的大端编码：
 
-很多工程讨论会把 gas repricing 写成“参数微调”，但对密码学协议来说，它常常不是次要变量。EIP-1108 下调了 alt_bn128 precompiles 的 gas 成本，这意味着同一种 verifier 结构，在 repricing 前后会呈现完全不同的部署吸引力。[^eip1108]
+| 对象 | 编码长度 |
+| --- | ---: |
+| Fp element | 64 bytes，最高 16 bytes 必须为零 |
+| Fp2 element | 128 bytes，`c0 || c1` |
+| G1 point | 128 bytes，`x || y` |
+| G2 point | 256 bytes，`x || y` over Fp2 |
+| scalar | 32 bytes |
+| pairing pair | 384 bytes，G1 128 + G2 256 |
 
-`gas-cost considerations` 在这里不是附注，而是协议 feasibility 的一部分。链上 verifier 需要的不是“理论上能算”，而是“在用户和应用能接受的成本窗口里算”。
+G1 MSM 每项是 160 bytes，G2 MSM 每项是 288 bytes。infinity 分别编码为 128 或 256 个零字节。field element 必须严格小于 modulus；32-byte MSM scalar 则不要求小于或等于 subgroup order。无效长度、坐标或群元素导致 error，并烧掉调用提供的全部 gas。
 
-### verifier cost 与 deployability 的直接关系
+### Subgroup Checks 的不对称
 
-This section relates curve choice to verifier cost and deployability.
+ABI 的安全边界不能概括成“precompile 会检查点”：
 
-更直接地看，curve choice 在 Ethereum 里总是和 verifier cost 绑定出现。因为链上协议实际消费的不是“曲线名字”，而是：
+- G1/G2 addition 检查编码和曲线成员，不执行 subgroup check；
+- G1/G2 MSM 必须执行 subgroup check；
+- pairing 输入的 G1 与 G2 点都必须位于阶为 \(q\) 的 subgroup；
+- map-to-curve 接收 field element 并输出 subgroup point，但不负责任意 bytes 到 field 的 hash-to-field 步骤。
 
-- 某条曲线对应的 precompile 是否存在
-- 这些 precompile 的 gas 价格是否让 verifier 可承受
-- 开发者和 prover 是否愿意围绕这一成本结构组织协议
+调用方要按协议数据来源决定 subgroup validation 放在哪一层。把未经验证的 addition 结果当作已验证公钥，会扩大 wrong-subgroup 风险面；坐标不在曲线上的输入仍会被 precompile 拒绝。
 
-一旦把这三个条件放回去，就会发现 EIP-1108 实际上是在重新定义“哪些 zk verifier 是可部署的”。
+## 上线不等于自动迁移
 
-## BLS12-381 为什么形成升级压力
+EIP-2537 消除了通用 BLS12-381 execution precompile 的缺口，同时保留四类 adoption cost：
 
-### security margin 与 ecosystem maturity
+1. 已部署 BN254 verifier 的地址、verifying key 与 proof format 不会改变；
+2. Solidity wrappers 和上层协议必须采用新 ABI，并处理未压缩点编码；
+3. 不同操作的 subgroup 职责不同，安全审计需要按调用路径重做；
+4. BLS、KZG 或其他 pairing 协议仍需自己的 domain separation、message binding、SRS 或 proof rules。
 
-随着协议栈继续前进，BN254 的现实短板逐渐变得更明显。这里不必把它写成危言耸听，但有两个判断很难绕开：
+因此，Pectra 后的工程问题从“有没有 BLS12-381 precompile”转为“哪个协议值得迁移、迁移后用哪个地址、谁负责输入验证，以及 gas 是否优于现有路径”。
 
-- BN254 的安全 margin 相比现代预期更紧
-- 围绕 BLS signatures、现代 pairing 库和新一代协议接口，`BLS12-381 upgrade pressure` 持续增加
+## 与 EIP-4844 的边界
 
-这就是为什么 BLS12-381 在工程讨论里反复出现。它并不只是“另一条 pairing-friendly curve”，而是一个在现代安全边界、生态工具链和协议复用上更有吸引力的目标。
+EIP-4844 在 Pectra 之前已经通过 `0x0a` 暴露 point-evaluation precompile，固定消耗 50,000 gas。它接收 192 bytes：versioned hash、\(z\)、\(y\)、48-byte commitment 和 48-byte proof，并同时检查 hash binding 与 KZG opening。[^eip4844]
 
-This section contrasts BN254 and BLS12-381 in security margin, ecosystem maturity, and deployment friction.
+通用 EIP-2537 pairing 可以构造更多 BLS12-381 协议，却不取代 blob transaction 的 consensus validation、sidecars、versioned hashes 或 `0x0a` 接口。下一篇只展开这条 KZG/blob 专用工作流。
 
-### EIP-2537 与 deployment friction
+## 审计清单
 
-但升级压力不等于自动落地。EIP-2537 试图把 BLS12-381 运算也暴露成 precompile，正说明生态已经感受到执行层的接口缺口。与此同时，这也暴露了 deployment friction 的现实：增加新的 precompile、修改客户端实现、统一测试向量、处理 serialization 与 subgroup checks，都不是一句“换曲线”能解决的。[^eip2537]
+- 用网络 fork/chain configuration 确认 EIP-2537 已激活，避免把测试网或旧客户端状态当主网能力；
+- 核对地址与输入长度，特别是 `0x0a`、`0x0f` 和 G1/G2 MSM 的差异；
+- 对 64-byte Fp 编码检查最高 16 bytes 与 modulus；
+- 明确 addition 之后的 subgroup validation 责任；
+- 按 EIP 的 floor-length gas 规则和 error path 测试 malformed inputs；
+- 将 curve precompile 验证与 BLS/KZG 上层协议验证分开审计。
 
-所以 BLS12-381 的故事更像这样：
+## Summary
 
-- 数学和安全性层面，它给出更强的现代吸引力
-- 协议和生态层面，它和 BLS 聚合签名、KZG 等接口天然对接
-- 执行层层面，它仍然受到 precompile adoption 和兼容性路径的制约
+- BN254 的历史优势来自 Byzantium precompiles 与 EIP-1108 repricing。
+- Pectra 已把 EIP-2537 的 BLS12-381 通用运算带入主网执行层。
+- BLS12-381 ABI 使用未压缩大端编码，addition 与 MSM/pairing 的 subgroup 责任不同。
+- `0x0a` 是 EIP-4844 专用 point-evaluation；`0x0b`--`0x11` 是 EIP-2537 通用曲线运算。
+- 新接口上线后，迁移仍取决于 proof format、合约、库、gas 与协议安全边界。
 
-这也是为什么“BN254 已经过时，所以很快会被完全替代”这种说法在工程上太粗糙。
+## References
 
-## 一张工程对照表
-
-把 BN254 和 BLS12-381 压成一张 Ethereum 语境下的表，会更容易扫读。
-
-| 维度 | BN254 / alt_bn128 | BLS12-381 |
-| --- | --- | --- |
-| 历史角色 | 早期链上 zk verifier 的现实入口 | 现代 pairing 生态与新协议的升级目标 |
-| 执行层可用性 | 已有 `alt_bn128 precompiles` | 需要额外 precompile / client support |
-| gas 现实 | EIP-1108 后更可部署 | 执行层缺口让 deployability 更复杂 |
-| 安全与生态 | 历史包袱更重，安全 margin 偏紧 | 现代库、现代协议和更强安全预期 |
-| 工程压力 | 已部署、已消费、难以轻易抛弃 | upgrade pressure 强，但 deployment friction 也强 |
-
-这张表真正想说的是：Ethereum 中的曲线演化从来不是线性替代，而是历史可用性和现代压力长期并存。
-
-## 工程实现对接
-
-### precompile boundary 与 library support
-
-现实部署里最容易踩坑的，通常不是“理论上理解了 BN254 和 BLS12-381 的差异”，而是没有把 precompile boundary 和 userland library boundary 分开。
-
-工程上至少要问：
-
-- 协议运行在哪一层，execution 还是 consensus
-- verifier 依赖的 curve operation 是走 precompile 还是走用户态库
-- library 是否对 subgroup checks、serialization 和 invalid input 做了明确边界
-
-这些边界不清，curve choice 很容易在实现阶段变成 deployability 问题。
-
-### serialization、subgroup checks 与 protocol integration
-
-pairing-friendly curves 进入协议后，serialization 和 subgroup checks 永远不是收尾工作，而是第一层 integration boundary。尤其当系统一部分运行在链上、一部分运行在 prover 或 off-chain service 里时，编码规则和 subgroup discipline 是否一致，直接决定 protocol integration 是否可靠。
-
-这也是为什么 deployment friction 不该只理解成“还没上链”。更准确的说法是：它包含了客户端支持、测试向量、编码约束、gas 成本、接口一致性和运维成熟度。
-
-### 为 KZG / EIP-4844 做 handoff
-
-到这里，第 5 篇真正做完的事只有一件：把 Ethereum pairing curve story 从“曲线优劣比较”收束成“execution-layer capability、gas pricing 和 deployment surface 的历史”。下一篇进入 KZG / EIP-4844 时，主线会继续收缩到更具体的问题：为什么 modern Ethereum data availability commitments 会自然落到 BLS12-381，以及 trusted setup 怎样重新回到协议主轴。
-
-## 总结
-
-Ethereum 中配对友好曲线的演化路径，本质上是 capability、cost 和 deployment surface 的共同演化。BN254 先落地，是因为它先被 execution layer 做成了真实接口；BLS12-381 形成升级压力，是因为现代协议、安全 margin 和生态成熟度都在把系统往那个方向推。
-
-因此这一篇最想固定下来的判断线是：在 Ethereum 里，curve choice 从来不是抽象偏好，而是 precompile availability、gas-cost considerations、library maturity 和 protocol demand 的交叉结果。
-
-下一篇进入 KZG / EIP-4844 时，这条线会更具体：pairing-friendly curve 不再只是 verifier 友好，而是直接变成数据可用性承诺工作流的一部分。
-
-[^eip196]: EIP-196, *Precompiled contracts for addition and scalar multiplication on the alt_bn128 curve*.
-[^eip197]: EIP-197, *Precompiled contracts for optimal ate pairing check on the alt_bn128 curve*.
-[^eip1108]: EIP-1108, *Reduce alt_bn128 precompile gas costs*.
-[^eip2537]: EIP-2537, *Precompile for BLS12-381 curve operations*.
+[^eip196]: *EIP-196: Precompiled contracts for addition and scalar multiplication on alt_bn128*, <https://eips.ethereum.org/EIPS/eip-196>.
+[^eip197]: *EIP-197: Precompiled contracts for optimal ate pairing check on alt_bn128*, <https://eips.ethereum.org/EIPS/eip-197>.
+[^eip1108]: *EIP-1108: Reduce alt_bn128 precompile gas costs*, <https://eips.ethereum.org/EIPS/eip-1108>.
+[^eip2537]: *EIP-2537: Precompile for BLS12-381 curve operations*, <https://eips.ethereum.org/EIPS/eip-2537>.
+[^eip4844]: *EIP-4844: Shard Blob Transactions*, <https://eips.ethereum.org/EIPS/eip-4844>.
+[^pectra]: Ethereum Foundation, *Pectra Mainnet Announcement*, <https://blog.ethereum.org/2025/04/23/pectra-mainnet>.
 

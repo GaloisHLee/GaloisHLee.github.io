@@ -1,196 +1,159 @@
-# Pairing-Friendly Curves 的数学结构与协议动机
+# Pairing-Friendly Curves：双线性接口与 BLS 聚合边界
 
 
-> Reading: pairing is a verifier interface, not a prestige upgrade.
+> Scope. 本文负责 pairing properties 与 BLS aggregate-signature security。Groth16 pairing equation 已由第 6 篇展开，KZG opening 与 blob workflow 留给第 16 篇。
 
-前 3 篇已经把 ECC 子系列的前半段压实了：Web3 为什么不会只用一条曲线，账户层为什么长期停在 secp256k1，以及 signer-side 风险如何从 ECDLP 走向 nonce leakage。到这里，新的问题自然出现：既然账户层不需要 pairing，为什么 BLS signatures、SNARK verifier 和 KZG 却总会把 pairing-friendly curves 拉进来？
-
-关键不在“这类曲线更先进”，而在“这类协议的 verifier 从一开始就需要另一种代数接口”。普通离散对数群擅长表达签名关系；pairing-friendly setting 则擅长把分散在多个群元素、多个约束甚至多个消息上的关系压缩成少数几个 pairing checks。也就是说，这里发生的不是曲线选型审美，而是 protocol verification compression。[^bls] [^kzg]
-
-所以这一篇不会把 pairing 写成完整教材。更有用的顺序是：先定义最小 bilinear map properties，再给出一个 minimal pairing equation pattern，随后分别说明 BLS signatures、SNARK verifier intuition 和 KZG opening verification 为什么会消费同一类接口。最后再把这些数学对象压成工程实现对接边界。 
-
-> Quick Note.
-> This article defines the minimal bilinear map properties needed for protocol use. It also explains why pairings enable aggregate signature verification and polynomial opening verification, gives the minimal pairing equation pattern, and shows the mapping from bilinearity to protocol verification compression. It deliberately avoids expanding into full Miller-loop or final-exponentiation implementation details.
+pairing-friendly curve 为协议提供两个源群和一个目标群。双线性可以压缩验证关系，也会把 point validation、subgroup、hash-to-curve 和 rogue-key 防护带进 verifier boundary。
 
 <!--more-->
 
-## 为什么某些协议一开始就需要 pairing
+## 最小 Pairing 接口
 
-先把前 3 篇的结论拿回来。对账户签名、交易签名或普通公钥关系，verifier 要检查的通常只是：
-
-\[
-sG \stackrel{?}= R + eP
-\]
-
-或者 ECDSA 那种等价的标量关系。这里的对象仍然是单一群里的标量乘法和点加法。ordinary elliptic-curve groups 已经足够，不需要 pairing。
-
-但有些协议要做的是另一件事：它们希望把原本分散的多个关系压成紧凑验证。这种压缩不只是“少做几次乘法”，而是把验证目标改写到一个新的目标群里，让多个输入关系在双线性映射下发生对齐。此时，普通离散对数群接口就不够了。
-
-更直接地说，this is why pairings enable aggregate signature verification and polynomial opening verification. 协议不是先选择了一条很炫的曲线，再去找应用；而是 verifier 想要一个能够把高维关系压缩成少数检查的接口，结果自然落到了 pairing-friendly curves。
-
-## Formal Definition：最小 bilinear map properties
-
-### 群对象与映射
-
-设 \(G_1\)、\(G_2\)、\(G_T\) 是阶为素数 \(r\) 的群。pairing 的最小对象定义是一个映射
+设 \(G_1,G_2,G_T\) 为阶为素数 \(r\) 的循环群，协议使用可高效计算的映射
 
 \[
-e: G_1 \times G_2 \rightarrow G_T.
+e:G_1\times G_2\longrightarrow G_T.
 \]
 
-如果只从协议实现角度出发，这已经是第一步分叉：输入不再是“同一个群里的两个点”，而是两个源群中的元素，输出落到另一个目标群。
-
-### `bilinearity`、non-degeneracy 与 computability
-
-This section defines the minimal bilinear map properties needed for protocol use.
-
-协议层真正关心的最小性质通常只有三条。
-
-第一条是 bilinearity。对任意 \(P \in G_1\)、\(Q \in G_2\) 和标量 \(a,b \in \mathbb{F}_r\)，有
+它满足双线性
 
 \[
-e(aP, bQ) = e(P, Q)^{ab}.
+e(aP,bQ)=e(P,Q)^{ab},
 \]
 
-第二条是 non-degeneracy，也就是 pairing 不是把所有输入都压成单位元。存在某些 \(P,Q\) 使得
+以及 non-degeneracy：对生成元 \(P,Q\)，\(e(P,Q)\ne1\)。目标群乘法让 verifier 合并多项源群关系：
 
 \[
-e(P,Q) \neq 1.
+\prod_{i=1}^{k}e(P_i,Q_i)=1_{G_T}.
 \]
 
-第三条是 efficient computability。协议当然还要求这个映射是可计算的，否则双线性只停在抽象定义里，没有 verifier 价值。
+“少数 pairing checks”仍可能包含多个 Miller loops、final exponentiation 和昂贵输入验证。compression 描述 proof/verifier interface，不等同于低执行成本。
 
-把这三条放一起看，真正重要的是：pairing 允许 verifier 在目标群里看到源群标量关系的乘法结构。这就是双线性映射成为协议工具，而不是纯数学装饰的原因。
+## BLS 单签名方程
 
-## 从双线性到 verifier compression
-
-### minimal pairing equation pattern
-
-This section gives the minimal pairing equation pattern.
-
-很多协议最后都会收束到同一种形状：
+以下采用 signature in G1、public key in G2 的记号。私钥 \(x\in\mathbb F_r^*\)，公钥与签名为
 
 \[
-e(P_1, Q_1)\cdot e(P_2, Q_2)\cdots e(P_k, Q_k) \stackrel{?}= 1_{G_T}.
+X=xG_2,
+\qquad
+\sigma=xH(m),
 \]
 
-或者等价地，把若干项移到等式两边：
+其中 \(H\) 是指定 ciphersuite 的 hash-to-curve。verifier 检查
 
 \[
-e(A, B) \stackrel{?}= e(C, D).
+e(\sigma,G_2)=e(H(m),X).
 \]
 
-这两个式子的重要性不在于它们“长得统一”，而在于大量不同来源的约束最终都能被搬到目标群里比较。verifier 不再逐条重做所有底层关系，而是检查一个被压缩后的 pairing product relation。
-
-### 为什么双线性可以压缩验证关系
-
-This section explains the mapping from bilinearity to protocol verification compression.
-
-双线性的核心收益，在于标量关系可以被带进目标群指数上。如果协议原本需要验证很多条“这个标量乘积、那个多项式商、那组签名公钥关系”是否同时成立，那么 pairing 允许这些关系先在源群中被编码，再在目标群中被合并。
-
-这就是 verifier compression 的直觉版本：
-
-- 协议先把原始关系编码到群元素中
-- 双线性把多个源群关系搬运到目标群乘法里
-- verifier 只需要检查少数几个 pairing equation
-
-这并不意味着 pairing 免费。它只是把“很多普通关系”换成“少数昂贵但结构更强的关系”。为什么这仍然值得做，取决于协议是更在乎 prover 端结构，还是更在乎 verifier 端紧凑性。
-
-## BLS signatures、SNARK verifier 与 KZG 的三种消费方式
-
-### `BLS signatures`
-
-`BLS signatures` 是 pairing-friendly curves 最直接的协议例子之一。设私钥为 \(x\)，公钥为 \(X=g_2^x\)，消息映射到群元素 \(H(m)\in G_1\)，签名为
+双线性给出 completeness：
 
 \[
-\sigma = H(m)^x.
+e(xH(m),G_2)=e(H(m),xG_2).
 \]
 
-验证关系写成
+这条方程只说明正确签名会通过。完整验证还要检查公钥和签名编码、non-identity、curve membership、subgroup membership，以及 hash-to-curve ciphersuite 和 DST。
+
+## 聚合签名与 Rogue-Key Attack
+
+对 \(n\) 份签名，aggregate signature 为
 
 \[
-e(\sigma, g_2) \stackrel{?}= e(H(m), X).
+\sigma_{\mathrm{agg}}=\sum_{i=1}^{n}\sigma_i.
 \]
 
-一旦进入聚合语境，多个签名和多个公钥仍然可以被压成少数 pairing checks。这里真正被消费的是 pairing 的 bilinearity，而不是“某条曲线更适合签名”这种笼统说法。
-
-### `SNARK verifier intuition`
-
-`SNARK verifier intuition` 不要求本文把 Groth16 或别的 pairing-based SNARK 全推一遍。更有用的直觉是：证明系统把原本高维、跨多项式、跨约束系统的关系编码进若干群元素，最后 verifier 只需要检查一个 pairing product equation 是否成立。
-
-也就是说，SNARK verifier 之所以喜欢 pairing，不是因为 pairing 本身神秘，而是因为它能把“很多约束同时成立”压缩成“少数群关系在目标群里对齐”。这和账户层签名完全不是一个接口层次。
-
-### KZG opening verification
-
-KZG 更能把 pairing-friendly setting 的必要性说清。设 commitment 为 \(C\)，声称多项式在点 \(z\) 处取值 \(y\)，proof 为 \(\pi\)。当 prover 使用商多项式
+若消息彼此不同，可以检查
 
 \[
-q(X)=\frac{f(X)-y}{X-z}
+e(\sigma_{\mathrm{agg}},G_2)
+=\prod_{i=1}^{n}e(H(m_i),X_i).
 \]
 
-构造 opening proof 时，verifier 最终要检查的可以压成
+同消息快速聚合常把公钥也相加：
 
 \[
-e(C / g_1^y, g_2) \stackrel{?}= e(\pi, g_2^{\tau-z}).
+e(\sigma_{\mathrm{agg}},G_2)
+=e(H(m),\sum_iX_i).
 \]
 
-这里已经不是普通离散对数群上的“签名正确性”，而是 polynomial opening verification 被压成 pairing equation。于是 pairing-friendly curves 成为协议接口的一部分，而不是实现选配。
+第二个等式在开放注册环境中面临 rogue-key attack。攻击者看到诚实公钥 \(X_1\) 后，可以选择与它相关的公钥，例如 \(X_2=x_2G_2-X_1\)，使 aggregate key 等于 \(x_2G_2\)。攻击者随后只用 \(x_2\) 生成一份签名，却让等式看起来包含两个参与者。
 
-## 一张协议职责表
+pairing equation 无法识别“公钥是否由独立 secret key 产生”。注册与消息规则必须补上这层语义。
 
-如果把三类协议并排写，会更容易看清 pairing-friendly curves 的角色。
+## 三种标准化防护路径
 
-| 协议 | verifier 想检查什么 | pairing 在做什么 | 为什么普通群不够 |
-| --- | --- | --- | --- |
-| BLS signatures | 签名与公钥、消息的一致性 | 把签名关系搬到目标群里比较 | 需要紧凑聚合验证 |
-| SNARK verifier | 多项式/约束系统编码后的证明关系 | 压缩很多约束为 pairing product checks | verifier 需要高密度压缩 |
-| KZG | opening claim 是否与 commitment 一致 | 把商多项式关系压成双线性检查 | opening verification 天然依赖 pairing |
+截至 2026-08-08，CFRG 的 BLS Signatures 最新可见版本仍是 2025-11 的 Internet-Draft 06，尚未成为 RFC。它区分三种 scheme；实现应固定其中一种，不能混合 API。[^bls-draft]
 
-这张表背后的共同点只有一个：protocol motivation 不是“想用更新的曲线”，而是“想要一个能压 verifier 的双线性接口”。
+### Basic Scheme：消息必须 Distinct
 
-## 工程实现对接
+Basic aggregate verification 要求所有 \(m_i\) 彼此不同。distinct-message 条件阻止攻击者把上面的 same-message rogue-key 构造直接套入聚合验证。调用方必须实际检查 distinctness，不能只依赖上层“通常不会重复”。
 
-### subgroup checks 与 serialization
+### Message Augmentation：把公钥绑定进消息
 
-pairing-friendly curves 真正进入工程世界后，第一层会出问题的通常不是 bilinearity 定义本身，而是输入边界：
+augmentation scheme 签名
 
-- 点是否在正确子群里
-- serialization / deserialization 是否严格
-- cofactor clearing 是否在正确位置发生
-- API 是否允许上层错误混用 G1、G2 和 GT 对象
+\[
+m_i'=\mathsf{PK}_i\,\|\,m_i.
+\]
 
-这些问题看起来像“实现细节”，但实际上直接决定 pairing verifier 是否在错误对象上工作。
+即使应用消息相同，不同公钥也会导出不同的 hash-to-curve 输入。serialization 必须 canonical；同一公钥的不同字节表示会破坏跨实现一致性。
 
-### curve library、precompile 与 deployment surface
+### Proof of Possession：注册后做 Same-Message Fast Aggregate
 
-在真实 Web3 系统里，curve library 和 deployment surface 也会反向塑造协议可用性：
+PoP scheme 要求每个 public key 随注册提供 proof of possession，并强制执行 `PopVerify`。通过 PoP 的 key 才能进入 same-message `FastAggregateVerify`。
 
-- 链上有没有相关 precompile
-- 共识层和执行层是否消费同一套曲线接口
-- library 是否对 subgroup checks、serialization 和 constant-time 做了明确边界
+PoP 使用独立的 ciphersuite/DST 和规定的 public-key encoding，证明注册者知道对应 secret key；对业务消息的普通签名不能替代它。缓存 PoP 结果时要绑定 key bytes、scheme ID、ciphersuite version 与验证策略。
 
-这也是下一篇要继续进入 BN254 和 BLS12-381 演化路径的原因。协议上需要 pairing，不等于系统里已经有可部署、可维护、可审计的 pairing surface。
+## Input Validation 是验证方程的一部分
 
-### 本文故意不展开什么
+### Public Key 与 Signature Validation
 
-This article avoids expanding into full Miller-loop or final-exponentiation implementation details.
+`KeyValidate` 至少要求 public key：
 
-原因很简单：这一篇的目标是固定 pairing-friendly curves 的协议动机，而不是写一本 pairing 算法教程。到这个阶段，读者需要先搞清：
+- 解码为曲线上的点；
+- 位于正确的 prime-order subgroup；
+- 点不等于 identity。
 
-- bilinearity 为什么能压 verifier
-- 为什么 BLS、SNARK verifier 和 KZG 会共用这一类接口
-- 为什么 pairing-friendly curves 不是普通曲线的升级版
+signature 与 PoP proof 也要按各自规范执行 group validation。跳过 subgroup checks 可能让小阶分量进入 pairing product；接受 identity public key 会对应零 secret key，并产生协议未预期的等价行为。
 
-在此之前直接冲进 Miller loop 或 final exponentiation，会把“为什么需要它”这条主线打散。
+### Hash-to-Curve 与 Domain Separation
 
-## 总结
+RFC 9380 要求每个 hash-to-curve 实例使用非空 DST，并建议包含应用、版本和 ciphersuite 标识。BLS Basic、Augmentation、PoP signature 和 PoP proof 使用不同的 tags。[^rfc9380]
 
-pairing-friendly curves 不是更先进的普通曲线，而是另一类协议接口的代数舞台。只要协议要验证的还是普通签名关系，普通离散对数群就够了；一旦 verifier 想要把分散的关系压缩成少数检查，pairing 就会自然进入系统设计。
+EIP-2537 的 Fp/Fp2 mapping precompiles 接收 field element 并输出 subgroup point。上层 BLS 实现仍要按 ciphersuite 完成 byte string 到 field、DST、`expand_message`、每次映射所需的 field elements 数量和点组合；不能把单次 precompile 调用当作完整 `hash_to_curve`。
 
-所以这一篇最想固定下来的判断线只有一句：pairing-friendly curves 的价值，不在曲线名称本身，而在 bilinearity 如何把协议验证从“逐条重做关系”改写成“检查被压缩后的目标群等式”。
+### Message Binding
 
-下一篇进入 Ethereum 中配对友好曲线的演化路径时，焦点就会从数学接口继续落到工程现实：为什么 BN254 先落地，为什么 BLS12-381 形成升级压力，以及 precompile 与 gas 成本如何反向决定密码学方案的可部署性。
+应用层还要明确消息 bytes 中是否包含 chain ID、fork version、role、epoch、object type 和 replay domain。BLS 库验证一个 byte string 的签名，不会替应用决定这个 byte string 是否唯一代表待授权动作。
 
-[^bls]: Dan Boneh, Ben Lynn, and Hovav Shacham, *Short Signatures from the Weil Pairing*.
-[^kzg]: Aniket Kate, Gregory M. Zaverucha, and Ian Goldberg, *Constant-Size Commitments to Polynomials and Their Applications*.
+## SNARK 与 KZG 只消费 Pairing 接口
+
+Groth16 把 QAP 与 CRS 关系编码成 verifier pairing equation；第 6 篇已经逐项展开 \(A,B,C\)、公开输入项和 \(\alpha,\beta,\gamma,\delta\) terms。
+
+KZG 把 polynomial opening 归约为 commitment/proof pairing relation；第 16 篇负责精确 SRS、opening equation、blob encoding 和 EIP-4844 integration。
+
+这两类协议共享双线性工具，不继承 BLS 的 message、PoP 或 rogue-key 规则；BLS 也不继承 KZG/Groth16 的 trusted setup。
+
+## 工程审计清单
+
+1. 明确 signature-in-G1 或 signature-in-G2 variant，拒绝跨 variant 编码；
+2. 固定 Basic、Augmentation 或 PoP scheme，并按方案执行 distinctness/augmentation/PopVerify；
+3. 对 public keys、signatures、aggregate signatures 和 PoP proofs 执行 non-identity、curve 与 subgroup validation；
+4. 固定 hash-to-curve suite、DST、message serialization 和 application replay domain；
+5. 将注册时 PoP 状态绑定到 canonical public-key bytes 和 scheme version；
+6. 测试 rogue key、duplicate message、identity、wrong subgroup、malformed encoding 和 mixed ciphersuite；
+7. 区分 library pairing success 与 application authorization success。
+
+## Summary
+
+- pairing 将源群标量关系搬到目标群，使 BLS、SNARK 和 KZG 获得紧凑验证接口。
+- BLS 单签名 pairing equation 不覆盖聚合注册语义。
+- Basic 要求 distinct messages；Augmentation 把 public key 纳入 message；PoP 通过注册证明支持 same-message fast aggregation。
+- KeyValidate、signature validation、hash-to-curve DST 与 application message binding 都属于 verifier boundary。
+- pairing 是共同工具；trusted setup、rogue-key 和 blob binding 仍由各协议分别承担。
+
+## References
+
+[^bls]: Dan Boneh, Ben Lynn, and Hovav Shacham, *Short Signatures from the Weil Pairing*, <https://hovav.net/ucsd/papers/bls04.html>.
+[^bls-draft]: Boneh et al., *BLS Signatures*, `draft-irtf-cfrg-bls-signature-06`, November 2025, <https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature/06/>.
+[^rfc9380]: RFC 9380, *Hashing to Elliptic Curves*, <https://www.rfc-editor.org/rfc/rfc9380.html>.
 

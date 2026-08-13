@@ -1,7 +1,7 @@
 # 有限域、循环群、离散对数与 Pedersen 承诺
 
 
-> Reading: Pedersen commitments as the first concrete algebraic interface in the ZK series.
+> Scope: Pedersen commitment 的代数对象、分布论证与 binding reduction。
 
 上一篇把 relation、instance、witness、soundness、zero knowledge、knowledge soundness 的接口钉住了。这一篇开始把这些抽象对象落到具体代数对象上，但只选最小够用的一组: 标量域 \(\mathbb{Z}_q\)、一个 prime-order 循环群 \(G\)、两个生成元 \(g,h\)，以及一个承诺式子
 
@@ -11,7 +11,7 @@ C = g^m h^r.
 
 这个式子看起来很短，但后面几篇会不断回到它。消息 \(m\) 和随机数 \(r\) 都是标量；群元素 \(C\) 是公开 instance；opening 则是 witness \((m,r)\)。如果把这些对象先写清楚，后面再看表示证明、Schnorr、Fiat-Shamir 时，很多结构就不再像“新协议”，而只是同一个关系换了一个验证方式。
 
-Pedersen 承诺最值得写的不是“它同时 hiding 和 binding”这句口号，而是两条具体推导: 第一，为什么对固定消息，随机 \(r\) 会把 \(g^m h^r\) 推成群上的均匀分布，因此得到 perfect hiding；第二，为什么一旦有人给出两组不同的 opening，就能从
+Pedersen 承诺的两条核心推导分别对应 hiding 与 binding。对固定消息，随机 \(r\) 使 \(g^m h^r\) 在群上均匀分布，因此得到 perfect hiding；若有人给出两组不同的 opening，则从
 
 \[
 g^m h^r = g^{m'} h^{r'}
@@ -33,7 +33,7 @@ g^m h^r = g^{m'} h^{r'}
 
 它既是一个有限域，也是后文的标量空间。然后取一个阶为 \(q\) 的循环群 \(G\)，写作 multiplicative notation。群中的指数都按模 \(q\) 运算，所以消息、随机数、挑战、响应这些标量对象都自然落在 \(\mathbb{Z}_q\) 上。
 
-这里的“有限域”和“循环群”不是两段独立背景，而是一对绑定对象:
+有限域与循环群在这里组成一对绑定对象：
 
 - \(\mathbb{Z}_q\) 提供标量运算
 - \(G\) 提供指数编码后的公开对象
@@ -45,7 +45,7 @@ g^m h^r = g^{m'} h^{r'}
 Pedersen 承诺不是对任意大整数直接工作。它的自然消息空间是 \(\mathbb{Z}_q\)。原因不复杂:
 
 1. 群的指数本来就按模 \(q\) 计算
-2. 若把消息视为整数，真正生效的仍然只是其模 \(q\) 的剩余类
+2. 即使输入写成整数，承诺只依赖其模 \(q\) 的剩余类
 3. binding 与 opening 的等式推导也都发生在 \(\mathbb{Z}_q\)
 
 因此，写
@@ -60,7 +60,7 @@ C = g^m h^r
 m, r \in \mathbb{Z}_q,\quad C \in G.
 \]
 
-这一步不先说清楚，后面看“双开封推出一个线性方程”就会失焦，因为那个线性方程不是在整数环里，而是在模 \(q\) 的域里。
+因此，双开封导出的线性方程应在模 \(q\) 的域中求解。
 
 ### Two Generators, One Hidden Relation
 
@@ -76,11 +76,11 @@ m, r \in \mathbb{Z}_q,\quad C \in G.
 h = g^\alpha.
 \]
 
-所以很多资料说的“generator independence”若字面理解成“\(g\) 与 \(h\) 没有离散对数关系”，那是错的。在循环群里，它们总有关系。真正需要的是:
+循环群中的任意两个生成元都存在离散对数关系。这里的 `generator independence` 要求该关系对参与者未知：
 
 > setup 不应暴露这个关系，也就是 adversary 不应知道 \(\alpha = \log_g h\)。
 
-这是 Pedersen 承诺里最容易被说糊的地方。不是“随机挑两个生成元就好了”，而是“挑完之后，没人知道它们之间的离散对数关系”。
+参数生成必须保证没有参与者知道两个生成元之间的离散对数关系。随机取点只是实现这一条件的一种方式。
 
 若有人知道 \(\alpha\)，绑定性会直接塌掉。这个结论后面会显式算出来。
 
@@ -92,7 +92,7 @@ h = g^\alpha.
 
 这就是离散对数问题。对应的 hardness assumption 是，对所选群族与安全参数而言，没有高效算法能以非忽略概率恢复这个 \(\alpha\)。
 
-Pedersen 承诺的 binding 恰好站在这里。它不是信息论 binding，而是“如果你能制造双开封，我就能拿你的算法去解离散对数”。
+Pedersen 的 binding 是计算性质：双开封算法可以直接转化为离散对数求解算法。
 
 所以这篇一定要把两类安全性分开:
 
@@ -149,11 +149,11 @@ R_{\mathrm{Ped}}(C, (m,r)) = 1 \iff C = g^m h^r.
 - instance 是承诺值 \(C\)
 - witness 是 opening \((m,r)\)
 
-这已经是一个非常标准的“知道某个表示”的关系。下一篇写 Sigma 协议时，本质上就是围绕这个 relation 去做 proof of representation。
+这正是标准的表示关系。下一篇将围绕该 relation 构造 proof of representation。
 
 ### Commitment Equation Decomposition
 
-Pedersen 承诺最值得盯住的不是结果式子，而是它背后的线性分解。
+下面把承诺式展开为线性分解。
 
 若设
 
@@ -167,7 +167,7 @@ h = g^\alpha,
 C = g^m h^r = g^m g^{\alpha r} = g^{m + \alpha r}.
 \]
 
-这说明承诺实质上把标量对 \((m,r)\) 压成了同一个群元素里的线性组合
+承诺将标量对 \((m,r)\) 编码为同一个群元素中的线性组合
 
 \[
 m + \alpha r \pmod q.
@@ -178,13 +178,13 @@ m + \alpha r \pmod q.
 - 随机数 \(r\) 提供遮蔽
 - 未知的 \(\alpha\) 阻止随意重写 opening
 
-换句话说，Pedersen 不是“在消息上再乘个随机数”这么粗糙。它是在群里编码了一个带隐藏系数的线性关系。
+因此，Pedersen 在群中编码的是带随机掩码的线性关系。
 
 ## Perfect Hiding: A Distribution Argument
 
 先看 hiding。
 
-Pedersen 的 hiding 不是“感觉上随机数很多”，而是严格的分布命题:
+Pedersen hiding 是一个严格的分布命题：
 
 > 对任意固定消息 \(m \in \mathbb{Z}_q\)，当 \(r \xleftarrow{\$} \mathbb{Z}_q\) 时，\(\mathrm{Com}(m;r)\) 在群 \(G\) 上均匀分布。
 
@@ -224,7 +224,7 @@ r \mapsto h^r
 
 这里没有使用离散对数假设，也没有限制攻击者算力。分布完全相同，所以 distinguisher 的优势恰好为 \(0\)。
 
-这就是“perfect”这个词真正表示的内容。它不是“大概很强”，而是：
+`perfect` 在这里表示：
 
 \[
 \forall m_0, m_1,\quad \mathsf{Dist}(\mathrm{Com}(m_0; r), \mathrm{Com}(m_1; r)) = 0.
@@ -236,7 +236,7 @@ r \mapsto h^r
 
 现在看 binding。
 
-Pedersen 绝不可能是 perfect binding。因为同一个群元素 \(C\) 背后本来就有许多可能的 \((m,r)\) 线性组合。真正阻止 adversary 找到第二组 opening 的，不是信息论唯一性，而是它不知道 \(\alpha = \log_g h\)。
+同一个群元素 \(C\) 对应许多可能的 \((m,r)\) 线性组合，因此 Pedersen 不具备 perfect binding。adversary 找到第二组 opening 的计算障碍是未知的 \(\alpha = \log_g h\)。
 
 所以 binding 的正确表述是：
 
@@ -320,7 +320,7 @@ r' - r \ne 0 \pmod q.
 因此，只要离散对数在该群上难解，高效双开封也应当难以发生。这就是 computational binding。
 
 > Key Observation.
-> Pedersen 的 binding 不是“一个承诺只对应一个 opening”，而是“想构造两个不同 opening，等价于求出隐藏的离散对数关系”。
+> Pedersen binding reduction：从两个不同 opening 可计算出隐藏的离散对数关系。
 
 ## If \(\alpha\) Is Known, Binding Dies Immediately
 
@@ -350,7 +350,45 @@ r^{*} = r + (m - m^{*})\alpha^{-1} \pmod q.
 g^{m^{*}} h^{r^{*}} = g^{m^{*}} g^{\alpha r^{*}} = g^{m^{*} + \alpha r + m - m^{*}} = g^{m + \alpha r} = C.
 \]
 
-所以知道 \(\alpha\) 就能把一个承诺开成任意消息。这说明 setup 的真实要求不是“参数公开即可”，而是“参数公开，但生成元之间的离散对数关系不被任何一方掌握”。
+知道 \(\alpha\) 后，任意承诺都能被改开成指定消息。setup 因此必须公开参数，同时保证任何参与者都不知道生成元之间的离散对数关系。
+
+## 一个阶为 11 的数值检查
+
+取模 23 乘法群中阶为 11 的子群，令
+
+\[
+g=2,\qquad h=8=g^3.
+\]
+
+这个参数只用于检查代数；\(\alpha=3\) 已公开，因此不能提供实际 binding。
+
+先看 hiding。固定 \(m=4\)，承诺指数为
+
+\[
+m+\alpha r=4+3r \pmod {11}.
+\]
+
+当 \(r\) 均匀遍历 \(\mathbb{Z}_{11}\) 时，\(4+3r\) 也均匀遍历 \(\mathbb{Z}_{11}\)，因为 3 在该域中可逆。故 \(C=2^{4+3r}\) 均匀遍历整个子群。
+
+再看双开封。取
+
+\[
+(m,r)=(4,2),\qquad (m',r')=(1,3).
+\]
+
+两组 opening 都给出
+
+\[
+C=2^4 8^2=2^1 8^3=12 \pmod {23}.
+\]
+
+由双开封恢复隐藏关系：
+
+\[
+\alpha=(m-m')(r'-r)^{-1}=3\cdot 1^{-1}=3 \pmod {11}.
+\]
+
+这个小例子同时展示了两种量词：hiding 对 \(\alpha\) 是否已知都是无条件的分布结论；binding 则要求 \(\alpha\) 对 adversary 未知，并把双开封转换成 \(\alpha\)。
 
 这也是为什么很多场景会通过 hash-to-group 或多方生成参数来避免单方持有 trapdoor。
 
@@ -366,7 +404,7 @@ C = g^m h^r.
 
 ### First, The Witness Structure Is Explicit
 
-witness 不是一个黑箱秘密，而是一个向量式对象 \((m,r)\)。这会让后面“证明知道 opening”自然变成“证明知道某个线性表示”。
+witness 是向量 \((m,r)\)；“证明知道 opening”因此可写成“证明知道一个线性表示”。
 
 ### Second, Verification Is Algebraic
 
@@ -376,7 +414,7 @@ witness 不是一个黑箱秘密，而是一个向量式对象 \((m,r)\)。这�
 - 可以从两份 transcript 做 special soundness 提取
 - 可以构造 honest-verifier simulator
 
-换句话说，Pedersen 承诺不是零知识系统的外围组件，而是后续很多协议的 statement layer。
+Pedersen relation 可以直接充当后续协议的 statement layer。
 
 ### Third, Additivity Comes For Free
 
@@ -386,7 +424,7 @@ witness 不是一个黑箱秘密，而是一个向量式对象 \((m,r)\)。这�
 \mathrm{Com}(m_1; r_1)\mathrm{Com}(m_2; r_2) = g^{m_1+m_2} h^{r_1+r_2} = \mathrm{Com}(m_1+m_2; r_1+r_2).
 \]
 
-这意味着群乘法对应标量加法。后面做表示证明、范围证明、向量承诺接口时，这条线性结构会反复出现。
+群乘法对应标量加法。表示证明、范围证明和向量承诺都会复用这条线性结构。
 
 这里先不展开多消息版本，只保留一个判断：Pedersen 的价值不只是 commitment，而是它把“线性关系 + 随机掩码 + 群验证”等式打包成了一个极小接口。
 
@@ -402,7 +440,7 @@ witness 不是一个黑箱秘密，而是一个向量式对象 \((m,r)\)。这�
 C = g^m h^r
 \]
 
-不是随意拼起来的式子，而是把 \((m,r)\) 编码成群里的线性组合。
+把 \((m,r)\) 编码成群里的线性组合。
 
 第三，perfect hiding 来自一个严格的分布事实：对固定 \(m\)，映射
 
@@ -424,9 +462,9 @@ g^m h^r = g^{m'} h^{r'}
 \alpha = (m-m')(r'-r)^{-1} = \log_g h.
 \]
 
-所以 Pedersen 的 binding 不是唯一开封，而是“双开封会泄露隐藏的离散对数关系”。
+Pedersen binding 的可检验结论是：双开封会给出隐藏的离散对数关系。
 
-下一篇进入 Sigma 协议时，我们就会把这个 relation 直接当作 statement 来证明：不是再介绍一个全新的世界，而是开始研究如何围绕这样的代数关系构造 transcript、simulator 与 extractor。
+下一篇直接把这个 relation 作为 statement，围绕它构造 transcript、simulator 与 extractor。
 
 ## References
 

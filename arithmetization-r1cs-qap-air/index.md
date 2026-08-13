@@ -1,9 +1,9 @@
 # 从算术电路到 R1CS、QAP 与 AIR
 
 
-> Reading: arithmetization as interface design, not notation churn.
+> Scope: circuit 到 R1CS/QAP，以及 trace 到 AIR 的两条算术化路径。
 
-前面三篇一直在准备同一件事：证明系统不会直接消费“某个程序跑对了”这种语义句子。它们消费的是某种 algebraic surface，最好能被承诺、挑战、开点、低度测试或者 pairing equation 直接处理。到了这一篇，主角不再是 transcript skeleton，而是 computation 本身如何被翻译成代数约束。
+证明系统需要可承诺、可开点或可低度测试的 algebraic surface。本篇处理 computation 到代数约束的翻译。
 
 如果只用一句话概括算术化，它就是把“计算正确”改写成“某个 witness 满足一组 field 上的代数关系”。但这句话还不够，因为后面的证明系统并不直接吃“很多条关系”。它们更喜欢的是：
 
@@ -11,7 +11,7 @@
 - 多项式上的恒等式或整除关系
 - execution trace 上的 transition constraints
 
-所以这一篇真正要写清楚的不是名词，而是两条链：
+需要展开的对象是两条转换链：
 
 \[
 \text{circuit} \longrightarrow \text{R1CS} \longrightarrow \text{QAP}
@@ -29,7 +29,7 @@
 
 ## 算术化到底在改什么
 
-先固定 statement 形式。
+先固定 instance 形式。
 
 给定公开输入 \(x\) 和私有 witness \(w\)，我们想证明某个计算关系
 
@@ -39,7 +39,7 @@
 
 这里的“计算关系”可以来自程序、电路、状态机或执行轨迹。问题是，大多数现代证明系统并不擅长直接验证程序语义。它们擅长的是在有限域 \(\mathbb{F}\) 上检查某种代数条件。
 
-所以算术化做的事不是优化实现细节，而是更换 statement surface。它把原来的问题：
+算术化更换 verifier 接收的 instance surface。原问题是：
 
 > 是否存在 witness，使某个 computation 正确执行？
 
@@ -50,7 +50,7 @@
 这一步一做，后面的证明系统才有抓手。因为承诺方案、开点协议、低度测试、sumcheck、pairing 检查，这些工具本来就是围绕代数对象设计的。
 
 > Key Observation.
-> arithmetization 改变的不是 witness 的真假，而是 verifier 最终消费 statement 的接口类型。
+> arithmetization 保留 witness relation，同时改变 verifier 消费它的代数表示。
 
 ## 从算术电路到 R1CS
 
@@ -269,7 +269,7 @@ P_{\mathbf{w}}(r_1)=0,\qquad P_{\mathbf{w}}(r_2)=0,
 P_{\mathbf{w}}(X)=H(X)Z(X).
 \]
 
-这里值得记住的不是某个显式插值系数，而是接口变化：
+插值完成后，接口依次变化为：
 
 - 电路里我们想的是 gate correctness
 - R1CS 里我们想的是 row-wise bilinear constraints
@@ -279,7 +279,7 @@ P_{\mathbf{w}}(X)=H(X)Z(X).
 
 ## 从执行轨迹到 AIR
 
-QAP 不是唯一算术化路线。STARK 系证明系统走的是另一条主线：不是从静态 constraint matrix 出发，而是从 execution trace 出发。
+STARK 系证明系统从 execution trace 出发，形成另一条算术化路径。
 
 ### Trace Table
 
@@ -328,7 +328,7 @@ T_{i+2} - T_{i+1} - T_i = 0.
 
 在所有有效步上成立。
 
-这说明 AIR 的 statement surface 不是“某一行满足某个 rank-1 条件”，而是“整张表在相邻行之间满足某些低度递推关系”。
+AIR 的 instance 是整张表在相邻行之间满足低度递推关系。
 
 ### Polynomial View Of The Trace
 
@@ -340,11 +340,76 @@ t_j(X),\qquad j=1,\dots,k.
 
 然后把 boundary 和 transition constraints 改写成这些列多项式在评估域上的恒等式。为了把多条约束收束成单一低度检查对象，通常还会构造 composition polynomial，把各条约束按随机系数组合在一起。
 
-这里先不深入 FRI 细节，只保留接口：
+这里先保留 FRI 所需的接口：
 
 - trace table 被插值成列多项式
 - transition / boundary constraints 被组合成低度约束声明
 - 后续 STARK 证明系统验证的是这些多项式对象的低度性和一致性
+
+### 把一条 Fibonacci Trace 写成 Composition Polynomial
+
+在 \(\mathbb{F}_{17}\) 中取四次单位根 \(\omega=4\)，于是评估域为
+
+\[
+H=\{1,4,16,13\}.
+\]
+
+考虑四行 Fibonacci trace：
+
+| 行 | 域点 | trace 值 |
+| ---: | ---: | ---: |
+| 0 | \(1\) | \(1\) |
+| 1 | \(4\) | \(1\) |
+| 2 | \(16\) | \(2\) |
+| 3 | \(13\) | \(3\) |
+
+插值后得到唯一的三次以下多项式
+
+\[
+t(X)=6+6X+4X^2+2X^3 \pmod {17},
+\]
+
+它在 \(H\) 上依次取值 \((1,1,2,3)\)。前两行是 boundary constraints：
+
+\[
+t(1)=1,\qquad t(4)=1.
+\]
+
+二阶转移关系在起点集合 \(S=\{1,4\}\) 上写成
+
+\[
+N(X)=t(\omega^2X)-t(\omega X)-t(X)=0.
+\]
+
+直接代入 \(t\) 可得
+
+\[
+N(X)=11+15X+4X^2+4X^3=(X-1)(X-4)(4X+7).
+\]
+
+因此 transition quotient
+
+\[
+Q_{\mathrm{tr}}(X)=\frac{N(X)}{(X-1)(X-4)}=4X+7
+\]
+
+确实是低度多项式。boundary quotients 也可显式写出：
+
+\[
+Q_0(X)=\frac{t(X)-1}{X-1}=2X^2+6X+12,
+\]
+
+\[
+Q_1(X)=\frac{t(X)-1}{X-4}=2X^2+12X+3.
+\]
+
+verifier 给出随机系数 \(\alpha_0,\alpha_1,\alpha_2\) 后，prover 形成
+
+\[
+C(X)=\alpha_0Q_0(X)+\alpha_1Q_1(X)+\alpha_2Q_{\mathrm{tr}}(X).
+\]
+
+这一条小 trace 已经经过了完整路径：表格、插值、boundary、transition、vanishing divisor、quotient、composition。第 7 篇会继续对同一个 \(C(X)\) 做 oracle commitment 与 FRI 查询。
 
 ### Why AIR Feels Different
 
@@ -379,16 +444,16 @@ AIR 更像“时序约束系统”：写下初始条件与状态转移规则，�
 
 ### Why This Changes The Next Article
 
-下一篇讲多项式承诺时，真正的输入就不再是“一个程序”或“一个电路”，而是：
+下一篇的多项式承诺直接接收以下对象：
 
 - QAP 里的 \(A_{\mathbf{w}}, B_{\mathbf{w}}, C_{\mathbf{w}}, H, Z\)
 - 或 AIR 里的 trace polynomials 与 composition polynomial
 
-也就是说，多项式承诺一篇并不是突然引入全新对象，而是在消费这一篇已经制造好的 algebraic surface。
+多项式承诺将消费这一篇构造出的 algebraic surface。
 
 ## Summary
 
-算术化这一步做的，不是把 computation 换个说法，而是把它翻译成证明系统能消费的代数接口。
+算术化把 computation 翻译成证明系统可消费的代数接口。
 
 对电路路线来说：
 
@@ -413,7 +478,7 @@ A_{\mathbf{w}}(X)B_{\mathbf{w}}(X) - C_{\mathbf{w}}(X) = H(X)Z(X)
 2. 用 boundary constraints 和 transition constraints 描述合法执行
 3. 再把这些约束插值成列多项式与 composition polynomial
 
-两条路线都在做同一件事：把 computation 改写成 polynomial identity 或 low-degree constraint。后面的 SNARK 与 STARK，不是直接证明“程序跑对了”，而是在证明这些算术化对象满足相应的代数声明。
+两条路线都把 computation 改写成 polynomial identity 或 low-degree constraint。后续 SNARK 与 STARK 分别证明这些算术化对象满足对应的代数声明。
 
 ## References
 

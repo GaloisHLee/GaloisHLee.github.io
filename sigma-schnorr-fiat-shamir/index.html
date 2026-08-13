@@ -26,7 +26,7 @@
                             "url": "https:\/\/galoishlee.github.io\/images\/Apple-Devices-Preview.png",
                             "width":  3200 ,
                             "height":  2048 
-                        }],"genre": "posts","keywords": "cryptography, sigma-protocol, schnorr, fiat-shamir","wordcount":  4005 ,
+                        }],"genre": "posts","keywords": "cryptography, sigma-protocol, schnorr, fiat-shamir","wordcount":  4404 ,
         "url": "https:\/\/galoishlee.github.io\/sigma-schnorr-fiat-shamir\/","datePublished": "2025-12-03T08:00:00+08:00","dateModified": "2026-05-30T20:37:52+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
             "@type": "Organization",
             "name": "Halois","logo": "https:\/\/s2.loli.net\/2024\/03\/15\/3hzW1UX5dHkIKuL.png"},"author": {
@@ -106,8 +106,8 @@
             <div class="toc-content" id="toc-content-auto"></div>
         </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">Sigma 协议的统一视角：Schnorr、表示证明与 Fiat-Shamir</h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Halois</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/cryptography/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Cryptography</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2025-12-03">2025-12-03</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 4005 字&nbsp;
-                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 8 分钟&nbsp;</div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2025-12-03">2025-12-03</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 4404 字&nbsp;
+                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 9 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
                     <span>目录</span>
@@ -150,6 +150,9 @@
       <ul>
         <li><a href="#what-we-gain">What We Gain</a></li>
         <li><a href="#what-changes-in-the-security-proof">What Changes In The Security Proof</a></li>
+        <li><a href="#forking-需要哪些条件">Forking 需要哪些条件</a></li>
+        <li><a href="#domain-separation-与-canonical-encoding">Domain Separation 与 Canonical Encoding</a></li>
+        <li><a href="#simulation-需要-oracle-programming">Simulation 需要 Oracle Programming</a></li>
         <li><a href="#hvzk-does-not-automatically-become-full-nizk">HVZK Does Not Automatically Become Full NIZK</a></li>
         <li><a href="#the-right-caveat">The Right Caveat</a></li>
       </ul>
@@ -159,13 +162,13 @@
   </ul>
 </nav></div>
             </div><div class="content" id="content"><blockquote>
-<p>Reading: sigma protocols as the first reusable proof skeleton of the series.</p>
+<p>Scope: Sigma transcript、special soundness、special HVZK 与 Fiat-Shamir 边界。</p>
 </blockquote>
 <p>上一篇把 Pedersen 承诺写成了一个 relation：</p>
 \[
 C = g^m h^r.
-\]<p>这一篇开始研究，怎样围绕这种 relation 构造一个既能 extraction、又能 simulation 的三步证明骨架。真正需要记住的不是 “Schnorr” 这个名字，而是同一个模板：first message 先把 witness 压进一个承诺式对象，verifier 给出一个公币 challenge，prover 再用线性响应把 witness 带回来。</p>
-<p>Sigma 协议之所以重要，不是因为它是某个古典协议家族，而是因为它把三件后面一直会重复出现的东西压进了同一份 transcript：</p>
+\]<p>这一篇围绕该 relation 构造一个可提取、可模拟的三步证明骨架：first message 承诺随机量，verifier 给出 public-coin challenge，prover 用线性 response 绑定 witness。</p>
+<p>同一份 Sigma transcript 同时承载三类对象：</p>
 <ul>
 <li>commitment / first message</li>
 <li>extractor 需要的两份 accepting transcripts</li>
@@ -187,7 +190,7 @@ R(x, w) = 1,
 <p>如果把 transcript 写成</p>
 \[
 \tau = (a, e, z),
-\]<p>那么 Sigma 协议最核心的不是“只有三步”，而是这三步同时满足三条性质：</p>
+\]<p>Sigma 协议还要求这三步同时满足三条性质：</p>
 <ul>
 <li>completeness</li>
 <li>special soundness</li>
@@ -214,7 +217,7 @@ R(x, w) = 1,
 <p>special soundness 和 special HVZK 看起来像两条不同性质，实际上它们都在利用同一件事：response 通常是 witness 与随机承诺变量的线性组合。这个线性结构让两份 transcript 可以相减做提取，也让 simulator 可以先定 response 再倒推 first message。</p>
 <h2 id="schnorr-作为规范例子">Schnorr 作为规范例子</h2>
 <p>最经典的 sigma 协议是 Schnorr 证明离散对数。</p>
-<p>取一个 prime-order 循环群 \(G = \langle g \rangle\)，阶为 \(q\)。statement 是一个群元素</p>
+<p>取一个 prime-order 循环群 \(G = \langle g \rangle\)，阶为 \(q\)。public instance 是一个群元素</p>
 \[
 y = g^x,
 \]<p>其中 \(y\) 公开，\(x \in \mathbb{Z}_q\) 是 witness。relation 写成</p>
@@ -285,12 +288,12 @@ x = (z - z')(e - e')^{-1} \pmod q.
 <li>response 对 witness 线性</li>
 </ol>
 <p>如果 first message 不同，就无法把 \(a\) 消掉；如果 response 不是线性的，也很难得到单步求逆式的 witness 恢复。</p>
-<p>所以 special soundness 不是一句抽象标签，而是一个非常具体的 transcript algebra 条件。</p>
+<p>special soundness 因而是一个具体的 transcript algebra 条件。</p>
 <h3 id="soundness-error-and-challenge-space">Soundness Error And Challenge Space</h3>
 <p>再补一个边界。</p>
 <p>special soundness 说的是：若你已经拿到两份不同 challenge 的接受 transcript，就能提取 witness。它本身并没有保证你一定能轻易拿到这两份 transcript。</p>
 <p>在单次交互里，作弊 prover 若没有 witness，通常最多只能提前准备一个对某个 challenge 有效的响应。因此 challenge 空间越大，撞上 verifier 实际 challenge 的概率越小。这个概率上界正是 sigma 协议 soundness error 的来源之一。</p>
-<p>所以这里不要把 special soundness 误读成“只要接受一次就必然抽出 witness”。真正的提取叙事通常还要结合 rewinding、forking 或多次交互。</p>
+<p>一次接受不足以运行上述 extractor；完整提取还要结合 rewinding、forking 或多次交互。</p>
 <h2 id="special-hvzk先选-challenge-再倒推-transcript">Special HVZK：先选 Challenge 再倒推 Transcript</h2>
 <p>第二条核心推导是 simulator。</p>
 <p>对 Schnorr，special HVZK simulator 可以这样构造：</p>
@@ -336,8 +339,8 @@ a = g^r = g^{z-ex} = g^z y^{-e}.
 在 Schnorr 里，extractor 与 simulator 都来自同一条线性关系 \(z = r + ex\)。两份 transcript 相减得到 witness，先选 \((e,z)\) 再倒推 \(a\) 得到模拟。</p>
 </blockquote>
 <h2 id="从-schnorr-到表示证明">从 Schnorr 到表示证明</h2>
-<p>Schnorr 只是单个离散对数的最小例子。真正更一般、也更贴近上一篇 Pedersen 承诺的是 proof of representation。</p>
-<p>设公开 statement 为</p>
+<p>Schnorr 的向量推广是 proof of representation，也正好覆盖上一篇的 Pedersen opening relation。</p>
+<p>设 public instance 为</p>
 \[
 Y = \prod_{i=1}^n g_i^{x_i},
 \]<p>其中 \(g_1, \dots, g_n \in G\) 为公开基，witness 是向量</p>
@@ -372,7 +375,7 @@ z_i - z_i' = (e - e')x_i \pmod q.
 \]<p>所以</p>
 \[
 x_i = (z_i - z_i')(e - e')^{-1} \pmod q.
-\]<p>也就是说，Schnorr extractor 不是一个孤立技巧，而是表示证明的坐标级版本。</p>
+\]<p>Schnorr extractor 可视为表示证明 extractor 的单坐标版本。</p>
 <h3 id="pedersen-opening-is-already-a-representation-proof">Pedersen Opening Is Already A Representation Proof</h3>
 <p>上一篇的 relation</p>
 \[
@@ -381,7 +384,7 @@ C = g^m h^r
 \[
 Y = C,\qquad (g_1, g_2) = (g,h),\qquad (x_1, x_2) = (m,r)
 \]<p>上即可。</p>
-<p>这就是 sigma 协议统一视角真正有用的地方：不同对象看起来不同，但 transcript skeleton 与提取/模拟逻辑没有变。</p>
+<p>表示对象改变后，transcript skeleton 与提取/模拟逻辑保持不变。</p>
 <h2 id="fiat-shamir收益与边界一起到来">Fiat-Shamir：收益与边界一起到来</h2>
 <p>现在看最常见的非交互化方式。</p>
 <p>在交互式 sigma 协议里，challenge 是 verifier 发来的随机值 \(e\)。Fiat-Shamir 的想法是：不用等待 verifier，直接把 challenge 设为某个哈希值，例如</p>
@@ -407,7 +410,7 @@ e = H(m, x, a).
 <p>交互式 Schnorr 的 special soundness 叙事是：若我有两份同 \(a\)、不同 \(e\) 的接受 transcript，就能提取 witness。可在非交互版本里，challenge 不再来自 verifier，而是由哈希决定：</p>
 \[
 e = H(x,a).
-\]<p>这意味着“从同一个 \(a\) 得到两个不同 \(e\)”不再是原协议里的自然事件，而变成了对随机预言机进行 rewinding 或 forking 的证明技术问题。</p>
+\]<p>要从同一个 \(a\) 得到两个不同 challenge，证明者必须在随机预言机模型中使用 rewinding 或 forking 技术。</p>
 <p>也就是说，proof obligation 从</p>
 <ul>
 <li>两份 transcript 的代数消元</li>
@@ -416,7 +419,33 @@ e = H(x,a).
 <ul>
 <li>如何在随机预言机模型里制造两次不同回答，从而喂给同一个 extractor 公式</li>
 </ul>
-<p>代数部分没变，模型和技术变了。</p>
+<p>extractor 的代数公式保持不变，获得两份 transcript 的模型已经改变。</p>
+<h3 id="forking-需要哪些条件">Forking 需要哪些条件</h3>
+<p>一个典型 ROM 提取器固定 adversary 的随机带，并观察它对关键 oracle 输入的查询。第一次运行中，oracle 对</p>
+\[
+\mathsf{tag}\,\|\,\mathsf{encode}(x)\,\|\,\mathsf{encode}(a)\,\|\,\mathsf{context}
+\]<p>回答 \(e\)。第二次运行复用相同随机带和关键查询之前的全部 oracle 回答，只把该查询的回答改为 \(e'\)。若 adversary 再次输出有效证明，就得到</p>
+\[
+(a,e,z),\qquad (a,e',z'),
+\]<p>并可调用原来的 special-soundness extractor。</p>
+<p>这一步依赖几个明确条件：</p>
+<ol>
+<li>adversary 在输出证明前确实查询了上述 oracle 输入；</li>
+<li>first message \(a\) 在关键查询前已经固定；</li>
+<li>两次运行到关键查询为止具有相同前缀；</li>
+<li>证明必须给出 non-negligible 的成功概率，forking loss 才能被界定。</li>
+</ol>
+<p>因此，forking lemma 承担的是“如何获得第二个 challenge”的概率论义务；witness 恢复仍由 \(x=(z-z')(e-e')^{-1}\) 完成。</p>
+<h3 id="domain-separation-与-canonical-encoding">Domain Separation 与 Canonical Encoding</h3>
+<p>Fiat-Shamir 的实际输入需要包含协议域标签、instance、first message 和必要上下文：</p>
+\[
+e=H(\mathsf{protocol\_id}\,\|\,\mathsf{encode}(x)\,\|\,\mathsf{encode}(a)\,\|\,\mathsf{context}).
+\]<p><code>protocol_id</code> 防止同一组群元素跨协议复用；canonical encoding 防止同一对象存在多个字节表示；context 应覆盖消息、会话或递归层等会改变 instance 语义的输入。漏掉任何一项，都可能让 challenge 绑定到错误的证明实例。</p>
+<h3 id="simulation-需要-oracle-programming">Simulation 需要 Oracle Programming</h3>
+<p>交互式 simulator 可以先选 \((e,z)\) 再求 \(a=g^z y^{-e}\)。Fiat-Shamir 版本还必须让哈希返回这个预选的 \(e\)。在 ROM 中，simulator 会在输入</p>
+\[
+\mathsf{protocol\_id}\,\|\,\mathsf{encode}(x)\,\|\,\mathsf{encode}(a)\,\|\,\mathsf{context}
+\]<p>上编程 oracle。证明必须分析该输入是否已被查询、编程导致的 abort 概率，以及模拟 oracle 与真实随机预言机的分布距离。这项能力来自 ROM；标准模型中不能直接假设可编程哈希。</p>
 <h3 id="hvzk-does-not-automatically-become-full-nizk">HVZK Does Not Automatically Become Full NIZK</h3>
 <p>同样，交互式 sigma 协议里的 special HVZK 也不能直接翻译成“于是 Fiat-Shamir 后得到 full NIZK”。</p>
 <p>原因至少有三层：</p>
@@ -442,13 +471,13 @@ e = H(x,a).
 </blockquote>
 <p>这也是为什么后面到了更现代的证明系统，大家不只是“把 challenge 哈希掉”，而是要非常明确地写出 transcript、oracle、commitment binding、challenge domain 和 extraction argument。</p>
 <h2 id="summary">Summary</h2>
-<p>Sigma 协议真正统一的是一套 transcript skeleton：</p>
+<p>Sigma 协议提供一套可复用的 transcript skeleton：</p>
 <ol>
 <li>先发一个 witness-independent 的 first message</li>
 <li>再接受 public challenge</li>
 <li>最后用线性 response 把 witness 带回验证方程</li>
 </ol>
-<p>Schnorr 是这套骨架的最小例子，因为它把所有关键对象都压成一条式子</p>
+<p>Schnorr 用一条等式连接所有关键对象：</p>
 \[
 g^z = a y^e.
 \]<p>从这条式子出发：</p>
@@ -464,7 +493,7 @@ x = (z-z')(e-e')^{-1}
 a = g^z y^{-e}
 \]<p>导出 special HVZK simulator</p>
 <p>同一个模板推广后就是表示证明，而上一篇的 Pedersen opening relation 本来就是一个二元表示证明。</p>
-<p>Fiat-Shamir 则说明，这个骨架可以被折叠成非交互对象，但不是无代价的“自动编译”：交互没了，随机预言机、forking、simulation boundary 这些证明义务会立刻补上。</p>
+<p>Fiat-Shamir 将该骨架变成非交互对象，同时引入随机预言机、forking、domain separation、canonical encoding 与 oracle programming 等证明义务。</p>
 <p>下一层开始进入算术化时，commit-challenge-response 的骨架不会消失，只会被搬到更复杂的多项式与约束系统上。</p>
 <h2 id="references">References</h2>
 <div class="footnotes" role="doc-endnotes">

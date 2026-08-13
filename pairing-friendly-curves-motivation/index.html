@@ -4,19 +4,19 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
-        <title>Pairing-Friendly Curves 的数学结构与协议动机 - As it was</title><meta name="Description" content="定义 pairing-friendly curves 的最小双线性结构，并说明它为什么会成为 BLS signatures、SNARK verifier 和 KZG opening verification 的共同协议接口。"><meta property="og:title" content="Pairing-Friendly Curves 的数学结构与协议动机">
-<meta property="og:description" content="定义 pairing-friendly curves 的最小双线性结构，并说明它为什么会成为 BLS signatures、SNARK verifier 和 KZG opening verification 的共同协议接口。">
+        <title>Pairing-Friendly Curves：双线性接口与 BLS 聚合边界 - As it was</title><meta name="Description" content="定义 pairing 的最小性质，并用 BLS 说明双线性验证、rogue-key 防护、proof of possession 和输入验证边界。"><meta property="og:title" content="Pairing-Friendly Curves：双线性接口与 BLS 聚合边界">
+<meta property="og:description" content="定义 pairing 的最小性质，并用 BLS 说明双线性验证、rogue-key 防护、proof of possession 和输入验证边界。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://galoishlee.github.io/pairing-friendly-curves-motivation/"><meta property="og:image" content="https://galoishlee.github.io/images/Apple-Devices-Preview.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pairing-Friendly Curves 的数学结构与协议动机">
-<meta name="twitter:description" content="定义 pairing-friendly curves 的最小双线性结构，并说明它为什么会成为 BLS signatures、SNARK verifier 和 KZG opening verification 的共同协议接口。"><meta name="twitter:image" content="https://galoishlee.github.io/images/Apple-Devices-Preview.png"><meta name="application-name" content="As it was">
+<meta name="twitter:title" content="Pairing-Friendly Curves：双线性接口与 BLS 聚合边界">
+<meta name="twitter:description" content="定义 pairing 的最小性质，并用 BLS 说明双线性验证、rogue-key 防护、proof of possession 和输入验证边界。"><meta name="twitter:image" content="https://galoishlee.github.io/images/Apple-Devices-Preview.png"><meta name="application-name" content="As it was">
 <meta name="apple-mobile-web-app-title" content="As it was"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://galoishlee.github.io/pairing-friendly-curves-motivation/" /><link rel="prev" href="https://galoishlee.github.io/ecc-security-hnp-ehnp/" /><link rel="next" href="https://galoishlee.github.io/ethereum-bn254-bls12-381-evolution/" /><link rel="stylesheet" href="/css/style.min.41aa629226b667e93718b67226da5f6cde75dfe4d6d01bbba9ef78fc936596fa.css" integrity="sha256-Qapikia2Z+k3GLZyJtpfbN513+TW0Bu7qe94/JNllvo="><link rel="preload" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0=" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0="></noscript><link rel="preload" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8=" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8="></noscript><script type="application/ld+json">
     {
         "@context": "http://schema.org",
         "@type": "BlogPosting",
-        "headline": "Pairing-Friendly Curves 的数学结构与协议动机",
+        "headline": "Pairing-Friendly Curves：双线性接口与 BLS 聚合边界",
         "inLanguage": "zh-CN",
         "mainEntityOfPage": {
             "@type": "WebPage",
@@ -26,13 +26,13 @@
                             "url": "https:\/\/galoishlee.github.io\/images\/Apple-Devices-Preview.png",
                             "width":  3200 ,
                             "height":  2048 
-                        }],"genre": "posts","keywords": "cryptography, ecc, pairing, bls, snark, kzg, web3","wordcount":  3131 ,
+                        }],"genre": "posts","keywords": "cryptography, ecc, pairing, bls, snark, kzg, web3","wordcount":  2324 ,
         "url": "https:\/\/galoishlee.github.io\/pairing-friendly-curves-motivation\/","datePublished": "2025-12-14T08:00:00+08:00","dateModified": "2026-05-30T20:37:52+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
             "@type": "Organization",
             "name": "Halois","logo": "https:\/\/s2.loli.net\/2024\/03\/15\/3hzW1UX5dHkIKuL.png"},"author": {
                 "@type": "Person",
                 "name": "Halois"
-            },"description": "定义 pairing-friendly curves 的最小双线性结构，并说明它为什么会成为 BLS signatures、SNARK verifier 和 KZG opening verification 的共同协议接口。"
+            },"description": "定义 pairing 的最小性质，并用 BLS 说明双线性验证、rogue-key 防护、proof of possession 和输入验证边界。"
     }
     </script></head>
     <body data-header-desktop="fixed" data-header-mobile="auto"><script type="text/javascript">(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
@@ -104,10 +104,10 @@
                 <div class="container"><div class="toc" id="toc-auto">
             <h2 class="toc-title">目录</h2>
             <div class="toc-content" id="toc-content-auto"></div>
-        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">Pairing-Friendly Curves 的数学结构与协议动机</h1><h2 class="single-subtitle">为什么双线性映射会成为 BLS、SNARK verifier 与 KZG 的共同接口</h2><div class="post-meta">
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">Pairing-Friendly Curves：双线性接口与 BLS 聚合边界</h1><h2 class="single-subtitle">从 pairing product 到 rogue-key、PoP 与 subgroup checks</h2><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Halois</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/cryptography/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Cryptography</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2025-12-14">2025-12-14</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 3131 字&nbsp;
-                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 7 分钟&nbsp;</div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2025-12-14">2025-12-14</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 2324 字&nbsp;
+                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 5 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
                     <span>目录</span>
@@ -115,183 +115,128 @@
                 </div>
                 <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
   <ul>
-    <li><a href="#为什么某些协议一开始就需要-pairing">为什么某些协议一开始就需要 pairing</a></li>
-    <li><a href="#formal-definition最小-bilinear-map-properties">Formal Definition：最小 bilinear map properties</a>
+    <li><a href="#最小-pairing-接口">最小 Pairing 接口</a></li>
+    <li><a href="#bls-单签名方程">BLS 单签名方程</a></li>
+    <li><a href="#聚合签名与-rogue-key-attack">聚合签名与 Rogue-Key Attack</a></li>
+    <li><a href="#三种标准化防护路径">三种标准化防护路径</a>
       <ul>
-        <li><a href="#群对象与映射">群对象与映射</a></li>
-        <li><a href="#bilinearitynon-degeneracy-与-computability"><code>bilinearity</code>、non-degeneracy 与 computability</a></li>
+        <li><a href="#basic-scheme消息必须-distinct">Basic Scheme：消息必须 Distinct</a></li>
+        <li><a href="#message-augmentation把公钥绑定进消息">Message Augmentation：把公钥绑定进消息</a></li>
+        <li><a href="#proof-of-possession注册后做-same-message-fast-aggregate">Proof of Possession：注册后做 Same-Message Fast Aggregate</a></li>
       </ul>
     </li>
-    <li><a href="#从双线性到-verifier-compression">从双线性到 verifier compression</a>
+    <li><a href="#input-validation-是验证方程的一部分">Input Validation 是验证方程的一部分</a>
       <ul>
-        <li><a href="#minimal-pairing-equation-pattern">minimal pairing equation pattern</a></li>
-        <li><a href="#为什么双线性可以压缩验证关系">为什么双线性可以压缩验证关系</a></li>
+        <li><a href="#public-key-与-signature-validation">Public Key 与 Signature Validation</a></li>
+        <li><a href="#hash-to-curve-与-domain-separation">Hash-to-Curve 与 Domain Separation</a></li>
+        <li><a href="#message-binding">Message Binding</a></li>
       </ul>
     </li>
-    <li><a href="#bls-signaturessnark-verifier-与-kzg-的三种消费方式">BLS signatures、SNARK verifier 与 KZG 的三种消费方式</a>
-      <ul>
-        <li><a href="#bls-signatures"><code>BLS signatures</code></a></li>
-        <li><a href="#snark-verifier-intuition"><code>SNARK verifier intuition</code></a></li>
-        <li><a href="#kzg-opening-verification">KZG opening verification</a></li>
-      </ul>
-    </li>
-    <li><a href="#一张协议职责表">一张协议职责表</a></li>
-    <li><a href="#工程实现对接">工程实现对接</a>
-      <ul>
-        <li><a href="#subgroup-checks-与-serialization">subgroup checks 与 serialization</a></li>
-        <li><a href="#curve-libraryprecompile-与-deployment-surface">curve library、precompile 与 deployment surface</a></li>
-        <li><a href="#本文故意不展开什么">本文故意不展开什么</a></li>
-      </ul>
-    </li>
-    <li><a href="#总结">总结</a></li>
+    <li><a href="#snark-与-kzg-只消费-pairing-接口">SNARK 与 KZG 只消费 Pairing 接口</a></li>
+    <li><a href="#工程审计清单">工程审计清单</a></li>
+    <li><a href="#summary">Summary</a></li>
+    <li><a href="#references">References</a></li>
   </ul>
 </nav></div>
             </div><div class="content" id="content"><blockquote>
-<p>Reading: pairing is a verifier interface, not a prestige upgrade.</p>
+<p>Scope. 本文负责 pairing properties 与 BLS aggregate-signature security。Groth16 pairing equation 已由第 6 篇展开，KZG opening 与 blob workflow 留给第 16 篇。</p>
 </blockquote>
-<p>前 3 篇已经把 ECC 子系列的前半段压实了：Web3 为什么不会只用一条曲线，账户层为什么长期停在 secp256k1，以及 signer-side 风险如何从 ECDLP 走向 nonce leakage。到这里，新的问题自然出现：既然账户层不需要 pairing，为什么 BLS signatures、SNARK verifier 和 KZG 却总会把 pairing-friendly curves 拉进来？</p>
-<p>关键不在“这类曲线更先进”，而在“这类协议的 verifier 从一开始就需要另一种代数接口”。普通离散对数群擅长表达签名关系；pairing-friendly setting 则擅长把分散在多个群元素、多个约束甚至多个消息上的关系压缩成少数几个 pairing checks。也就是说，这里发生的不是曲线选型审美，而是 protocol verification compression。<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> <sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
-<p>所以这一篇不会把 pairing 写成完整教材。更有用的顺序是：先定义最小 bilinear map properties，再给出一个 minimal pairing equation pattern，随后分别说明 BLS signatures、SNARK verifier intuition 和 KZG opening verification 为什么会消费同一类接口。最后再把这些数学对象压成工程实现对接边界。</p>
-<blockquote>
-<p>Quick Note.
-This article defines the minimal bilinear map properties needed for protocol use. It also explains why pairings enable aggregate signature verification and polynomial opening verification, gives the minimal pairing equation pattern, and shows the mapping from bilinearity to protocol verification compression. It deliberately avoids expanding into full Miller-loop or final-exponentiation implementation details.</p>
-</blockquote>
-<h2 id="为什么某些协议一开始就需要-pairing">为什么某些协议一开始就需要 pairing</h2>
-<p>先把前 3 篇的结论拿回来。对账户签名、交易签名或普通公钥关系，verifier 要检查的通常只是：</p>
+<p>pairing-friendly curve 为协议提供两个源群和一个目标群。双线性可以压缩验证关系，也会把 point validation、subgroup、hash-to-curve 和 rogue-key 防护带进 verifier boundary。</p>
+<h2 id="最小-pairing-接口">最小 Pairing 接口</h2>
+<p>设 \(G_1,G_2,G_T\) 为阶为素数 \(r\) 的循环群，协议使用可高效计算的映射</p>
 \[
-sG \stackrel{?}= R + eP
-\]<p>或者 ECDSA 那种等价的标量关系。这里的对象仍然是单一群里的标量乘法和点加法。ordinary elliptic-curve groups 已经足够，不需要 pairing。</p>
-<p>但有些协议要做的是另一件事：它们希望把原本分散的多个关系压成紧凑验证。这种压缩不只是“少做几次乘法”，而是把验证目标改写到一个新的目标群里，让多个输入关系在双线性映射下发生对齐。此时，普通离散对数群接口就不够了。</p>
-<p>更直接地说，this is why pairings enable aggregate signature verification and polynomial opening verification. 协议不是先选择了一条很炫的曲线，再去找应用；而是 verifier 想要一个能够把高维关系压缩成少数检查的接口，结果自然落到了 pairing-friendly curves。</p>
-<h2 id="formal-definition最小-bilinear-map-properties">Formal Definition：最小 bilinear map properties</h2>
-<h3 id="群对象与映射">群对象与映射</h3>
-<p>设 \(G_1\)、\(G_2\)、\(G_T\) 是阶为素数 \(r\) 的群。pairing 的最小对象定义是一个映射</p>
+e:G_1\times G_2\longrightarrow G_T.
+\]<p>它满足双线性</p>
 \[
-e: G_1 \times G_2 \rightarrow G_T.
-\]<p>如果只从协议实现角度出发，这已经是第一步分叉：输入不再是“同一个群里的两个点”，而是两个源群中的元素，输出落到另一个目标群。</p>
-<h3 id="bilinearitynon-degeneracy-与-computability"><code>bilinearity</code>、non-degeneracy 与 computability</h3>
-<p>This section defines the minimal bilinear map properties needed for protocol use.</p>
-<p>协议层真正关心的最小性质通常只有三条。</p>
-<p>第一条是 bilinearity。对任意 \(P \in G_1\)、\(Q \in G_2\) 和标量 \(a,b \in \mathbb{F}_r\)，有</p>
+e(aP,bQ)=e(P,Q)^{ab},
+\]<p>以及 non-degeneracy：对生成元 \(P,Q\)，\(e(P,Q)\ne1\)。目标群乘法让 verifier 合并多项源群关系：</p>
 \[
-e(aP, bQ) = e(P, Q)^{ab}.
-\]<p>第二条是 non-degeneracy，也就是 pairing 不是把所有输入都压成单位元。存在某些 \(P,Q\) 使得</p>
+\prod_{i=1}^{k}e(P_i,Q_i)=1_{G_T}.
+\]<p>“少数 pairing checks”仍可能包含多个 Miller loops、final exponentiation 和昂贵输入验证。compression 描述 proof/verifier interface，不等同于低执行成本。</p>
+<h2 id="bls-单签名方程">BLS 单签名方程</h2>
+<p>以下采用 signature in G1、public key in G2 的记号。私钥 \(x\in\mathbb F_r^*\)，公钥与签名为</p>
 \[
-e(P,Q) \neq 1.
-\]<p>第三条是 efficient computability。协议当然还要求这个映射是可计算的，否则双线性只停在抽象定义里，没有 verifier 价值。</p>
-<p>把这三条放一起看，真正重要的是：pairing 允许 verifier 在目标群里看到源群标量关系的乘法结构。这就是双线性映射成为协议工具，而不是纯数学装饰的原因。</p>
-<h2 id="从双线性到-verifier-compression">从双线性到 verifier compression</h2>
-<h3 id="minimal-pairing-equation-pattern">minimal pairing equation pattern</h3>
-<p>This section gives the minimal pairing equation pattern.</p>
-<p>很多协议最后都会收束到同一种形状：</p>
+X=xG_2,
+\qquad
+\sigma=xH(m),
+\]<p>其中 \(H\) 是指定 ciphersuite 的 hash-to-curve。verifier 检查</p>
 \[
-e(P_1, Q_1)\cdot e(P_2, Q_2)\cdots e(P_k, Q_k) \stackrel{?}= 1_{G_T}.
-\]<p>或者等价地，把若干项移到等式两边：</p>
+e(\sigma,G_2)=e(H(m),X).
+\]<p>双线性给出 completeness：</p>
 \[
-e(A, B) \stackrel{?}= e(C, D).
-\]<p>这两个式子的重要性不在于它们“长得统一”，而在于大量不同来源的约束最终都能被搬到目标群里比较。verifier 不再逐条重做所有底层关系，而是检查一个被压缩后的 pairing product relation。</p>
-<h3 id="为什么双线性可以压缩验证关系">为什么双线性可以压缩验证关系</h3>
-<p>This section explains the mapping from bilinearity to protocol verification compression.</p>
-<p>双线性的核心收益，在于标量关系可以被带进目标群指数上。如果协议原本需要验证很多条“这个标量乘积、那个多项式商、那组签名公钥关系”是否同时成立，那么 pairing 允许这些关系先在源群中被编码，再在目标群中被合并。</p>
-<p>这就是 verifier compression 的直觉版本：</p>
+e(xH(m),G_2)=e(H(m),xG_2).
+\]<p>这条方程只说明正确签名会通过。完整验证还要检查公钥和签名编码、non-identity、curve membership、subgroup membership，以及 hash-to-curve ciphersuite 和 DST。</p>
+<h2 id="聚合签名与-rogue-key-attack">聚合签名与 Rogue-Key Attack</h2>
+<p>对 \(n\) 份签名，aggregate signature 为</p>
+\[
+\sigma_{\mathrm{agg}}=\sum_{i=1}^{n}\sigma_i.
+\]<p>若消息彼此不同，可以检查</p>
+\[
+e(\sigma_{\mathrm{agg}},G_2)
+=\prod_{i=1}^{n}e(H(m_i),X_i).
+\]<p>同消息快速聚合常把公钥也相加：</p>
+\[
+e(\sigma_{\mathrm{agg}},G_2)
+=e(H(m),\sum_iX_i).
+\]<p>第二个等式在开放注册环境中面临 rogue-key attack。攻击者看到诚实公钥 \(X_1\) 后，可以选择与它相关的公钥，例如 \(X_2=x_2G_2-X_1\)，使 aggregate key 等于 \(x_2G_2\)。攻击者随后只用 \(x_2\) 生成一份签名，却让等式看起来包含两个参与者。</p>
+<p>pairing equation 无法识别“公钥是否由独立 secret key 产生”。注册与消息规则必须补上这层语义。</p>
+<h2 id="三种标准化防护路径">三种标准化防护路径</h2>
+<p>截至 2026-08-08，CFRG 的 BLS Signatures 最新可见版本仍是 2025-11 的 Internet-Draft 06，尚未成为 RFC。它区分三种 scheme；实现应固定其中一种，不能混合 API。<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<h3 id="basic-scheme消息必须-distinct">Basic Scheme：消息必须 Distinct</h3>
+<p>Basic aggregate verification 要求所有 \(m_i\) 彼此不同。distinct-message 条件阻止攻击者把上面的 same-message rogue-key 构造直接套入聚合验证。调用方必须实际检查 distinctness，不能只依赖上层“通常不会重复”。</p>
+<h3 id="message-augmentation把公钥绑定进消息">Message Augmentation：把公钥绑定进消息</h3>
+<p>augmentation scheme 签名</p>
+\[
+m_i'=\mathsf{PK}_i\,\|\,m_i.
+\]<p>即使应用消息相同，不同公钥也会导出不同的 hash-to-curve 输入。serialization 必须 canonical；同一公钥的不同字节表示会破坏跨实现一致性。</p>
+<h3 id="proof-of-possession注册后做-same-message-fast-aggregate">Proof of Possession：注册后做 Same-Message Fast Aggregate</h3>
+<p>PoP scheme 要求每个 public key 随注册提供 proof of possession，并强制执行 <code>PopVerify</code>。通过 PoP 的 key 才能进入 same-message <code>FastAggregateVerify</code>。</p>
+<p>PoP 使用独立的 ciphersuite/DST 和规定的 public-key encoding，证明注册者知道对应 secret key；对业务消息的普通签名不能替代它。缓存 PoP 结果时要绑定 key bytes、scheme ID、ciphersuite version 与验证策略。</p>
+<h2 id="input-validation-是验证方程的一部分">Input Validation 是验证方程的一部分</h2>
+<h3 id="public-key-与-signature-validation">Public Key 与 Signature Validation</h3>
+<p><code>KeyValidate</code> 至少要求 public key：</p>
 <ul>
-<li>协议先把原始关系编码到群元素中</li>
-<li>双线性把多个源群关系搬运到目标群乘法里</li>
-<li>verifier 只需要检查少数几个 pairing equation</li>
+<li>解码为曲线上的点；</li>
+<li>位于正确的 prime-order subgroup；</li>
+<li>点不等于 identity。</li>
 </ul>
-<p>这并不意味着 pairing 免费。它只是把“很多普通关系”换成“少数昂贵但结构更强的关系”。为什么这仍然值得做，取决于协议是更在乎 prover 端结构，还是更在乎 verifier 端紧凑性。</p>
-<h2 id="bls-signaturessnark-verifier-与-kzg-的三种消费方式">BLS signatures、SNARK verifier 与 KZG 的三种消费方式</h2>
-<h3 id="bls-signatures"><code>BLS signatures</code></h3>
-<p><code>BLS signatures</code> 是 pairing-friendly curves 最直接的协议例子之一。设私钥为 \(x\)，公钥为 \(X=g_2^x\)，消息映射到群元素 \(H(m)\in G_1\)，签名为</p>
-\[
-\sigma = H(m)^x.
-\]<p>验证关系写成</p>
-\[
-e(\sigma, g_2) \stackrel{?}= e(H(m), X).
-\]<p>一旦进入聚合语境，多个签名和多个公钥仍然可以被压成少数 pairing checks。这里真正被消费的是 pairing 的 bilinearity，而不是“某条曲线更适合签名”这种笼统说法。</p>
-<h3 id="snark-verifier-intuition"><code>SNARK verifier intuition</code></h3>
-<p><code>SNARK verifier intuition</code> 不要求本文把 Groth16 或别的 pairing-based SNARK 全推一遍。更有用的直觉是：证明系统把原本高维、跨多项式、跨约束系统的关系编码进若干群元素，最后 verifier 只需要检查一个 pairing product equation 是否成立。</p>
-<p>也就是说，SNARK verifier 之所以喜欢 pairing，不是因为 pairing 本身神秘，而是因为它能把“很多约束同时成立”压缩成“少数群关系在目标群里对齐”。这和账户层签名完全不是一个接口层次。</p>
-<h3 id="kzg-opening-verification">KZG opening verification</h3>
-<p>KZG 更能把 pairing-friendly setting 的必要性说清。设 commitment 为 \(C\)，声称多项式在点 \(z\) 处取值 \(y\)，proof 为 \(\pi\)。当 prover 使用商多项式</p>
-\[
-q(X)=\frac{f(X)-y}{X-z}
-\]<p>构造 opening proof 时，verifier 最终要检查的可以压成</p>
-\[
-e(C / g_1^y, g_2) \stackrel{?}= e(\pi, g_2^{\tau-z}).
-\]<p>这里已经不是普通离散对数群上的“签名正确性”，而是 polynomial opening verification 被压成 pairing equation。于是 pairing-friendly curves 成为协议接口的一部分，而不是实现选配。</p>
-<h2 id="一张协议职责表">一张协议职责表</h2>
-<p>如果把三类协议并排写，会更容易看清 pairing-friendly curves 的角色。</p>
-<table>
-  <thead>
-      <tr>
-          <th>协议</th>
-          <th>verifier 想检查什么</th>
-          <th>pairing 在做什么</th>
-          <th>为什么普通群不够</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>BLS signatures</td>
-          <td>签名与公钥、消息的一致性</td>
-          <td>把签名关系搬到目标群里比较</td>
-          <td>需要紧凑聚合验证</td>
-      </tr>
-      <tr>
-          <td>SNARK verifier</td>
-          <td>多项式/约束系统编码后的证明关系</td>
-          <td>压缩很多约束为 pairing product checks</td>
-          <td>verifier 需要高密度压缩</td>
-      </tr>
-      <tr>
-          <td>KZG</td>
-          <td>opening claim 是否与 commitment 一致</td>
-          <td>把商多项式关系压成双线性检查</td>
-          <td>opening verification 天然依赖 pairing</td>
-      </tr>
-  </tbody>
-</table>
-<p>这张表背后的共同点只有一个：protocol motivation 不是“想用更新的曲线”，而是“想要一个能压 verifier 的双线性接口”。</p>
-<h2 id="工程实现对接">工程实现对接</h2>
-<h3 id="subgroup-checks-与-serialization">subgroup checks 与 serialization</h3>
-<p>pairing-friendly curves 真正进入工程世界后，第一层会出问题的通常不是 bilinearity 定义本身，而是输入边界：</p>
+<p>signature 与 PoP proof 也要按各自规范执行 group validation。跳过 subgroup checks 可能让小阶分量进入 pairing product；接受 identity public key 会对应零 secret key，并产生协议未预期的等价行为。</p>
+<h3 id="hash-to-curve-与-domain-separation">Hash-to-Curve 与 Domain Separation</h3>
+<p>RFC 9380 要求每个 hash-to-curve 实例使用非空 DST，并建议包含应用、版本和 ciphersuite 标识。BLS Basic、Augmentation、PoP signature 和 PoP proof 使用不同的 tags。<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
+<p>EIP-2537 的 Fp/Fp2 mapping precompiles 接收 field element 并输出 subgroup point。上层 BLS 实现仍要按 ciphersuite 完成 byte string 到 field、DST、<code>expand_message</code>、每次映射所需的 field elements 数量和点组合；不能把单次 precompile 调用当作完整 <code>hash_to_curve</code>。</p>
+<h3 id="message-binding">Message Binding</h3>
+<p>应用层还要明确消息 bytes 中是否包含 chain ID、fork version、role、epoch、object type 和 replay domain。BLS 库验证一个 byte string 的签名，不会替应用决定这个 byte string 是否唯一代表待授权动作。</p>
+<h2 id="snark-与-kzg-只消费-pairing-接口">SNARK 与 KZG 只消费 Pairing 接口</h2>
+<p>Groth16 把 QAP 与 CRS 关系编码成 verifier pairing equation；第 6 篇已经逐项展开 \(A,B,C\)、公开输入项和 \(\alpha,\beta,\gamma,\delta\) terms。</p>
+<p>KZG 把 polynomial opening 归约为 commitment/proof pairing relation；第 16 篇负责精确 SRS、opening equation、blob encoding 和 EIP-4844 integration。</p>
+<p>这两类协议共享双线性工具，不继承 BLS 的 message、PoP 或 rogue-key 规则；BLS 也不继承 KZG/Groth16 的 trusted setup。</p>
+<h2 id="工程审计清单">工程审计清单</h2>
+<ol>
+<li>明确 signature-in-G1 或 signature-in-G2 variant，拒绝跨 variant 编码；</li>
+<li>固定 Basic、Augmentation 或 PoP scheme，并按方案执行 distinctness/augmentation/PopVerify；</li>
+<li>对 public keys、signatures、aggregate signatures 和 PoP proofs 执行 non-identity、curve 与 subgroup validation；</li>
+<li>固定 hash-to-curve suite、DST、message serialization 和 application replay domain；</li>
+<li>将注册时 PoP 状态绑定到 canonical public-key bytes 和 scheme version；</li>
+<li>测试 rogue key、duplicate message、identity、wrong subgroup、malformed encoding 和 mixed ciphersuite；</li>
+<li>区分 library pairing success 与 application authorization success。</li>
+</ol>
+<h2 id="summary">Summary</h2>
 <ul>
-<li>点是否在正确子群里</li>
-<li>serialization / deserialization 是否严格</li>
-<li>cofactor clearing 是否在正确位置发生</li>
-<li>API 是否允许上层错误混用 G1、G2 和 GT 对象</li>
+<li>pairing 将源群标量关系搬到目标群，使 BLS、SNARK 和 KZG 获得紧凑验证接口。</li>
+<li>BLS 单签名 pairing equation 不覆盖聚合注册语义。</li>
+<li>Basic 要求 distinct messages；Augmentation 把 public key 纳入 message；PoP 通过注册证明支持 same-message fast aggregation。</li>
+<li>KeyValidate、signature validation、hash-to-curve DST 与 application message binding 都属于 verifier boundary。</li>
+<li>pairing 是共同工具；trusted setup、rogue-key 和 blob binding 仍由各协议分别承担。</li>
 </ul>
-<p>这些问题看起来像“实现细节”，但实际上直接决定 pairing verifier 是否在错误对象上工作。</p>
-<h3 id="curve-libraryprecompile-与-deployment-surface">curve library、precompile 与 deployment surface</h3>
-<p>在真实 Web3 系统里，curve library 和 deployment surface 也会反向塑造协议可用性：</p>
-<ul>
-<li>链上有没有相关 precompile</li>
-<li>共识层和执行层是否消费同一套曲线接口</li>
-<li>library 是否对 subgroup checks、serialization 和 constant-time 做了明确边界</li>
-</ul>
-<p>这也是下一篇要继续进入 BN254 和 BLS12-381 演化路径的原因。协议上需要 pairing，不等于系统里已经有可部署、可维护、可审计的 pairing surface。</p>
-<h3 id="本文故意不展开什么">本文故意不展开什么</h3>
-<p>This article avoids expanding into full Miller-loop or final-exponentiation implementation details.</p>
-<p>原因很简单：这一篇的目标是固定 pairing-friendly curves 的协议动机，而不是写一本 pairing 算法教程。到这个阶段，读者需要先搞清：</p>
-<ul>
-<li>bilinearity 为什么能压 verifier</li>
-<li>为什么 BLS、SNARK verifier 和 KZG 会共用这一类接口</li>
-<li>为什么 pairing-friendly curves 不是普通曲线的升级版</li>
-</ul>
-<p>在此之前直接冲进 Miller loop 或 final exponentiation，会把“为什么需要它”这条主线打散。</p>
-<h2 id="总结">总结</h2>
-<p>pairing-friendly curves 不是更先进的普通曲线，而是另一类协议接口的代数舞台。只要协议要验证的还是普通签名关系，普通离散对数群就够了；一旦 verifier 想要把分散的关系压缩成少数检查，pairing 就会自然进入系统设计。</p>
-<p>所以这一篇最想固定下来的判断线只有一句：pairing-friendly curves 的价值，不在曲线名称本身，而在 bilinearity 如何把协议验证从“逐条重做关系”改写成“检查被压缩后的目标群等式”。</p>
-<p>下一篇进入 Ethereum 中配对友好曲线的演化路径时，焦点就会从数学接口继续落到工程现实：为什么 BN254 先落地，为什么 BLS12-381 形成升级压力，以及 precompile 与 gas 成本如何反向决定密码学方案的可部署性。</p>
+<h2 id="references">References</h2>
 <div class="footnotes" role="doc-endnotes">
 <hr>
 <ol>
 <li id="fn:1">
-<p>Dan Boneh, Ben Lynn, and Hovav Shacham, <em>Short Signatures from the Weil Pairing</em>.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p>Boneh et al., <em>BLS Signatures</em>, <code>draft-irtf-cfrg-bls-signature-06</code>, November 2025, <a href="https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature/06/" target="_blank" rel="noopener noreffer ">https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature/06/</a>.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 <li id="fn:2">
-<p>Aniket Kate, Gregory M. Zaverucha, and Ian Goldberg, <em>Constant-Size Commitments to Polynomials and Their Applications</em>.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p>RFC 9380, <em>Hashing to Elliptic Curves</em>, <a href="https://www.rfc-editor.org/rfc/rfc9380.html" target="_blank" rel="noopener noreffer ">https://www.rfc-editor.org/rfc/rfc9380.html</a>.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
 </div></div><div class="post-footer" id="post-footer">
@@ -306,7 +251,7 @@ e(C / g_1^y, g_2) \stackrel{?}= e(\pi, g_2^{\tau-z}).
                             <a class="link-to-markdown" href="/pairing-friendly-curves-motivation/index.md" target="_blank">阅读原始文档</a>
                         </span></div>
             <div class="post-info-share">
-                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="https://galoishlee.github.io/pairing-friendly-curves-motivation/" data-title="Pairing-Friendly Curves 的数学结构与协议动机" data-hashtags="cryptography,ecc,pairing,bls,snark,kzg,web3"><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="https://galoishlee.github.io/pairing-friendly-curves-motivation/" data-hashtag="cryptography"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Hacker News" data-sharer="hackernews" data-url="https://galoishlee.github.io/pairing-friendly-curves-motivation/" data-title="Pairing-Friendly Curves 的数学结构与协议动机"><i class="fab fa-hacker-news fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Line" data-sharer="line" data-url="https://galoishlee.github.io/pairing-friendly-curves-motivation/" data-title="Pairing-Friendly Curves 的数学结构与协议动机"><i data-svg-src="/lib/simple-icons/icons/line.min.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="https://galoishlee.github.io/pairing-friendly-curves-motivation/" data-title="Pairing-Friendly Curves 的数学结构与协议动机"><i class="fab fa-weibo fa-fw" aria-hidden="true"></i></a></span>
+                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="https://galoishlee.github.io/pairing-friendly-curves-motivation/" data-title="Pairing-Friendly Curves：双线性接口与 BLS 聚合边界" data-hashtags="cryptography,ecc,pairing,bls,snark,kzg,web3"><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="https://galoishlee.github.io/pairing-friendly-curves-motivation/" data-hashtag="cryptography"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Hacker News" data-sharer="hackernews" data-url="https://galoishlee.github.io/pairing-friendly-curves-motivation/" data-title="Pairing-Friendly Curves：双线性接口与 BLS 聚合边界"><i class="fab fa-hacker-news fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Line" data-sharer="line" data-url="https://galoishlee.github.io/pairing-friendly-curves-motivation/" data-title="Pairing-Friendly Curves：双线性接口与 BLS 聚合边界"><i data-svg-src="/lib/simple-icons/icons/line.min.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="https://galoishlee.github.io/pairing-friendly-curves-motivation/" data-title="Pairing-Friendly Curves：双线性接口与 BLS 聚合边界"><i class="fab fa-weibo fa-fw" aria-hidden="true"></i></a></span>
             </div>
         </div>
     </div>
@@ -319,7 +264,7 @@ e(C / g_1^y, g_2) \stackrel{?}= e(\pi, g_2^{\tau-z}).
     </div>
 
     <div class="post-nav"><a href="/ecc-security-hnp-ehnp/" class="prev" rel="prev" title="椭圆曲线签名的安全性分析：从 ECDLP 到 HNP、EC-HNP 与 EHNP"><i class="fas fa-angle-left fa-fw" aria-hidden="true"></i>椭圆曲线签名的安全性分析：从 ECDLP 到 HNP、EC-HNP 与 EHNP</a>
-            <a href="/ethereum-bn254-bls12-381-evolution/" class="next" rel="next" title="Ethereum 中配对友好曲线的演化路径：从 BN254 到 BLS12-381">Ethereum 中配对友好曲线的演化路径：从 BN254 到 BLS12-381<i class="fas fa-angle-right fa-fw" aria-hidden="true"></i></a></div>
+            <a href="/ethereum-bn254-bls12-381-evolution/" class="next" rel="next" title="Ethereum 配对曲线接口史：BN254 与 Pectra 后的 BLS12-381">Ethereum 配对曲线接口史：BN254 与 Pectra 后的 BLS12-381<i class="fas fa-angle-right fa-fw" aria-hidden="true"></i></a></div>
 </div>
 <div id="comments"><div id="giscus" class="comment"></div><noscript>
                 Please enable JavaScript to view the comments powered by <a href="https://giscus.app">Giscus</a>.

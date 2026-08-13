@@ -1,20 +1,13 @@
 # 椭圆曲线签名的安全性分析：从 ECDLP 到 HNP、EC-HNP 与 EHNP
 
 
-> Reading: ECDLP is the baseline, not the whole risk surface.
+> Scope. 本文从 ECDSA 方程构造 bounded-nonce-error 的 HNP/CVP instance，再说明 EC-HNP、EHNP 与真实 signer leakage 的适用边界。
 
-前两篇已经把 ECC 子系列里最容易混淆的两件事拆开了: 哪些协议只消费普通离散对数群，哪些协议需要 pairing；以及为什么账户层长期绑定 secp256k1。这一篇继续沿着账户层往下走，但焦点不再是“签名接口长什么样”，而是“签名接口在哪里失守”。
-
-对椭圆曲线签名来说，曲线层首先给出的安全基线是 `ECDLP security assumption`。如果敌手只能看到公钥 \(P=dG\)，却拿不到关于私钥 \(d\) 和临时标量 \(k\) 的额外泄漏，那么攻击目标仍然是离散对数问题本身。但真实系统并不总是在这个理想模型里运行。wallet and signing implementations 会暴露 nonce 生成、缓存访问、功耗、分支、fault handling 和接口复用等边界，而这些边界往往把问题从“解曲线上的离散对数”改写成“恢复带泄漏的 secret scalar”。[^howgrave] [^ryan]
-
-ECDSA 的危险点尤其集中在 nonce。只要签名方程里的 nonce 有重复、偏置、部分泄漏，或者可由 side-channel trace 提供不完整信息，攻击者面对的就不再是 black-box ECDLP，而是某种 hidden-number style relation。也正是因此，HNP / EC-HNP / EHNP 不是只存在于格论教科书里的标签，而是现实账户系统在弱随机数、硬件钱包、远程 signer 和实现缺陷下会真正碰到的攻击视角。[^biasednonce] [^hlavac]
-
-> Quick Note.
-> This article connects ECDSA nonce leakage to hidden-number style linear constraints. It also distinguishes HNP, EC-HNP, and EHNP rather than flattening them into a generic lattice-attack label, covers nonce bias, partial leakage, and side-channel trace models relevant to wallet and signing implementations, and separates curve-level security from implementation leakage and protocol misuse.
+`ECDLP security assumption` 是曲线层基线。wallet and signing implementations 若泄漏 nonce 的偏置、部分位或 side-channel trace，攻击目标会转化为多条共享私钥的近似模线性关系。[^howgrave] [^ryan] [^biasednonce] [^hlavac]
 
 <!--more-->
 
-## Threat Model：曲线层安全不是签名实现的全部安全
+## Threat Model：曲线层与 Signer 泄漏
 
 ### `ECDLP security assumption` 给出的基线
 
@@ -26,7 +19,7 @@ P = dG,
 
 如果敌手只能把公钥当作黑盒群元素来观察，那么它需要恢复私钥 \(d\)。这就是 ECDLP 的基本形状。曲线参数选择、群阶、实现是否避免小子群或 invalid-curve 问题，这些都属于 curve-level security。
 
-但对 ECDSA 系统来说，仅有这条基线远远不够。真实敌手常常不是只看见 \(P\)，而是还能收集大量签名 \((r_i, s_i)\)、消息哈希 \(z_i\)、签名时间、功耗轨迹、窗口访存模式或故障注入后的异常执行结果。此时问题已经不是“能否直接求解 \(d\) 的离散对数”，而是“能否把带泄漏的 nonce 约束整理成可恢复 \(d\) 的线性关系”。
+ECDSA 敌手还可能收集签名 \((r_i,s_i)\)、消息哈希 \(z_i\)、时间、功耗、窗口访存或故障执行结果。此时需要判断这些观测能否约束 nonce，并进一步恢复 \(d\)。
 
 ### 实现泄漏与协议误用如何改变问题类型
 
@@ -36,7 +29,7 @@ P = dG,
 - 实现层：nonce 生成、partial nonce leakage、wNAF trace、cache timing、power trace、fault injection
 - 协议层：签名接口复用、跨域消息处理、错误的 deterministic nonce 上下文、重复签名状态
 
-这三层经常被混着说，结果是攻击报告一旦写到“格攻击恢复 ECDSA 私钥”，读者会误以为是曲线本身失守。更准确的说法是：many practical breaks come from implementation leakage and protocol misuse, not from a direct failure of the curve-level ECDLP assumption.
+格攻击恢复 ECDSA 私钥通常利用实现泄漏或协议误用，并不直接否定曲线层 ECDLP 假设。
 
 ## 从 ECDSA signing equation 到 hidden-number style relation
 
@@ -70,15 +63,13 @@ rd - sk + z \equiv 0 \pmod n.
 
 ### 把 nonce 泄漏改写成线性约束
 
-This section derives the hidden-number style relation from the ECDSA signing equation.
-
 如果攻击者完全知道某次签名的 \(k\)，那么
 
 \[
 d \equiv (sk - z) r^{-1} \pmod n,
 \]
 
-私钥会被立即恢复。真实攻击更常见的不是完整泄漏，而是 `nonce bias and partial nonce leakage`。于是可以把 nonce 写成
+私钥会被立即恢复。对 `nonce bias and partial nonce leakage`，把 nonce 写成
 
 \[
 k_i = \hat{k}_i + \delta_i,
@@ -96,9 +87,87 @@ s_i(\hat{k}_i + \delta_i) \equiv z_i + r_i d \pmod n,
 r_i d - s_i \delta_i \equiv s_i \hat{k}_i - z_i \pmod n.
 \]
 
-一旦 \(\delta_i\) 的范围足够小，或者样本足够多，这组关系就会变成典型的 hidden-number style linear constraints。攻击者不再直接求解离散对数，而是利用部分已知的 nonce 结构，把未知量压进格约化或最近向量类问题。
+一旦 \(\delta_i\) 的范围足够小，或者样本足够多，这组关系就会变成典型的 hidden-number style linear constraints。攻击者可以利用部分已知的 nonce 结构，把私钥恢复转化为格约化或最近向量类问题。
 
 这个转化解释了为什么 ECDSA 对 nonce 异常敏感：签名等式本身就把 secret key 和 ephemeral nonce 放进了同一条可线性化的约束里。
+
+### 从 bounded error 到一个 CVP 格基
+
+为了看清“可线性化”怎样变成格问题，先把每条 ECDSA 方程乘以 \(s_i^{-1}\)：
+
+\[
+a_i = r_i s_i^{-1} \bmod n, \qquad
+b_i = z_i s_i^{-1} \bmod n.
+\]
+
+若泄漏模型给出
+
+\[
+k_i = \hat{k}_i + \varepsilon_i,
+\qquad |\varepsilon_i| < B,
+\]
+
+再令 \(c_i=b_i-\hat{k}_i\)，就存在整数 \(q_i\) 使
+
+\[
+a_i d+c_i-q_i n=\varepsilon_i.
+\]
+
+这里应把 \(c_i\) 和误差都理解为居中的整数代表元；若跨越模 \(n\) 的边界，\(q_i\) 会吸收对应的整倍数。取缩放因子
+
+\[
+W=\left\lceil \frac{n}{B}\right\rceil,
+\]
+
+考虑下面这个行格基：
+
+\[
+L=
+\begin{pmatrix}
+Wn & 0 & \cdots & 0 & 0\\
+0 & Wn & \cdots & 0 & 0\\
+\vdots & \vdots & \ddots & \vdots & \vdots\\
+0 & 0 & \cdots & Wn & 0\\
+Wa_1 & Wa_2 & \cdots & Wa_m & 1
+\end{pmatrix}.
+\]
+
+整数系数 \((-q_1,\ldots,-q_m,d)\) 生成格向量
+
+\[
+v=\bigl(W(a_1d-q_1n),\ldots,W(a_md-q_mn),d\bigr).
+\]
+
+对目标向量
+
+\[
+t=(-Wc_1,\ldots,-Wc_m,0),
+\]
+
+二者之差恰为
+
+\[
+v-t=(W\varepsilon_1,\ldots,W\varepsilon_m,d).
+\]
+
+由于 \(WB\) 与 \(n\) 同量级，前 \(m\) 个坐标被压进一个受控范围；求 \(t\) 附近的格向量时，最后一个坐标会直接给出私钥候选 \(d\)。这只是便于展示结构的 CVP 嵌入。实际成功率还取决于样本数、泄漏位数、误差分布、居中取值是否处理正确，以及所用约化和枚举算法。已知低位时通常还要先做模缩放；各样本误差界不同或带分类噪声时，EHNP 会使用逐坐标权重、不等式约束或额外嵌入，不能照搬同一个格基。
+
+一个小整数例子可以核对坐标。取 \(n=101\)、\(d=37\)、\(B=4\)，令
+
+\[
+(a_1,a_2,a_3)=(7,19,43),\quad
+(c_1,c_2,c_3)=(46,1,26),\quad
+(q_1,q_2,q_3)=(3,7,16).
+\]
+
+逐项计算 \(a_i d+c_i-q_i n\)，得到 \((2,-3,1)\)，确实满足误差界。此时 \(W=26\)，由上述格基产生的 \(v\) 与目标 \(t\) 之差为
+
+\[
+v-t=(52,-78,26,37)
+    =26(2,-3,1)\mathbin{\|}37.
+\]
+
+前三个坐标记录缩放后的 nonce 误差，最后一个坐标保留私钥候选。真实攻击会用远大于 101 的群阶和更多签名样本；这个例子只验证嵌入的代数接线。
 
 ## HNP、EC-HNP 与 EHNP 的区别
 
@@ -114,26 +183,24 @@ t_i \alpha + b_i \approx a_i
 
 ### EC-HNP：把约束放回椭圆曲线签名接口
 
-EC-HNP 的意义，是把 HNP 的抽象关系落回 ECDSA 或相关 elliptic-curve 签名接口。此时 hidden number 不再是抽象变量，而是和签名方程直接耦合的私钥或 nonce 相关量。攻击者观测到的是：
+EC-HNP 把 HNP 的抽象关系落回 ECDSA 或相关 elliptic-curve 签名接口。此时 hidden number 是和签名方程直接耦合的私钥或 nonce 相关量。攻击者观测到：
 
 - 签名样本 \((r_i, s_i)\)
 - 消息哈希 \(z_i\)
 - 某种关于 nonce 的偏置信息或部分位信息
 
-于是 HNP 的“近似线性关系”不再是外部给定，而是从 ECDSA signing equation 中系统地产生出来。In this sense, EC-HNP is the elliptic-curve instantiation of the hidden-number viewpoint.
+于是 HNP 的近似线性关系由 ECDSA signing equation 系统地产生；EC-HNP 这个名称强调的正是其椭圆曲线签名来源。
 
 ### EHNP：泄漏模型变丰富时会发生什么
 
-EHNP 常用来表示 extended hidden number problem 视角，也就是泄漏模型不再只是“某些高位或低位已知”，而是允许更复杂的不规则信息，例如：
+EHNP 常用来表示 extended hidden number problem 视角，允许泄漏模型包含比“某些高位或低位已知”更复杂的不规则信息，例如：
 
 - windowed multiplication 泄漏出的局部窗口信息
 - `wNAF trace` 暗示的 signed-digit 模式
 - 带噪声的 side-channel 分类结果
 - 非连续 bit positions 的偏置信息
 
-This article shows how leakage assumptions change the attack model from HNP to EC-HNP and EHNP.
-
-从写作上更重要的一点是，不要把 HNP、EC-HNP 与 EHNP 压成一个宽泛的“lattice attack”标签。差异不只在名词，而在攻击者能看到什么、误差边界有多小、样本需求有多少，以及恢复步骤如何建模。
+HNP、EC-HNP 与 EHNP 不能压成一个宽泛的“lattice attack”标签。攻击者能看到什么、误差边界有多小、样本需求有多少，以及恢复步骤如何建模，都会随泄漏模型变化。
 
 ## 把攻击前提映射到真实的 Web3 签名环境
 
@@ -159,7 +226,7 @@ This article shows how leakage assumptions change the attack model from HNP to E
 - `wNAF trace` 暴露的 signed-digit 模式
 - 异常处理路径泄漏出的重试或归约信息
 
-Return of the Hidden Number Problem 这一脉络的重要性就在于，它把这些 seemingly low-level side-channel observations 和高层私钥恢复直接连了起来。[^ryan]
+*Return of the Hidden Number Problem* 把这些底层 side-channel observations 与高层私钥恢复直接连了起来。[^ryan]
 
 ### fault injection、重放与接口误用
 
@@ -169,9 +236,7 @@ fault injection 不一定总会落到 HNP 类问题，但它经常会扩大泄�
 - 让 deterministic nonce 的输入上下文不完整
 - 诱导 signer 重复使用部分内部状态
 
-这些情况有些更像协议误用，有些更像实现缺陷。区分这两类很重要，因为“如何修补”完全不同。修曲线参数解决不了 deterministic nonce 上下文拼接错误；加更多样本也不一定能修复一个会在故障下注入重复状态的签名服务。
-
-This article maps attack preconditions to realistic Web3 signing environments.
+这些情况有些属于协议误用，有些属于实现缺陷，修复路径也不同。修曲线参数解决不了 deterministic nonce 上下文拼接错误；增加测试样本也无法修复一个会在故障下注入重复状态的签名服务。
 
 在 Web3 语境里，可以把这些环境粗分为三类：
 
@@ -189,9 +254,7 @@ This article maps attack preconditions to realistic Web3 signing environments.
 | 实现层 | nonce 和标量乘是否泄漏 | nonce bias、partial nonce leakage、cache/power/EM leakage、`wNAF trace` | constant-time、signer isolation、侧信道加固 |
 | 协议层 | 接口是否在正确上下文中使用 | 域分离错误、deterministic nonce 上下文缺失、重放与状态复用 | API 边界、域分离、状态管理与审计 |
 
-This section separates curve-level security from implementation leakage and protocol misuse.
-
-很多争论卡住，是因为有人把所有问题都归为“曲线不安全”，也有人把所有问题都归为“实现写烂了”。更准确的看法是：curve-level security defines the algebraic baseline, while implementation leakage and protocol misuse define the practical attack surface.
+很多争论卡住，是因为一方把所有问题归为“曲线不安全”，另一方又只责怪实现。曲线层安全定义代数基线，实现泄漏与协议误用共同构成实际攻击面。
 
 ## 工程实现对接
 
@@ -218,7 +281,7 @@ RFC6979 解决的是：
 - 标量乘和模运算保持 constant-time
 - 尽量避免将 `wNAF`、窗口表访问和异常分支暴露成可测 side-channel
 - 将 signer 放在最小可见接口后面，减少外部对签名过程的观测面
-- 对硬件设备单独考虑 power / EM / fault model，而不是套用软件系统假设
+- 对硬件设备单独建立 power / EM / fault model，避免套用软件系统假设
 
 ### 审计时该检查什么
 
@@ -231,13 +294,13 @@ RFC6979 解决的是：
 - wallet and signing implementations 是否把消息域、链 ID、账户上下文与 deterministic nonce 输入正确绑定
 - 是否有硬件钱包、HSM、远程 signer 各自独立的 threat model 与 side-channel 假设
 
-真正值得警惕的不是某篇论文里的格参数有多花，而是系统是否在持续制造“同一个 secret scalar 出现在许多条近似线性关系里”的条件。
+审计重点应落在系统是否持续制造“同一个 secret scalar 出现在许多条近似线性关系里”的条件，而非论文里某一组格参数的复杂程度。
 
 ## 总结
 
-ECDLP 仍然是椭圆曲线签名安全性的基线，但它不是现实风险面的全部。对 ECDSA 而言，一旦 nonce 偏置、部分泄漏或 side-channel 进入系统，攻击者面对的就不再是纯粹的离散对数，而是 hidden-number style relation。
+ECDLP 仍然是椭圆曲线签名安全性的基线。对 ECDSA 而言，一旦 nonce 偏置、部分泄漏或 side-channel 进入系统，攻击问题会从离散对数转化为 hidden-number style relation。
 
-所以第 3 篇真正想固定下来的判断框架只有一句：先问曲线层有没有给出足够强的代数基线，再问 signer 实现是否持续泄漏了把基线绕开的信息。前一个问题决定“理论上难不难解”，后一个问题决定“现实里会不会被攻破”。
+判断框架可以压成两个问题：曲线层是否给出足够强的代数基线；signer 实现是否持续泄漏了绕开该基线的信息。前者约束理论求解难度，后者决定现实攻击面。
 
 下一篇进入 pairing-friendly curves 时，这个框架仍然有效。曲线类型会改变协议接口，但不会取消一个事实：实际安全性永远是 algebraic assumption、implementation boundary 和 protocol discipline 的交集。
 

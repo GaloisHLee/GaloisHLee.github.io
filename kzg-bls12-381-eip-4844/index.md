@@ -1,167 +1,187 @@
-# KZG 多项式承诺的曲线基础及其协议应用
+# KZG、BLS12-381 与 EIP-4844 Blob 工作流
 
 
-> Reading: KZG turns polynomial objects into deployable commitments.
+> Scope. 本文给出 KZG 到 EIP-4844 的精确对象链：blob bytes、evaluation-form polynomial、commitment、versioned hash、blob proof、sidecar validation 与 `0x0a` point-evaluation precompile。
 
-到 ECC 子系列的最后一篇，问题已经收缩得很具体了。前面几篇分别回答了 why not one curve、账户层为什么停在 secp256k1、pairing-friendly curves 为什么进入 verifier、以及 Ethereum 为什么在 BN254 与 BLS12-381 之间形成长期工程张力。到了 EIP-4844，pairing-friendly curve 不再只是 verifier 的数学背景，而是直接进入 data-availability commitment workflow。
-
-这里真正要理解的，不是“BLS12-381 为什么常出现”，而是“KZG commitments 为什么会自然进入 blob workflow”。如果一个协议只需要对数据做普通哈希承诺，那么 pairing-friendly curve 完全可以不出现；但如果协议既想对多项式对象做常数大小承诺，又想对某个 evaluation claim 给出紧凑 opening proof，那么 verifier 最终就会落到 pairing equation 上，而这也是 KZG commitments and opening proofs rely on pairing-friendly curves 的根本原因。[^kzg] [^eip4844]
-
-所以这一篇的顺序会比“直接讲 blob”更慢半步：先定义 polynomial commitment object，再写 minimal KZG opening verification equation，随后把这个对象映射到 `EIP-4844 blobs` 的 commitment / proof / verification workflow，最后把 `trusted setup` 从尾注抬成 first-class protocol constraint，并在文末给出工程实现对接。 
-
-> Quick Note.
-> This article explains why KZG commitments and opening proofs rely on pairing-friendly curves. It also gives the minimal KZG opening verification equation, shows the role of BLS12-381 in modern Ethereum data-availability commitments, maps the polynomial commitment object to the blob-commitment workflow in EIP-4844, and makes trusted setup a first-class protocol constraint rather than an afterthought.
+EIP-4844 没有把 blob 直接交给 EVM。consensus layer 传播 blob sidecars，execution payload 保存 commitment 的 versioned hash；KZG 将两者绑定，并提供点值验证接口。[^eip4844] [^deneb-kzg]
 
 <!--more-->
 
-## 为什么 KZG 会进入 EIP-4844
+## 从 Blob Bytes 到多项式
 
-如果把 `EIP-4844 blobs` 理解成“链上多了一种大数据对象”，会漏掉关键点。EIP-4844 真正要解决的不是把字节串丢进链里，而是让协议能够围绕这些数据对象建立可验证、可传递、可压缩的承诺接口。
-
-这就是为什么 blob 不是普通哈希承诺。哈希可以证明“这个字节串对应这个 digest”，但它不直接提供多项式 evaluation claim 的紧凑 opening structure。KZG 则不同：它把一个多项式对象压成常数大小 commitment，同时允许 prover 对“在点 \(z\) 处，值是否为 \(y\)”这类 claim 给出紧凑证明。
-
-于是 BLS12-381 在 modern Ethereum data-availability commitments 里的角色就变得具体了：它不是“某条大家现在更喜欢的曲线”，而是 KZG verifier 需要的 pairing-friendly setting 的工作曲线。
-
-## Formal Object：`KZG commitments`
-
-### structured reference string
-
-KZG 的起点不是消息，而是多项式 \(f(X)\)。为了对它做 commitment，协议首先需要一个 structured reference string。最小语境下，可以把它理解成某个隐藏标量 \(\tau\) 诱导出来的一组群元素，例如
+一个 EIP-4844 blob 固定包含 4096 个 field elements，每个占 32 bytes：
 
 \[
-g_1, g_1^{\tau}, g_1^{\tau^2}, \ldots
+4096\times32=131072\ \text{bytes}.
 \]
 
-以及配套的目标群侧对象。这里已经出现了本文必须单独抬出来的约束：`trusted setup`。因为 commitment object 不是从空气中长出来的，它依赖一个结构化参考字符串，而这正是 KZG 和普通无结构承诺的根本区别。
-
-### 多项式承诺与 opening claim
-
-对多项式 \(f(X)\)，KZG commitment 可以压成
+每个 32-byte chunk 都必须编码一个严格小于 BLS12-381 scalar-field modulus
 
 \[
-C = g_1^{f(\tau)}.
+r=52435875175126190479447740508185965837690552500527637822603658699938581184513
 \]
 
-这就是 `KZG commitments` 的最小对象。接下来，如果 prover 想证明
+的元素。解析器不能先模 \(r\) 归约非法输入；non-canonical element 必须被拒绝。
+
+这 4096 个元素构成多项式 \(p\) 在 4096 次单位根域上的 evaluations。规范将 polynomial 表示为 evaluation form，并使用 bit-reversal permutation 对齐 roots of unity 与 Lagrange setup。把 128 KiB 直接视作系数数组会得到错误 commitment；索引次序是 interoperability 的一部分。
+
+## KZG Commitment 与 Opening
+
+### Structured Reference String
+
+抽象 KZG SRS 包含
 
 \[
-f(z) = y,
+[1]_1,[\tau]_1,\ldots,[\tau^d]_1
 \]
 
-那么它需要给出一个 opening proof \(\pi\)，使 verifier 不必知道整个 \(f(X)\)，也不必看到 \(f(\tau)\) 的秘密结构，就能检查这个 claim 是否成立。
-
-## minimal KZG opening verification equation
-
-### 商多项式视角
-
-KZG opening proof 的关键在于商多项式
+以及 verifier 所需的 G2 powers。对 coefficient-form polynomial
 
 \[
-q(X)=\frac{f(X)-y}{X-z}.
+p(X)=\sum_{i=0}^{d}a_iX^i,
 \]
 
-这个对象存在的前提正是 \(f(z)=y\)。如果 claim 为真，那么 \(f(X)-y\) 可以被 \((X-z)\) 整除，于是 prover 可以围绕 \(q(X)\) 构造证明对象。
-
-### pairing verification 形状
-
-This section gives the minimal KZG opening verification equation.
-
-在最小形状下，verifier 要检查的是
+commitment 为
 
 \[
-e(C / g_1^y, g_2) \stackrel{?}= e(\pi, g_2^{\tau-z}).
+C=\sum_{i=0}^{d}a_i[\tau^i]_1=[p(\tau)]_1.
 \]
 
-这就是 `minimal KZG opening verification equation`。
+Deneb 规范针对 evaluation form 使用 `KZG_SETUP_LAGRANGE`，因此 `blob_to_kzg_commitment` 直接计算 4096 个 Lagrange-basis G1 points 与 blob evaluations 的 MSM。输出 \(C\) 是 48-byte compressed G1 point。
 
-一旦这条式子出现，为什么 `KZG commitments and opening proofs rely on pairing-friendly curves` 就已经不需要再靠口号解释了。左边编码的是 commitment 与 claimed value 的差，右边编码的是商多项式与结构化参考字符串的关系。verifier 真正比较的，不再是普通群里的签名等式，而是 pairing equation。
+### 单点 Opening Equation
 
-## 从 polynomial commitment object 到 blob workflow
+若声称 \(p(z)=y\)，定义商多项式
 
-### blob commitment、proof 与 verifier
+\[
+q(X)=\frac{p(X)-y}{X-z}
+\]
 
-This section gives the mapping from polynomial commitment object to blob-commitment workflow in EIP-4844.
+并令 proof
 
-把抽象对象压到 `blob-commitment workflow in EIP-4844`，可以得到下面这张表：
+\[
+\pi=[q(\tau)]_1.
+\]
 
-| KZG 对象 | 协议角色 | EIP-4844 语境 |
-| --- | --- | --- |
-| 多项式 \(f(X)\) | 被承诺的数据对象 | blob 对应的数据多项式表示 |
-| commitment \(C\) | 常数大小承诺 | blob commitment |
-| evaluation claim \((z, y)\) | 想验证的点值关系 | 某个 opening query |
-| proof \(\pi\) | opening proof | blob verification proof |
-| pairing verifier | 检查 claim 是否成立 | 共识/验证流程中的 KZG verification |
+verifier 检查
 
-这张表后面的关键结论是：EIP-4844 不是“先发明了 blob，再随手挑了 KZG”；而是 data-availability commitment workflow 需要一个既能紧凑承诺多项式对象、又能紧凑验证 opening claim 的接口，而 KZG 正好提供了这组对象。
+\[
+e(C-[y]_1,[1]_2)
+=e(\pi,[\tau]_2-[z]_2).
+\]
 
-### `BLS12-381` 在工作流里的角色
+右侧用 SRS 中的 \([\tau]_2\) 构造 \([\tau-z]_2\)。等式只在 commitment、\(z\)、\(y\)、proof 与同一 SRS 对齐时成立。
 
-`BLS12-381` 在这里的角色非常直接：它提供 KZG verifier 所依赖的 pairing-friendly setting。换句话说，curve choice 不是外围实现细节，而是 commitment object 能否被实际验证的一部分。
+## Blob Proof 如何绑定整份数据
 
-这也是为什么上一章的 Ethereum 曲线演化不能单独看。`BLS12-381` 在 modern Ethereum data-availability commitments 中的重要性，不是因为它“流行”，而是因为 blob commitment 和 opening proof 的 verifier 最终消费的就是这一类 pairing-friendly curve interface。
+`compute_blob_kzg_proof(blob)` 先计算 commitment，再用 domain-separated transcript
 
-## `trusted setup` 不是尾注
+\[
+z=H(\texttt{FSBLOBVERIFY\_V1\_}\,\|\,\mathsf{uint64be}(4096)\,\|\,\text{blob}\,\|\,C)\bmod r
+\]
 
-### 为什么 setup 在 KZG 里是结构性约束
+得到 evaluation challenge，随后为 \(p(z)\) 构造 KZG proof。challenge 同时吸收完整 blob 与 commitment，所以 prover 不能在看到 \(z\) 后替换数据或承诺。
 
-很多工程叙事会把 trusted setup 写成“当然还有个 ceremony”。这种写法太轻。更准确的说法是：在 KZG 里，setup assumptions 是 commitment object 的一部分。如果结构化参考字符串的生成过程不可信，那么整个安全边界都会被污染。
+`verify_blob_kzg_proof` 会重新解析 blob、重算同一 challenge 和 \(y=p(z)\)，再调用单点 KZG verification。batch verifier 另用 `RCKZGBATCH___V1_` 域分离，把全部 commitments、points、values 和 proofs 吸收后生成 batching challenge。
 
-This article makes trusted setup a first-class protocol constraint rather than an afterthought.
+这一区分很重要：普通 `verify_kzg_proof(C,z,y,pi)` 检查调用方给出的一个 evaluation claim；`verify_blob_kzg_proof(blob,C,pi)` 还负责从 blob 与 commitment 导出 challenge，并证明 commitment 对应这份完整 blob。
 
-也就是说，`trusted setup` 不是 KZG 旁边的行政手续，而是协议本体的一部分。它和 pairing-friendly curve 一样，都是 verifier interface 的组成条件。
+## Commitment 到 Versioned Hash
 
-### 工程师该如何理解 toxic waste 风险
+blob transaction 的 execution payload 不携带完整 blob 或 48-byte commitment，只携带 32-byte versioned hashes。EIP-4844 定义
 
-如果用工程语言重写这个问题，真正需要问的是：
+\[
+\mathsf{vh}(C)=\texttt{0x01}\,\|\,\mathsf{SHA256}(C)[1:32].
+\]
 
-- setup ceremony 的假设是什么
-- 哪些对象必须被销毁或不可恢复
-- library 和 integration 是否默认了 setup 输入永远可信
+版本字节允许未来引入其他 commitment scheme。execution layer 的 32-byte 引用因此不能直接取普通 `sha256(C)`；漏掉首字节替换会产生不可互操作的交易。
 
-只要这些前提没有被明确写进协议和实现边界里，KZG integration 就是不完整的。
+网络传播的 blob transaction wrapper 包含
 
-## 工程实现对接
+\[
+(\text{tx payload},\ \text{blobs},\ \text{commitments},\ \text{proofs}).
+\]
 
-### library boundary 与 serialization
+节点至少检查：
 
-现实系统里最先会出问题的，通常不是 pairing 公式写错，而是 object boundary 不清：
+1. transaction 内的 versioned-hash list 与 blobs、commitments、proofs 三个列表长度一致；
+2. 每个 commitment 的 versioned hash 等于交易中的对应引用；
+3. 每个 blob、commitment 与 proof 通过 blob KZG verification，允许使用 batch verifier。
 
-- commitment、proof 和 evaluation input 的 serialization 是否一致
-- library 是否把 BLS12-381 群对象与 KZG object 清晰分开
-- verifier 调用方是否明确知道哪些输入已经做 subgroup checks
+beacon block body 保存 `blob_kzg_commitments`，blob data 作为 sidecars 传播和保存；execution layer 负责交易中的 versioned hashes、blob gas 与相关有效性条件。EVM contract 无法直接读取 blob bytes。
 
-这些看起来像实现细节，但实际上直接决定 blob verification integration 是否可靠。
+## `0x0a` Point-Evaluation Precompile
 
-### `blob-verification integration`
+EIP-4844 在地址 `0x0a` 定义固定 192-byte 输入：
 
-对协议工程师来说，`blob-verification integration` 真正要关心的是：在哪一层消费 commitment、在哪一层消费 opening proof、哪一段系统承担 verification，以及 setup assumptions 是否被正确继承到运行环境里。
+| Offset | Length | Object |
+| ---: | ---: | --- |
+| 0 | 32 | versioned hash |
+| 32 | 32 | \(z\) |
+| 64 | 32 | \(y\) |
+| 96 | 48 | commitment \(C\) |
+| 144 | 48 | proof \(\pi\) |
 
-如果这些接线位置不清，系统很容易退化成“数学对象是对的，部署对象是糊的”。这也是为什么 KZG 的工程实现对接必须同时包含：
+precompile 先检查
 
-- 曲线与 pairing library 边界
-- setup ceremony 假设
-- serialization 与 proof object 约束
-- verifier workflow 的责任划分
+\[
+\mathsf{vh}(C)=\text{input.versioned\_hash},
+\]
 
-### 作为 ECC 子系列的收尾
+再检查 \(p(z)=y\) 的 KZG proof。\(z,y\) 使用大端格式并必须严格小于 \(r\)。成功时返回两个 padded 32-byte values：4096 与 \(r\)；固定 gas 为 50,000。
 
-到这里，ECC 子系列实际上收束成了一条很稳定的判断线：
+这个接口不接收 blob，也不证明某个 192-byte claim 来自当前交易。调用合约要自行把 versioned hash 绑定到 `BLOBHASH` opcode 返回值或其他可信上下文。EIP-2537 的通用 BLS12-381 pairing precompile `0x0f` 也不会自动完成这层 transaction binding。
 
-- 账户层问题先问普通离散对数群接口
-- verifier compression 问 pairing-friendly curve
-- 进入 Ethereum 工程现实后，再问 precompile、gas、deployment friction
-- 进入 KZG / blob workflow 后，再把 `trusted setup` 和 object boundary 拉回主轴
+## Trusted Setup 的边界
 
-也就是说，曲线从来不是孤立选型，而是协议接口、实现边界和部署现实的交点。
+KZG binding 依赖没有攻击者掌握可恢复的 \(\tau\)。若 toxic waste 泄漏，攻击者可能为同一 commitment 构造不一致 openings。mainnet preset 与本地测试用的 insecure/minimal setup 不能混用。
 
-## 总结
+Deneb 的 preset 需要：
 
-KZG 之所以会成为 EIP-4844 blob workflow 的核心，不是因为它“先进”，而是因为它把 polynomial commitment object 和 opening proof 压成了实际可消费的 verifier interface。于是 pairing-friendly curve 在这里不再是背景知识，而是 commitment / proof / verification 整条链上的工作曲线。
+- 4096 个 monomial-form G1 setup points；
+- 65 个 G2 setup points；
+- 4096 个 Lagrange-form G1 commitments。
 
-因此这一篇最想固定下来的判断线是：如果协议要对多项式对象做紧凑承诺，并对 evaluation claim 做紧凑验证，那么 KZG 会自然进入画面；而一旦 KZG 进入画面，`BLS12-381` 与 `trusted setup` 也就不再是可选注释，而是协议主轴本身。
+客户端或库加载 setup 时要验证来源、格式、数量和网络配置。可信 ceremony 的安全声明通常是“至少一名参与者正确销毁秘密贡献”；artifact 分发和版本选择仍需审计。[^ceremony]
 
-作为 ECC 子系列收尾，这也把前面 6 篇连成了一条线：不同曲线不是被“偏好”出来的，而是被账户接口、verifier compression、Ethereum execution surface 和 deployment constraints 一起推出来的。
+## 对象与责任清单
 
-[^kzg]: Aniket Kate, Gregory M. Zaverucha, and Ian Goldberg, *Constant-Size Commitments to Polynomials and Their Applications*.
-[^eip4844]: EIP-4844, *Shard Blob Transactions*.
+| 对象 | 长度/规模 | 主要验证责任 |
+| --- | ---: | --- |
+| blob | 131072 bytes | 4096 个 canonical field elements |
+| KZG commitment | 48 bytes | valid G1 encoding；identity 按规范允许 |
+| KZG proof | 48 bytes | 与 commitment 相同的 G1 validation |
+| versioned hash | 32 bytes | `0x01 || sha256(C)[1:]` |
+| blob proof challenge | 1 field element | 吸收 domain、degree、blob、commitment |
+| point-evaluation input | 192 bytes | hash binding + canonical \(z,y\) + KZG opening |
+| trusted setup | 4096/65/4096 points | 网络、格式、来源和完整性一致 |
+
+## 常见接线错误
+
+- 把 blob chunks 当 coefficient form，忽略 evaluation order 和 bit reversal；
+- 对大于等于 \(r\) 的 field element 先取模再承诺；
+- 只验证 KZG proof，漏掉 commitment 到 versioned hash 的绑定；
+- 混淆 blob proof challenge 与外部指定的 point evaluation；
+- 把 sidecar 可用性当作 execution-layer contract 已验证的事实；
+- 在生产网络加载测试 setup；
+- 把 EIP-2537 通用 pairing 与 EIP-4844 `0x0a` 专用接口视为等价调用。
+
+## Summary
+
+EIP-4844 的 KZG 链可以逐项复核：
+
+1. 131072-byte blob 解析为 4096 个 canonical scalar-field elements；
+2. evaluations 与 Lagrange SRS 做 MSM，产生 48-byte commitment；
+3. blob 与 commitment 经域分离哈希产生 opening point，并生成 blob KZG proof；
+4. commitment 映射为 `0x01 || sha256(C)[1:]`，进入 transaction payload；
+5. sidecar validation 绑定 blob、commitment、proof 与 versioned hash；
+6. `0x0a` 对一个 192-byte point-evaluation claim 执行 hash binding 和 KZG verification；
+7. 整条链共享 mainnet trusted setup 与 BLS12-381 scalar/group encoding。
+
+## References
+
+[^kzg]: Aniket Kate, Gregory M. Zaverucha, and Ian Goldberg, *Constant-Size Commitments to Polynomials and Their Applications*, ASIACRYPT 2010, <https://www.iacr.org/archive/asiacrypt2010/6477178/6477178.pdf>.
+[^eip4844]: *EIP-4844: Shard Blob Transactions*, <https://eips.ethereum.org/EIPS/eip-4844>.
+[^deneb-kzg]: Ethereum Consensus Specs, *Deneb -- Polynomial Commitments*, <https://github.com/ethereum/consensus-specs/blob/dev/specs/deneb/polynomial-commitments.md>.
+[^ceremony]: Ethereum Foundation, *KZG Ceremony*, <https://ceremony.ethereum.org/>.
 

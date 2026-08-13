@@ -26,7 +26,7 @@
                             "url": "https:\/\/galoishlee.github.io\/images\/Apple-Devices-Preview.png",
                             "width":  3200 ,
                             "height":  2048 
-                        }],"genre": "posts","keywords": "cryptography, arithmetization, r1cs, qap, air","wordcount":  3630 ,
+                        }],"genre": "posts","keywords": "cryptography, arithmetization, r1cs, qap, air","wordcount":  3720 ,
         "url": "https:\/\/galoishlee.github.io\/arithmetization-r1cs-qap-air\/","datePublished": "2025-12-04T08:00:00+08:00","dateModified": "2026-05-30T20:37:52+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
             "@type": "Organization",
             "name": "Halois","logo": "https:\/\/s2.loli.net\/2024\/03\/15\/3hzW1UX5dHkIKuL.png"},"author": {
@@ -106,7 +106,7 @@
             <div class="toc-content" id="toc-content-auto"></div>
         </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">从算术电路到 R1CS、QAP 与 AIR</h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Halois</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/cryptography/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Cryptography</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2025-12-04">2025-12-04</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 3630 字&nbsp;
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2025-12-04">2025-12-04</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 3720 字&nbsp;
                 <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 8 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
@@ -138,6 +138,7 @@
         <li><a href="#boundary-constraints">Boundary Constraints</a></li>
         <li><a href="#transition-constraints">Transition Constraints</a></li>
         <li><a href="#polynomial-view-of-the-trace">Polynomial View Of The Trace</a></li>
+        <li><a href="#把一条-fibonacci-trace-写成-composition-polynomial">把一条 Fibonacci Trace 写成 Composition Polynomial</a></li>
         <li><a href="#why-air-feels-different">Why AIR Feels Different</a></li>
       </ul>
     </li>
@@ -153,16 +154,16 @@
   </ul>
 </nav></div>
             </div><div class="content" id="content"><blockquote>
-<p>Reading: arithmetization as interface design, not notation churn.</p>
+<p>Scope: circuit 到 R1CS/QAP，以及 trace 到 AIR 的两条算术化路径。</p>
 </blockquote>
-<p>前面三篇一直在准备同一件事：证明系统不会直接消费“某个程序跑对了”这种语义句子。它们消费的是某种 algebraic surface，最好能被承诺、挑战、开点、低度测试或者 pairing equation 直接处理。到了这一篇，主角不再是 transcript skeleton，而是 computation 本身如何被翻译成代数约束。</p>
+<p>证明系统需要可承诺、可开点或可低度测试的 algebraic surface。本篇处理 computation 到代数约束的翻译。</p>
 <p>如果只用一句话概括算术化，它就是把“计算正确”改写成“某个 witness 满足一组 field 上的代数关系”。但这句话还不够，因为后面的证明系统并不直接吃“很多条关系”。它们更喜欢的是：</p>
 <ul>
 <li>向量上的 rank-1 constraints</li>
 <li>多项式上的恒等式或整除关系</li>
 <li>execution trace 上的 transition constraints</li>
 </ul>
-<p>所以这一篇真正要写清楚的不是名词，而是两条链：</p>
+<p>需要展开的对象是两条转换链：</p>
 \[
 \text{circuit} \longrightarrow \text{R1CS} \longrightarrow \text{QAP}
 \]<p>以及</p>
@@ -170,12 +171,12 @@
 \text{trace} \longrightarrow \text{AIR}.
 \]<p>两条链的共同目标都是同一个：把 computation 变成一个证明系统能消费的 polynomial object。<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> <sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup> <sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup></p>
 <h2 id="算术化到底在改什么">算术化到底在改什么</h2>
-<p>先固定 statement 形式。</p>
+<p>先固定 instance 形式。</p>
 <p>给定公开输入 \(x\) 和私有 witness \(w\)，我们想证明某个计算关系</p>
 \[
 \mathcal{R}(x, w) = 1.
 \]<p>这里的“计算关系”可以来自程序、电路、状态机或执行轨迹。问题是，大多数现代证明系统并不擅长直接验证程序语义。它们擅长的是在有限域 \(\mathbb{F}\) 上检查某种代数条件。</p>
-<p>所以算术化做的事不是优化实现细节，而是更换 statement surface。它把原来的问题：</p>
+<p>算术化更换 verifier 接收的 instance surface。原问题是：</p>
 <blockquote>
 <p>是否存在 witness，使某个 computation 正确执行？</p>
 </blockquote>
@@ -186,7 +187,7 @@
 <p>这一步一做，后面的证明系统才有抓手。因为承诺方案、开点协议、低度测试、sumcheck、pairing 检查，这些工具本来就是围绕代数对象设计的。</p>
 <blockquote>
 <p>Key Observation.
-arithmetization 改变的不是 witness 的真假，而是 verifier 最终消费 statement 的接口类型。</p>
+arithmetization 保留 witness relation，同时改变 verifier 消费它的代数表示。</p>
 </blockquote>
 <h2 id="从算术电路到-r1cs">从算术电路到 R1CS</h2>
 <p>最常见的起点是 arithmetic circuit。</p>
@@ -306,7 +307,7 @@ P_{\mathbf{w}}(r_1)=0,\qquad P_{\mathbf{w}}(r_2)=0,
 \]<p>自然就得到</p>
 \[
 P_{\mathbf{w}}(X)=H(X)Z(X).
-\]<p>这里值得记住的不是某个显式插值系数，而是接口变化：</p>
+\]<p>插值完成后，接口依次变化为：</p>
 <ul>
 <li>电路里我们想的是 gate correctness</li>
 <li>R1CS 里我们想的是 row-wise bilinear constraints</li>
@@ -314,7 +315,7 @@ P_{\mathbf{w}}(X)=H(X)Z(X).
 </ul>
 <p>后面 Groth16 正是继续吃这条接口。</p>
 <h2 id="从执行轨迹到-air">从执行轨迹到 AIR</h2>
-<p>QAP 不是唯一算术化路线。STARK 系证明系统走的是另一条主线：不是从静态 constraint matrix 出发，而是从 execution trace 出发。</p>
+<p>STARK 系证明系统从 execution trace 出发，形成另一条算术化路径。</p>
 <h3 id="trace-table">Trace Table</h3>
 <p>设某个计算在离散时间步上展开。可以把每一步的寄存器状态记成一行，把不同寄存器记成列，得到 trace table：</p>
 \[
@@ -341,18 +342,78 @@ T_{i+2} - T_{i+1} - T_i = 0.
 \[
 \Phi\big(T(i), T(i+1), \dots, T(i+\ell)\big)=0
 \]<p>在所有有效步上成立。</p>
-<p>这说明 AIR 的 statement surface 不是“某一行满足某个 rank-1 条件”，而是“整张表在相邻行之间满足某些低度递推关系”。</p>
+<p>AIR 的 instance 是整张表在相邻行之间满足低度递推关系。</p>
 <h3 id="polynomial-view-of-the-trace">Polynomial View Of The Trace</h3>
 <p>和 QAP 一样，AIR 最终也会进入多项式世界。常见做法是把每一列 trace 在某个评估域上插值成列多项式：</p>
 \[
 t_j(X),\qquad j=1,\dots,k.
 \]<p>然后把 boundary 和 transition constraints 改写成这些列多项式在评估域上的恒等式。为了把多条约束收束成单一低度检查对象，通常还会构造 composition polynomial，把各条约束按随机系数组合在一起。</p>
-<p>这里先不深入 FRI 细节，只保留接口：</p>
+<p>这里先保留 FRI 所需的接口：</p>
 <ul>
 <li>trace table 被插值成列多项式</li>
 <li>transition / boundary constraints 被组合成低度约束声明</li>
 <li>后续 STARK 证明系统验证的是这些多项式对象的低度性和一致性</li>
 </ul>
+<h3 id="把一条-fibonacci-trace-写成-composition-polynomial">把一条 Fibonacci Trace 写成 Composition Polynomial</h3>
+<p>在 \(\mathbb{F}_{17}\) 中取四次单位根 \(\omega=4\)，于是评估域为</p>
+\[
+H=\{1,4,16,13\}.
+\]<p>考虑四行 Fibonacci trace：</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: right">行</th>
+          <th style="text-align: right">域点</th>
+          <th style="text-align: right">trace 值</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: right">0</td>
+          <td style="text-align: right">\(1\)</td>
+          <td style="text-align: right">\(1\)</td>
+      </tr>
+      <tr>
+          <td style="text-align: right">1</td>
+          <td style="text-align: right">\(4\)</td>
+          <td style="text-align: right">\(1\)</td>
+      </tr>
+      <tr>
+          <td style="text-align: right">2</td>
+          <td style="text-align: right">\(16\)</td>
+          <td style="text-align: right">\(2\)</td>
+      </tr>
+      <tr>
+          <td style="text-align: right">3</td>
+          <td style="text-align: right">\(13\)</td>
+          <td style="text-align: right">\(3\)</td>
+      </tr>
+  </tbody>
+</table>
+<p>插值后得到唯一的三次以下多项式</p>
+\[
+t(X)=6+6X+4X^2+2X^3 \pmod {17},
+\]<p>它在 \(H\) 上依次取值 \((1,1,2,3)\)。前两行是 boundary constraints：</p>
+\[
+t(1)=1,\qquad t(4)=1.
+\]<p>二阶转移关系在起点集合 \(S=\{1,4\}\) 上写成</p>
+\[
+N(X)=t(\omega^2X)-t(\omega X)-t(X)=0.
+\]<p>直接代入 \(t\) 可得</p>
+\[
+N(X)=11+15X+4X^2+4X^3=(X-1)(X-4)(4X+7).
+\]<p>因此 transition quotient</p>
+\[
+Q_{\mathrm{tr}}(X)=\frac{N(X)}{(X-1)(X-4)}=4X+7
+\]<p>确实是低度多项式。boundary quotients 也可显式写出：</p>
+\[
+Q_0(X)=\frac{t(X)-1}{X-1}=2X^2+6X+12,
+\]\[
+Q_1(X)=\frac{t(X)-1}{X-4}=2X^2+12X+3.
+\]<p>verifier 给出随机系数 \(\alpha_0,\alpha_1,\alpha_2\) 后，prover 形成</p>
+\[
+C(X)=\alpha_0Q_0(X)+\alpha_1Q_1(X)+\alpha_2Q_{\mathrm{tr}}(X).
+\]<p>这一条小 trace 已经经过了完整路径：表格、插值、boundary、transition、vanishing divisor、quotient、composition。第 7 篇会继续对同一个 \(C(X)\) 做 oracle commitment 与 FRI 查询。</p>
 <h3 id="why-air-feels-different">Why AIR Feels Different</h3>
 <p>R1CS/QAP 更像“静态约束系统”：一次性写下所有门级关系。</p>
 <p>AIR 更像“时序约束系统”：写下初始条件与状态转移规则，让整段计算轨迹自己展开。</p>
@@ -379,14 +440,14 @@ t_j(X),\qquad j=1,\dots,k.
 SNARK / STARK 的关键差异不只是 commitment scheme 或 trusted setup；更前面的一层差异其实已经出现在它们吃进去的 arithmetization interface 上。</p>
 </blockquote>
 <h3 id="why-this-changes-the-next-article">Why This Changes The Next Article</h3>
-<p>下一篇讲多项式承诺时，真正的输入就不再是“一个程序”或“一个电路”，而是：</p>
+<p>下一篇的多项式承诺直接接收以下对象：</p>
 <ul>
 <li>QAP 里的 \(A_{\mathbf{w}}, B_{\mathbf{w}}, C_{\mathbf{w}}, H, Z\)</li>
 <li>或 AIR 里的 trace polynomials 与 composition polynomial</li>
 </ul>
-<p>也就是说，多项式承诺一篇并不是突然引入全新对象，而是在消费这一篇已经制造好的 algebraic surface。</p>
+<p>多项式承诺将消费这一篇构造出的 algebraic surface。</p>
 <h2 id="summary">Summary</h2>
-<p>算术化这一步做的，不是把 computation 换个说法，而是把它翻译成证明系统能消费的代数接口。</p>
+<p>算术化把 computation 翻译成证明系统可消费的代数接口。</p>
 <p>对电路路线来说：</p>
 <ol>
 <li>先把电路 wire 排成 witness vector</li>
@@ -406,7 +467,7 @@ A_{\mathbf{w}}(X)B_{\mathbf{w}}(X) - C_{\mathbf{w}}(X) = H(X)Z(X)
 <li>用 boundary constraints 和 transition constraints 描述合法执行</li>
 <li>再把这些约束插值成列多项式与 composition polynomial</li>
 </ol>
-<p>两条路线都在做同一件事：把 computation 改写成 polynomial identity 或 low-degree constraint。后面的 SNARK 与 STARK，不是直接证明“程序跑对了”，而是在证明这些算术化对象满足相应的代数声明。</p>
+<p>两条路线都把 computation 改写成 polynomial identity 或 low-degree constraint。后续 SNARK 与 STARK 分别证明这些算术化对象满足对应的代数声明。</p>
 <h2 id="references">References</h2>
 <div class="footnotes" role="doc-endnotes">
 <hr>

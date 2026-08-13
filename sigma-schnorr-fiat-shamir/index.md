@@ -1,7 +1,7 @@
 # Sigma 协议的统一视角：Schnorr、表示证明与 Fiat-Shamir
 
 
-> Reading: sigma protocols as the first reusable proof skeleton of the series.
+> Scope: Sigma transcript、special soundness、special HVZK 与 Fiat-Shamir 边界。
 
 上一篇把 Pedersen 承诺写成了一个 relation：
 
@@ -9,9 +9,9 @@
 C = g^m h^r.
 \]
 
-这一篇开始研究，怎样围绕这种 relation 构造一个既能 extraction、又能 simulation 的三步证明骨架。真正需要记住的不是 “Schnorr” 这个名字，而是同一个模板：first message 先把 witness 压进一个承诺式对象，verifier 给出一个公币 challenge，prover 再用线性响应把 witness 带回来。
+这一篇围绕该 relation 构造一个可提取、可模拟的三步证明骨架：first message 承诺随机量，verifier 给出 public-coin challenge，prover 用线性 response 绑定 witness。
 
-Sigma 协议之所以重要，不是因为它是某个古典协议家族，而是因为它把三件后面一直会重复出现的东西压进了同一份 transcript：
+同一份 Sigma transcript 同时承载三类对象：
 
 - commitment / first message
 - extractor 需要的两份 accepting transcripts
@@ -45,7 +45,7 @@ verifier 最后检查某个验证方程是否成立。
 \tau = (a, e, z),
 \]
 
-那么 Sigma 协议最核心的不是“只有三步”，而是这三步同时满足三条性质：
+Sigma 协议还要求这三步同时满足三条性质：
 
 - completeness
 - special soundness
@@ -80,7 +80,7 @@ special soundness 和 special HVZK 看起来像两条不同性质，实际上它
 
 最经典的 sigma 协议是 Schnorr 证明离散对数。
 
-取一个 prime-order 循环群 \(G = \langle g \rangle\)，阶为 \(q\)。statement 是一个群元素
+取一个 prime-order 循环群 \(G = \langle g \rangle\)，阶为 \(q\)。public instance 是一个群元素
 
 \[
 y = g^x,
@@ -199,7 +199,7 @@ x = (z - z')(e - e')^{-1} \pmod q.
 
 如果 first message 不同，就无法把 \(a\) 消掉；如果 response 不是线性的，也很难得到单步求逆式的 witness 恢复。
 
-所以 special soundness 不是一句抽象标签，而是一个非常具体的 transcript algebra 条件。
+special soundness 因而是一个具体的 transcript algebra 条件。
 
 ### Soundness Error And Challenge Space
 
@@ -209,7 +209,7 @@ special soundness 说的是：若你已经拿到两份不同 challenge 的接受
 
 在单次交互里，作弊 prover 若没有 witness，通常最多只能提前准备一个对某个 challenge 有效的响应。因此 challenge 空间越大，撞上 verifier 实际 challenge 的概率越小。这个概率上界正是 sigma 协议 soundness error 的来源之一。
 
-所以这里不要把 special soundness 误读成“只要接受一次就必然抽出 witness”。真正的提取叙事通常还要结合 rewinding、forking 或多次交互。
+一次接受不足以运行上述 extractor；完整提取还要结合 rewinding、forking 或多次交互。
 
 ## Special HVZK：先选 Challenge 再倒推 Transcript
 
@@ -278,9 +278,9 @@ a = g^r = g^{z-ex} = g^z y^{-e}.
 
 ## 从 Schnorr 到表示证明
 
-Schnorr 只是单个离散对数的最小例子。真正更一般、也更贴近上一篇 Pedersen 承诺的是 proof of representation。
+Schnorr 的向量推广是 proof of representation，也正好覆盖上一篇的 Pedersen opening relation。
 
-设公开 statement 为
+设 public instance 为
 
 \[
 Y = \prod_{i=1}^n g_i^{x_i},
@@ -350,7 +350,7 @@ z_i - z_i' = (e - e')x_i \pmod q.
 x_i = (z_i - z_i')(e - e')^{-1} \pmod q.
 \]
 
-也就是说，Schnorr extractor 不是一个孤立技巧，而是表示证明的坐标级版本。
+Schnorr extractor 可视为表示证明 extractor 的单坐标版本。
 
 ### Pedersen Opening Is Already A Representation Proof
 
@@ -368,7 +368,7 @@ Y = C,\qquad (g_1, g_2) = (g,h),\qquad (x_1, x_2) = (m,r)
 
 上即可。
 
-这就是 sigma 协议统一视角真正有用的地方：不同对象看起来不同，但 transcript skeleton 与提取/模拟逻辑没有变。
+表示对象改变后，transcript skeleton 与提取/模拟逻辑保持不变。
 
 ## Fiat-Shamir：收益与边界一起到来
 
@@ -414,7 +414,7 @@ verifier 自己重算 \(e\) 再做原本的验证方程检查。
 e = H(x,a).
 \]
 
-这意味着“从同一个 \(a\) 得到两个不同 \(e\)”不再是原协议里的自然事件，而变成了对随机预言机进行 rewinding 或 forking 的证明技术问题。
+要从同一个 \(a\) 得到两个不同 challenge，证明者必须在随机预言机模型中使用 rewinding 或 forking 技术。
 
 也就是说，proof obligation 从
 
@@ -424,7 +424,52 @@ e = H(x,a).
 
 - 如何在随机预言机模型里制造两次不同回答，从而喂给同一个 extractor 公式
 
-代数部分没变，模型和技术变了。
+extractor 的代数公式保持不变，获得两份 transcript 的模型已经改变。
+
+### Forking 需要哪些条件
+
+一个典型 ROM 提取器固定 adversary 的随机带，并观察它对关键 oracle 输入的查询。第一次运行中，oracle 对
+
+\[
+\mathsf{tag}\,\|\,\mathsf{encode}(x)\,\|\,\mathsf{encode}(a)\,\|\,\mathsf{context}
+\]
+
+回答 \(e\)。第二次运行复用相同随机带和关键查询之前的全部 oracle 回答，只把该查询的回答改为 \(e'\)。若 adversary 再次输出有效证明，就得到
+
+\[
+(a,e,z),\qquad (a,e',z'),
+\]
+
+并可调用原来的 special-soundness extractor。
+
+这一步依赖几个明确条件：
+
+1. adversary 在输出证明前确实查询了上述 oracle 输入；
+2. first message \(a\) 在关键查询前已经固定；
+3. 两次运行到关键查询为止具有相同前缀；
+4. 证明必须给出 non-negligible 的成功概率，forking loss 才能被界定。
+
+因此，forking lemma 承担的是“如何获得第二个 challenge”的概率论义务；witness 恢复仍由 \(x=(z-z')(e-e')^{-1}\) 完成。
+
+### Domain Separation 与 Canonical Encoding
+
+Fiat-Shamir 的实际输入需要包含协议域标签、instance、first message 和必要上下文：
+
+\[
+e=H(\mathsf{protocol\_id}\,\|\,\mathsf{encode}(x)\,\|\,\mathsf{encode}(a)\,\|\,\mathsf{context}).
+\]
+
+`protocol_id` 防止同一组群元素跨协议复用；canonical encoding 防止同一对象存在多个字节表示；context 应覆盖消息、会话或递归层等会改变 instance 语义的输入。漏掉任何一项，都可能让 challenge 绑定到错误的证明实例。
+
+### Simulation 需要 Oracle Programming
+
+交互式 simulator 可以先选 \((e,z)\) 再求 \(a=g^z y^{-e}\)。Fiat-Shamir 版本还必须让哈希返回这个预选的 \(e\)。在 ROM 中，simulator 会在输入
+
+\[
+\mathsf{protocol\_id}\,\|\,\mathsf{encode}(x)\,\|\,\mathsf{encode}(a)\,\|\,\mathsf{context}
+\]
+
+上编程 oracle。证明必须分析该输入是否已被查询、编程导致的 abort 概率，以及模拟 oracle 与真实随机预言机的分布距离。这项能力来自 ROM；标准模型中不能直接假设可编程哈希。
 
 ### HVZK Does Not Automatically Become Full NIZK
 
@@ -457,13 +502,13 @@ Fiat-Shamir 最常见的误读是：
 
 ## Summary
 
-Sigma 协议真正统一的是一套 transcript skeleton：
+Sigma 协议提供一套可复用的 transcript skeleton：
 
 1. 先发一个 witness-independent 的 first message
 2. 再接受 public challenge
 3. 最后用线性 response 把 witness 带回验证方程
 
-Schnorr 是这套骨架的最小例子，因为它把所有关键对象都压成一条式子
+Schnorr 用一条等式连接所有关键对象：
 
 \[
 g^z = a y^e.
@@ -487,7 +532,7 @@ a = g^z y^{-e}
 
 同一个模板推广后就是表示证明，而上一篇的 Pedersen opening relation 本来就是一个二元表示证明。
 
-Fiat-Shamir 则说明，这个骨架可以被折叠成非交互对象，但不是无代价的“自动编译”：交互没了，随机预言机、forking、simulation boundary 这些证明义务会立刻补上。
+Fiat-Shamir 将该骨架变成非交互对象，同时引入随机预言机、forking、domain separation、canonical encoding 与 oracle programming 等证明义务。
 
 下一层开始进入算术化时，commit-challenge-response 的骨架不会消失，只会被搬到更复杂的多项式与约束系统上。
 

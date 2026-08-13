@@ -1,35 +1,28 @@
 # secp256k1 的协议定位与签名机制
 
 
-> Reading: same curve, different signature interfaces.
+> Scope. 本文比较 secp256k1 上的 ECDSA 与 BIP-340 Schnorr：验证关系、编码、nonce、malleability、domain separation，以及 Bitcoin/Ethereum 的消费方式。
 
-上一篇已经把 Web3 里的曲线职责图画出来了。这一篇只把账户层单独拎出来：为什么 Bitcoin 和 Ethereum 长期把 secp256k1 当作账户与交易签名曲线，而不是换到 pairing-friendly curve；以及为什么在同一条曲线上，ECDSA 和 Schnorr 会导向不同的协议接口和工程边界。
-
-账户层消费的不是 pairing，也不是多项式 opening proof，而是普通离散对数群上的签名验证关系。这件事决定了 secp256k1 的核心价值并不在“它是哪条曲线”，而在“它背后的实现生态、签名接口和安全边界是否足够稳定”。因此这篇文章真正要比较的对象不是 secp256k1 vs BLS12-381，而是 secp256k1 上的 ECDSA vs Schnorr。[^sec2] [^bip340]
-
-如果把账户层写成“曲线教程”，重点会跑偏。更有用的顺序是：先说明 secp256k1 为什么留在账户层，再写 ECDSA 的最小验证关系和它对 nonce 的敏感性，再写 Schnorr 如何在同一条曲线上改写签名接口，最后把这些差异落到 Bitcoin、Ethereum、`libsecp256k1`、RFC 6979 与钱包实现的现实接口上。[^rfc6979] [^libsecp]
-
-> Quick Note.
-> This article separates ECDSA and Schnorr verification logic while keeping both on the same curve family. It also explains protocol fit for Bitcoin and Ethereum account usage, and connects implementation constraints to constant-time scalar arithmetic.
+账户层消费普通离散对数群上的签名关系。secp256k1 的长期地位来自既有账户语义、成熟实现和硬件生态；签名机制再决定 nonce、编码与组合性质。[^sec2] [^bip340] [^rfc6979] [^libsecp]
 
 <!--more-->
 
 ## 为什么账户层长期绑定 secp256k1
 
-在 Web3 语境里，账户层首先要解决的问题不是“如何压 verifier”，而是“如何让某个公开账户标识稳定地绑定一个可验证的签名接口”。这意味着账户层消费的是普通离散对数群上的签名关系，而不是 pairing-friendly curve 上的双线性验证结构。
+账户层要让公开账户标识稳定绑定一个可验证签名接口，因此消费普通离散对数群上的签名关系。
 
-secp256k1 在这里之所以长期稳定，不是因为它抽象上“最先进”，而是因为它同时满足了几件现实事情：
+secp256k1 同时满足几项现实条件：
 
 - 它有稳定的标准参数来源
 - 它在 Bitcoin 和 Ethereum 里长期部署
 - 它拥有高质量实现和成熟审计历史
 - 它足以支撑账户层所需的签名验证接口
 
-换句话说，账户层没有动机为了不存在的 verifier 压缩需求去切换到 pairing-friendly curve。账户层真正需要的是一个实现成熟、常数时间、接口边界清晰的 prime-order group setting，而 secp256k1 恰好已经满足这一点。[^sec2]
+账户层需要实现成熟、常数时间且接口清晰的 prime-order subgroup；secp256k1 的既有部署已经满足这一要求。[^sec2]
 
 ## ECDSA：历史主力接口
 
-在 secp256k1 上，账户层最熟悉的历史接口是 ECDSA。它不是因为曲线本身特别“像 ECDSA”才绑定在一起，而是因为长期系统实现首先围绕它组织起来。
+ECDSA 是 secp256k1 账户系统的历史主力接口，钱包、交易格式和恢复 API 长期围绕它组织。
 
 ### 最小签名与验证关系
 
@@ -63,9 +56,7 @@ u_1 = z s^{-1}, \qquad u_2 = r s^{-1},
 r \stackrel{?}= x(u_1 G + u_2 P) \bmod n.
 \]
 
-This is the minimal ECDSA verification equation.
-
-这个形式已经足够说明账户层的接口特征：验证者只需要普通群上的标量乘法和点加法，不需要 pairing，也不需要额外的 verifier algebra。
+验证者只需要普通群上的标量乘法和点加法。
 
 ### 为什么 ECDSA 对 nonce 异常敏感
 
@@ -85,7 +76,7 @@ k = s^{-1}(z + rd) \bmod n.
 
 这意味着只要 \(k\) 有重复、偏置或部分泄漏，私钥 \(d\) 就可能被直接恢复或转化为后续的 hidden-number style 问题。也就是说，ECDSA 的安全边界不只取决于离散对数假设，还强烈依赖 nonce 生成和实现侧信道。[^rfc6979]
 
-所以 RFC 6979 的意义并不是“给 ECDSA 一个可选优化”，而是在工程上把随机 nonce 生成这个脆弱点尽量收紧为 deterministic procedure。它不改变 ECDSA verifier 的数学形式，但明显改变了实现风险面。
+RFC 6979 用 deterministic procedure 收紧 nonce 生成，降低弱随机源和重复 nonce 风险；它不改变 verifier 方程，也不消除 side channel 或 fault injection。
 
 ### 可塑性与 low-s normalization
 
@@ -93,11 +84,11 @@ ECDSA 还有一个工程上很重要、但在数学笔记里经常被一笔带�
 
 因为在群阶模 \(n\) 下，若 \((r,s)\) 是有效签名，那么 \((r, n-s)\) 也会对应同一验证关系。这意味着如果协议层不加额外约束，同一个签名语义可能有两个编码表示。
 
-账户系统因此通常需要额外规则来约束签名规范化，最常见的就是 low-s normalization。这里的重点不是“数学上这很优雅”，而是账户层需要稳定的 transaction identity 和签名编码接口，而不是把可塑性问题留给上层业务来兜底。
+账户系统因此增加 low-s normalization，稳定 transaction identity 与签名编码。Ethereum 的 EIP-2 使 high-s transaction signatures 无效，同时保留 `ecrecover` precompile 对 high-s 的兼容行为；调用合约若需要 canonical signature，必须自行执行 low-s policy。[^eip2]
 
 ## Schnorr：同一条曲线上的接口升级
 
-Schnorr 并没有把 secp256k1 换掉。它做的是另一件事：在同一条曲线上，把签名接口改写成更线性的形式。BIP-340 的意义，正是在这里。[^bip340]
+Schnorr 在同一条 secp256k1 上采用线性签名关系；BIP-340 同时固定了 x-only keys、编码和 tagged hashes。[^bip340]
 
 ### 最小验证关系
 
@@ -113,9 +104,7 @@ R = kG, \qquad e = H(R \| P \| m), \qquad s = k + ed \bmod n.
 sG \stackrel{?}= R + eP.
 \]
 
-This is the minimal Schnorr verification equation.
-
-和 ECDSA 相比，这个关系最大的特征不是“更短”或者“更现代”，而是它更线性。验证器看到的是一个直接的群等式，而不是包含模逆和 \(x\) 坐标投影的间接关系。
+该验证器直接检查线性群等式，省去了 ECDSA 验证中的模逆与最终 \(x\)-coordinate 比较。
 
 ### 线性、批量验证与多签组合
 
@@ -127,26 +116,46 @@ sG = R + eP,
 
 很多高层协议就自然多了。线性结构意味着多个公钥和多个 nonce 的组合可以更直接地进入多签和批量验证逻辑。BIP-340 里就明确把 batch verification 作为正式接口的一部分，而这正是账户层协议升级最重要的收益之一。[^bip340]
 
-这里要注意，Schnorr 的价值不是“把 secp256k1 改造成另一条曲线”，而是让同一条曲线更适合：
+线性关系让同一条曲线更适合：
 
 - 多签和门限签名的上层构造
 - 更直接的 batch verification
 - 更清晰的编码和验证接口
 
-所以这一节最准确的标题不是“新曲线替代旧曲线”，而是“同一条曲线上的协议接口升级”。
-
-The contrast on malleability and composability is the real protocol difference here: ECDSA carries historical malleability pressure and weaker composition properties, while Schnorr is built around a linear relation that is far friendlier to composability, batch verification, and multisignature constructions.
+接口变化体现在 malleability、batch verification 和 multisignature composition，而底层曲线保持不变。
 
 ### BIP-340 的 nonce 与 domain separation
 
-Schnorr 也不是“公式线性了，所以实现自然更简单”。BIP-340 明确给了自己的 nonce 生成和 domain separation 约束。
+BIP-340 对 nonce 生成和 domain separation 另有完整约束。
 
 尤其要注意两点：
 
-1. 它使用的是 synthetic nonce 设计，而不是简单照搬 RFC 6979
+1. 它使用 synthetic nonce design，没有照搬 RFC 6979
 2. 它把 challenge 和消息处理放进更明确的 tagged hash / domain separation 语境
 
-这说明同样在 secp256k1 上，ECDSA 和 Schnorr 不能共享一套含糊的“签名实现常识”。曲线相同，不代表 nonce、编码、消息预处理和验证接口都能共用。
+ECDSA 与 BIP-340 不能共用一套含糊的 nonce、编码或消息预处理规则。
+
+### BIP-340 的字节级验证边界
+
+BIP-340 public key 是 32-byte x-only encoding。key generation 若得到奇数 \(Y(P)\)，会使用 \(n-d\) 作为 secret scalar，使对应 public point 采用偶数 \(Y\)。verifier 先要求公钥整数小于 \(p\)，再用 `lift_x` 恢复偶数 \(Y\) 的曲线点；不存在这样的点就拒绝。签名固定为 64 bytes：
+
+\[
+\mathsf{sig}=r_{32}\,\|\,s_{32}.
+\]
+
+verifier 检查 \(r<p\)、\(s<n\)，并计算
+
+\[
+e=\mathsf{taggedHash}(\texttt{BIP0340/challenge},r\,\|\,pk\,\|\,m)\bmod n.
+\]
+
+随后重建
+
+\[
+R=sG-eP
+\]
+
+并要求 \(R\ne\mathcal O\)、\(Y(R)\) 为偶数且 \(x(R)=r\)。signer 的 `aux`、`nonce` 与 `challenge` 使用不同 tags；把普通 SHA-256 拼接替代 tagged hash 会改变协议。
 
 ## Bitcoin 与 Ethereum 如何不同地消费 secp256k1
 
@@ -156,13 +165,13 @@ Schnorr 也不是“公式线性了，所以实现自然更简单”。BIP-340 �
 
 Bitcoin 的演化可以概括成一句话：底层仍是 secp256k1，但签名接口从历史上的 ECDSA 走向了 BIP-340 Schnorr。
 
-这意味着 Bitcoin 并没有说“账户层不再需要 secp256k1”，而是说“账户层仍然需要这条曲线，但更适合在其上采用更线性的签名接口”。因此，曲线 continuity 和 protocol upgrade 在这里是同时成立的。
+Bitcoin 保留 secp256k1，并通过 BIP-340/Taproot 升级签名接口；curve continuity 与 protocol upgrade 同时成立。
 
 ### Ethereum：EOA、ECDSA 与 `ecrecover`
 
 Ethereum 的账户层消费方式不同。对 externally owned accounts 来说，执行层长期围绕 ECDSA/secp256k1 组织，并通过 `ecrecover` 暴露公钥恢复相关接口。Yellow Paper 在相关附录里把 `ECDSARECOVER` 作为执行环境的一部分来定义。[^yellowpaper]
 
-这意味着 Ethereum 对 secp256k1 的消费更偏“账户恢复与交易签名接口”，而不是像 Bitcoin 那样把 Schnorr 作为新的主签名协议引入链上主流程。
+Ethereum 对 secp256k1 的消费集中于账户恢复和 ECDSA transaction signatures；主流程尚未采用 BIP-340 Schnorr。
 
 所以“Bitcoin 和 Ethereum 都使用 secp256k1”这句话虽然没错，但工程上太粗。更准确的说法是：
 
@@ -173,22 +182,20 @@ Ethereum 的账户层消费方式不同。对 externally owned accounts 来说�
 
 ## 工程实现对接
 
-到这里，真正需要落地的是实现边界，而不是再多记几条公式。
+下面把差异落到实现边界。
 
 ### `libsecp256k1` 的工程哲学
 
-账户层最怕的不是“曲线名写错”，而是实现层在标量算术、常数时间、nonce、编码和 API 边界上出问题。
+账户层的高频风险位于标量算术、常数时间、nonce、编码和 API 边界。
 
-For secp256k1 systems, implementation constraints connect directly to constant-time scalar arithmetic.
-
-`libsecp256k1` 的长期价值就在于，它把账户层真正脆弱的部分当作一等问题来处理：
+`libsecp256k1` 的长期价值，在于它把账户层容易出错的部分当作一等问题来处理：
 
 - 常数时间标量运算
 - 明确的 signing / verification / key handling 边界
 - 对 malformed inputs 和边界条件的严格处理
-- 为上层协议保留稳定接口，而不是把细节泄漏给业务代码
+- 为上层协议保留稳定接口，隔离底层细节
 
-因此在账户系统里，安全性常常首先取决于“是不是在消费一个高质量 secp256k1 implementation”，其次才是你对曲线名称有没有背熟。
+账户系统应优先复用经过审计的 secp256k1 implementation，并缩小自定义标量代码与业务代码的接触面。
 
 ### RFC 6979、synthetic nonce 与 side-channel
 
@@ -215,7 +222,7 @@ For secp256k1 systems, implementation constraints connect directly to constant-t
 
 ## 总结
 
-secp256k1 在 Web3 里最重要的角色，不是“某条著名曲线”，而是账户层长期消费的那条曲线。
+secp256k1 是 Web3 账户层长期消费的签名曲线。
 
 在这条曲线上：
 
@@ -223,9 +230,7 @@ secp256k1 在 Web3 里最重要的角色，不是“某条著名曲线”，而�
 - Schnorr 是同一曲线上的协议接口升级
 - Bitcoin 和 Ethereum 使用了相同曲线，但并没有消费成同一种签名协议形态
 
-所以这一篇真正想说明的不是“secp256k1 比谁更强”，而是：
-
-> 账户层首先绑定的是一个普通离散对数群接口；曲线家族稳定之后，真正决定协议性质和工程边界的是签名机制、nonce 处理、实现质量和执行环境接口。
+账户层先绑定普通离散对数群接口；曲线稳定后，签名机制、nonce、编码、实现质量和执行环境接口决定实际安全边界。
 
 下一篇再沿这条线往下走，就会自然进入安全性分析：一旦 nonce、side-channel 或 trace 泄漏进入系统，ECDSA 为什么会落到 HNP、EC-HNP 与 EHNP 这类问题。
 
@@ -234,4 +239,5 @@ secp256k1 在 Web3 里最重要的角色，不是“某条著名曲线”，而�
 [^rfc6979]: Thomas Pornin, *RFC 6979: Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)*. https://www.rfc-editor.org/rfc/rfc6979.html
 [^libsecp]: `bitcoin-core/secp256k1` repository. https://github.com/bitcoin-core/secp256k1
 [^yellowpaper]: Gavin Wood, *Ethereum: A Secure Decentralised Generalised Transaction Ledger (Yellow Paper)*. https://ethereum.github.io/yellowpaper/paper.pdf
+[^eip2]: *EIP-2: Homestead Hard-fork Changes*, <https://eips.ethereum.org/EIPS/eip-2>.
 

@@ -1,19 +1,9 @@
 # STARK：AIR、低度测试与透明性
 
 
-> Reading: STARK as a proof pipeline, not a brand label.
+> Scope. 本文沿用上一篇算术化文章中的四行 Fibonacci trace，追踪它从 AIR 约束进入 composition oracle，再落到第一轮 FRI 查询。
 
-如果说 Groth16 的关键词是 `QAP + CRS + pairing equation`，那么 STARK 的关键词就是 `trace + AIR + FRI`。把它说成“没有 trusted setup 的 SNARK”不算错，但也没抓住结构。真正要理解的是：STARK 证明的对象不是一个静态约束向量，而是一整张 execution trace；AIR 不是一个术语包装，而是把这张 trace 的合法性写成代数关系；FRI 则不是附在最后的 appendix，而是整个 soundness contract 的后半段。
-
-前一篇已经把 FRI 放到 polynomial commitment / low-degree testing 的统一接口里了。这一篇要把它放回系统级视角：trace 怎样变成列多项式，边界条件和转移条件怎样被压成 composition polynomial，以及为什么“低度”在这里不是顺带属性，而是 verifier 最终抓住 cheating trace 的主要证据。
-
-所以这一篇的主链不是：
-
-\[
-\text{AIR}\quad\text{and}\quad\text{FRI}
-\]
-
-而是：
+STARK 的证明对象是一张 execution trace。AIR 把 trace 的合法性写成多项式约束，composition polynomial 将多条约束合成一个受度数界约束的对象，FRI 再检查 prover 承诺的评值 oracle 是否接近相应的低度多项式。三部分通过承诺和 transcript 顺序连接：
 
 \[
 \text{trace} \longrightarrow \text{AIR constraints} \longrightarrow \text{composition polynomial} \longrightarrow \text{FRI low-degree test}.
@@ -23,7 +13,7 @@
 
 ## STARK 证明的对象是什么
 
-STARK 的 witness 不是一个一次性列出的向量，而是某个 computation 的 execution trace。
+STARK 的 witness 通常写成某个 computation 的 execution trace。
 
 设一个计算被展开成 \(N\) 个时间步，且每步有 \(k\) 个寄存器列。则 trace table 可写成
 
@@ -31,7 +21,7 @@ STARK 的 witness 不是一个一次性列出的向量，而是某个 computatio
 T \in \mathbb{F}^{N \times k}.
 \]
 
-第 \(i\) 行是第 \(i\) 步状态，第 \(j\) 列是一条寄存器轨迹。和 R1CS/QAP 那种“静态约束列表”不同，这里 prover 真正声称的是：
+第 \(i\) 行是第 \(i\) 步状态，第 \(j\) 列是一条寄存器轨迹。这里 prover 声称：
 
 > 这整张 trace 是某个合法计算的执行结果。
 
@@ -59,7 +49,7 @@ T_{i+1,1} - T_{i,1}^2 - c = 0.
 
 对所有有效步成立。
 
-这就是 AIR 的最小接口：不是“程序源码”，而是“trace 上的代数约束系统”。
+AIR 的最小接口由 trace domain、boundary constraints 和 transition constraints 组成。源码或 VM 语义必须先被编译到这组接口，才能进入后续证明。
 
 ## 从 AIR 到 Composition Polynomial
 
@@ -93,7 +83,7 @@ C_1(X), C_2(X), \dots, C_m(X),
 
 这里每个 \(C_j(X)\) 往往已经除掉了相应的 vanishing factors，使其在合法 trace 上应当保持低度。
 
-所以 composition polynomial 的作用不是“把公式糊在一起”，而是：
+composition polynomial 承担三项工作：
 
 - 把很多局部约束压成一个统一对象
 - 让 prover 无法分别对不同约束作弊
@@ -102,15 +92,55 @@ C_1(X), C_2(X), \dots, C_m(X),
 > Key Observation.
 > STARK 里的 composition polynomial，扮演的是和 QAP 中 quotient/divisibility claim 类似的接口角色：把很多局部约束压成 verifier 真正要消费的单一代数对象。
 
+### 沿用四行 Trace 算出 Composition
+
+上一篇在 \(\mathbb F_{17}\) 中取 \(\omega=4\) 与
+
+\[
+H=\{1,4,16,13\},
+\]
+
+并把 trace \((1,1,2,3)\) 插值为
+
+\[
+t(X)=6+6X+4X^2+2X^3.
+\]
+
+对应的两个 boundary quotients 和 transition quotient 为
+
+\[
+Q_0(X)=2X^2+6X+12,
+\]
+
+\[
+Q_1(X)=2X^2+12X+3,
+\]
+
+\[
+Q_{\mathrm{tr}}(X)=4X+7.
+\]
+
+为便于手算，本节固定 \((\alpha_0,\alpha_1,\alpha_2)=(1,2,3)\)。于是
+
+\[
+\begin{aligned}
+C(X)
+&=Q_0(X)+2Q_1(X)+3Q_{\mathrm{tr}}(X)\\
+&=6X^2+8X+5 \pmod {17}.
+\end{aligned}
+\]
+
+实际协议不能预先固定这些系数。prover 先承诺 trace LDE，verifier 再从 transcript 导出 \(\alpha_i\)；否则 prover 可以针对已知线性组合安排约束误差相消。这里的固定值只用于把同一条 trace 继续带入 FRI。
+
 ## 低度为什么是 soundness certificate
 
-STARK 最容易被误解的一点，是把 low degree 当成“为了 FRI 方便”才引入的技术条件。更准确的理解是：低度本身就是 soundness certificate。
+低度界把局部 AIR 约束变成可随机抽查的全局结构，是 soundness 分析的一部分。
 
 ### Low-Degree Extension
 
-trace 和 composition object 不会只在原始执行域上使用。prover 通常会把它们扩展到更大的评估域，也就是 low-degree extension, LDE。直觉上，这一步让 verifier 可以在更大的域上随机抽查对象行为，而不是只在原始 trace 点上看局部值。
+trace 和 composition object 通常会扩展到更大的评估域，也就是 low-degree extension, LDE。verifier 随后在这个较大域上抽查对象行为。
 
-如果 trace 真正来自一个满足 AIR 的合法计算，那么对应列多项式和 composition polynomial 都应该具有受控的低度界。
+满足 AIR 的 trace 会产生具有已知度数上界的列多项式和 composition polynomial。
 
 ### What A Cheating Trace Breaks
 
@@ -118,13 +148,13 @@ trace 和 composition object 不会只在原始执行域上使用。prover 通�
 
 边界条件或转移条件一旦被破坏，组合约束对象就不再与某个低度多项式一致。也就是说，作弊者也许能在少量点上伪装局部值，但它很难让整张 oracle table 在全域上继续看起来像一个满足度数界的对象。
 
-这就是“低度 acts as a soundness certificate”的真正含义：
+“低度 acts as a soundness certificate”可以拆成三项可检查的陈述：
 
 - 合法计算诱导低度结构
 - 非法计算往往只能伪造局部一致性
 - verifier 通过随机查询低度结构，捕捉这种全局不一致
 
-这和 Groth16 的思路正好形成对照。Groth16 的 soundness certificate 更接近“pairing 空间里的单一代数平衡式”；STARK 的则更接近“oracle object 必须 globally look low-degree and consistent”。
+Groth16 最终检查 pairing 空间里的代数等式；这里 verifier 检查承诺后的 oracle 是否同时满足低度性和 AIR 查询一致性。两者消费的算术化接口不同。
 
 ## FRI 在 STARK 里扮演什么角色
 
@@ -140,7 +170,7 @@ FRI 的任务就是回答：
 
 > 这个 oracle 是否确实接近某个低度多项式？
 
-### Folding And Query Consistency
+### 一轮 FRI 的承诺与查询
 
 FRI 的核心仍然是 folding。对一个多项式
 
@@ -154,23 +184,63 @@ f(X)=f_0(X^2)+Xf_1(X^2),
 g(X)=f_0(X)+\beta f_1(X).
 \]
 
-这会把原来的低度测试问题压缩到更小域、更低度的新对象上。反复多轮后，verifier 只需检查：
+这会把原来的低度测试问题压缩到更小域、更低度的新对象上。反复多轮后，verifier 检查：
 
 - 每轮 folding 前后的局部值是否一致
 - 最终压缩到很小的对象是否满足显式低度界
 
-所以 FRI 在 STARK 里不是“再加一个 commitment trick”，而是证明 pipeline 里专门负责 low-degree certification 的模块。
+把上面的 \(C(X)=6X^2+8X+5\) 放到八点域 \(D=\langle 2\rangle\subset\mathbb F_{17}^{*}\) 上。prover 先发送其评值表的 Merkle root \(R_0\)，transcript 吸收 \(R_0\) 后给出 folding challenge。手算继续取 \(\beta=7\)。将
+
+\[
+C(X)=C_0(X^2)+XC_1(X^2)
+\]
+
+拆为
+
+\[
+C_0(Y)=6Y+5,\qquad C_1(Y)=8,
+\]
+
+得到下一层多项式
+
+\[
+G(Y)=C_0(Y)+\beta C_1(Y)=6Y+10.
+\]
+
+prover 对 \(G\) 在平方后的四点域上求值并发送新 root \(R_1\)。查询索引必须在 \(R_0,R_1\) 均固定后产生。若 transcript 选到 \(x=2\)，prover 打开
+
+\[
+C(2)=11,\qquad C(-2)=C(15)=13,
+\]
+
+以及 \(G(2^2)=G(4)=0\)，并为三个叶子提供 Merkle authentication paths。verifier 从第一层的两个值重建
+
+\[
+C_0(4)=\frac{C(2)+C(-2)}{2}=12,
+\]
+
+\[
+C_1(4)=\frac{C(2)-C(-2)}{2\cdot2}=8,
+\]
+
+再检查
+
+\[
+G(4)=C_0(4)+7C_1(4)=0\pmod {17}.
+\]
+
+Merkle binding 固定每层 oracle，\(\beta\) 防止 prover 预先选择有利的偶/奇分解，末尾才产生的 query index 则阻止 prover 只修补将被抽查的位置。实际 soundness 还依赖 Reed--Solomon distance、每轮度数下降、足够的查询次数和 grinding 参数；这一轮等式本身不提供完整误差界。
 
 ### From FRI Back To AIR
 
-这一步必须反过来看。FRI 验的不是任意低度多项式，而是前面 composition polynomial pipeline 产出的那个对象。
+FRI 接收前面 composition pipeline 产出的 oracle。AIR 查询还要把 composition 开值与 trace 开值、相邻行开值对齐，防止 prover 分别承诺两个互不一致的低度对象。
 
 因此 STARK 的 soundness 叙事是两段连在一起的：
 
 1. AIR 把 trace 合法性压成 composition polynomial 应满足的结构
 2. FRI 证明 prover 承诺的那个组合对象确实具有相应的低度与一致性
 
-少了前半段，FRI 只是在测一个多项式是否低度；少了后半段，AIR 只是纸面上的约束描述。只有两者接起来，才是完整 STARK。
+如果 AIR 查询没有绑定到 FRI oracle，低度测试只说明某个多项式低度；如果没有低度测试，少量 AIR 查询无法约束整张远距离 oracle。完整论证需要两部分共享承诺与查询点。
 
 ## 透明性与 post-quantum 定位
 
@@ -178,7 +248,7 @@ STARK 最常被拿来宣传的两个词是 transparent 和 post-quantum。这两
 
 ### Transparent Setup
 
-transparent 的含义不是“完全没有 setup”，而是：
+transparent 在这里表示：
 
 - 不需要像 Groth16/KZG 那样的 toxic waste ceremony
 - verifier 和 prover 只依赖公开域、公开哈希、公开随机挑战流程
@@ -193,13 +263,13 @@ STARK 常被称为 post-quantum，主要因为其核心安全叙事更接近：
 - 信息论式或组合式 low-degree testing soundness
 - 不依赖 pairing 或传统离散对数那类结构化代数假设
 
-这并不意味着“只要是 STARK 就自动在任何量子模型里完美安全”。更准确的说法是：它的主要安全基础通常被认为比 pairing-based SNARK 更适合 post-quantum setting。
+这个定位仍需声明量子随机预言机模型、哈希输出长度和具体参数；“STARK”这一名称本身不构成量子安全证明。其主要安全基础通常比 pairing-based SNARK 更适合 post-quantum setting。
 
 所以这里也要避免口号化。transparent 说的是 ceremony boundary；post-quantum 说的是主要依赖的 hardness surface。
 
 ## Summary
 
-STARK 不是 “AIR + FRI” 两个词的拼接，而是一条连续的证明流水线：
+STARK 可以按一条连续流水线复核：
 
 1. witness 被展开成 execution trace
 2. AIR 把合法执行写成 boundary constraints 和 transition constraints
@@ -207,7 +277,7 @@ STARK 不是 “AIR + FRI” 两个词的拼接，而是一条连续的证明流
 4. prover 对相应 oracle objects 做承诺
 5. FRI 证明这些对象确实保持预期低度与 folding 一致性
 
-所以 verifier 最终相信的，不是某个神秘 transcript，而是：
+verifier 的结论来自两组绑定检查：
 
 - 这张 trace 的约束组合对象看起来像合法低度多项式
 - 少量随机查询足以高概率发现伪造 trace 的全局不一致
@@ -222,6 +292,6 @@ STARK 不是 “AIR + FRI” 两个词的拼接，而是一条连续的证明流
 
 ## References
 
-[^stark]: Eli Ben-Sasson et al., *Scalable, Transparent, and Post-Quantum Secure Computational Integrity*, 2018.
-[^fri]: FRI and related low-degree testing references.
+[^stark]: Eli Ben-Sasson et al., *Scalable, Transparent, and Post-Quantum Secure Computational Integrity*, IACR ePrint 2018/046, <https://eprint.iacr.org/2018/046>.
+[^fri]: Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, and Michael Riabzev, *Fast Reed-Solomon Interactive Oracle Proofs of Proximity*, ICALP 2018, <https://doi.org/10.4230/LIPIcs.ICALP.2018.14>.
 

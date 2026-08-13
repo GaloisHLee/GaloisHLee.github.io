@@ -26,7 +26,7 @@
                             "url": "https:\/\/galoishlee.github.io\/images\/Apple-Devices-Preview.png",
                             "width":  3200 ,
                             "height":  2048 
-                        }],"genre": "posts","keywords": "cryptography, zero-knowledge, interactive-proof, math","wordcount":  4267 ,
+                        }],"genre": "posts","keywords": "cryptography, zero-knowledge, interactive-proof, math","wordcount":  4294 ,
         "url": "https:\/\/galoishlee.github.io\/zk-minimal-framework\/","datePublished": "2025-12-01T08:00:00+08:00","dateModified": "2026-05-30T20:37:52+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
             "@type": "Organization",
             "name": "Halois","logo": "https:\/\/s2.loli.net\/2024\/03\/15\/3hzW1UX5dHkIKuL.png"},"author": {
@@ -106,7 +106,7 @@
             <div class="toc-content" id="toc-content-auto"></div>
         </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">零知识证明的最小理论框架</h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Halois</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/cryptography/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Cryptography</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2025-12-01">2025-12-01</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 4267 字&nbsp;
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2025-12-01">2025-12-01</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 4294 字&nbsp;
                 <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 9 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
@@ -118,6 +118,7 @@
     <li><a href="#first-principles-relation-language-instance-witness">First Principles: Relation, Language, Instance, Witness</a>
       <ul>
         <li><a href="#transcript-versus-verifier-view">Transcript Versus Verifier View</a></li>
+        <li><a href="#一个-transcript-级数值例子">一个 transcript 级数值例子</a></li>
       </ul>
     </li>
     <li><a href="#interactive-proof-的最小定义">Interactive Proof 的最小定义</a>
@@ -151,11 +152,11 @@
   </ul>
 </nav></div>
             </div><div class="content" id="content"><blockquote>
-<p>Reading: GMR 1989, Goldreich, and the standard zero-knowledge definition chain.</p>
+<p>Scope: relation、view、simulator 与 extractor 的最小定义链。</p>
 </blockquote>
-<p>开篇先不讲洞穴故事，也不讲“验证者虽然信了但什么都没学到”这种直觉口号。后面整条 ZK 系列都会反复调用同一批对象: relation、language、instance、witness、prover、verifier、transcript、view、simulator、extractor。第一篇的任务，只是把这些对象之间的接口一次性钉死。</p>
-<p>零知识证明真正容易混掉的，不是某个协议细节，而是哪些性质分别由 completeness、soundness、zero knowledge、knowledge soundness 约束；哪些结论只对 honest verifier 成立；哪些地方已经从 proof 退到了 argument。只要这些边界不先写清楚，后面看到 Sigma、Fiat-Shamir、SNARK、STARK 时就会不断把不同层次的结论混在一起。</p>
-<p>本文给出一个最小理论框架: 从 \(R(x, w)\) 定义语言，到交互证明的接受事件，再到 verifier view 与 simulator 的 indistinguishability，最后补上 argument/proof 与 knowledge soundness 的分界。它不是一篇历史综述，而是一份后续文章默认继承的接口说明书。<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> <sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
+<p>后面整条 ZK 系列都会调用同一批对象：relation、language、instance、witness、prover、verifier、transcript、view、simulator、extractor。本篇先固定它们的类型、量词和相互关系。</p>
+<p>completeness、soundness、zero knowledge 与 knowledge soundness 分别约束不同事件。honest-verifier 结论也不能直接推广到任意 verifier；argument 的可靠性还带有计算有界条件。混用这些层次会直接破坏后续的安全性论证。</p>
+<p>下面从 \(R(x, w)\) 定义语言和接受事件，再定义 verifier view 与 simulator 的分布关系，最后给出 argument/proof 与 knowledge soundness 的边界。<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> <sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
 <h2 id="first-principles-relation-language-instance-witness">First Principles: Relation, Language, Instance, Witness</h2>
 <p>零知识证明不是“证明一个命题”这么宽泛。它的最小对象是一个二元关系</p>
 \[
@@ -171,7 +172,7 @@ L_R = \{x \in \mathcal{X} \mid \exists w \in \mathcal{W},\ R(x, w) = 1 \}.
 </ul>
 <blockquote>
 <p>Formal Definition.
-一个零知识协议讨论的对象不是“事实”本身，而是 relation membership: 给定公开实例 \(x\)，证明者知道某个见证 \(w\)，使得 \(R(x, w)=1\)。</p>
+一个零知识协议以 relation membership 为对象：给定公开实例 \(x\)，证明者持有见证 \(w\)，并满足 \(R(x, w)=1\)。</p>
 </blockquote>
 <p>例如，离散对数关系可以写成</p>
 \[
@@ -190,7 +191,24 @@ R_{\mathrm{DL}}((G, g, y), w) = 1 \iff y = g^w.
 \[
 \mathrm{View}_{V^{*}}^{P}(x, w; z) = (x, z, r, m_1, \dots, m_t),
 \]<p>其中 \(r\) 是 verifier 的随机性，\(z\) 是 auxiliary input。后面 zero knowledge 定义里，simulator 要模拟的是这个 view 的分布，而不只是消息串本身。</p>
-<p>这是第一条必须守住的边界: transcript 是外层消息对象，view 是分布对象；只讨论 transcript 常常不足以表述 zero knowledge。</p>
+<p>transcript 是外层消息对象，view 是包含随机性和辅助输入的分布对象。zero knowledge 必须在后者上陈述。</p>
+<h3 id="一个-transcript-级数值例子">一个 transcript 级数值例子</h3>
+<p>取模 23 乘法群中阶为 11 的子群，令 \(g=2\)，witness 为 \(w=3\)，公开值为</p>
+\[
+y=g^w=2^3=8 \pmod {23}.
+\]<p>用 Schnorr 的三步消息做一个接口检查。prover 取 \(r=4\)，得到 \(a=g^r=16\)；verifier 取 challenge \(e=5\)；prover 返回</p>
+\[
+z=r+ew=4+5\cdot 3=8 \pmod {11}.
+\]<p>于是公开 transcript 为</p>
+\[
+\tau=(a,e,z)=(16,5,8),
+\]<p>且验证等式成立：</p>
+\[
+2^8=16\cdot 8^5=3 \pmod {23}.
+\]<p>这个 transcript 没有记录 prover 的 \(r\) 或 witness \(w\)。honest verifier 的 view 还包含自己的随机带；在这个例子里可写成 \((y,e,a,z)=(8,5,16,8)\)。simulator 无需 \(w\)：它先选 \((e,z)=(5,8)\)，再计算</p>
+\[
+a=g^z y^{-e}=16 \pmod {23}.
+\]<p>模拟结果与上面的 view 相同。这里仅展示“要模拟什么”；分布相等的证明留到 Sigma 协议一篇。</p>
 <h2 id="interactive-proof-的最小定义">Interactive Proof 的最小定义</h2>
 <p>现在引入两台交互机器: prover \(P\) 与 verifier \(V\)。给定 instance \(x\)，若 prover 还持有见证 \(w\)，则运行记为</p>
 \[
@@ -206,7 +224,7 @@ R_{\mathrm{DL}}((G, g, y), w) = 1 \iff y = g^w.
 <p>soundness 约束的是假命题。若 \(x \notin L_R\)，则任意作弊 prover \(P^{*}\) 都不应高概率骗过 verifier:</p>
 \[
 \Pr[\langle P^{*}, V \rangle(x) = 1] \le \varepsilon_s(\lambda).
-\]<p>这里最重要的不是公式，而是量词顺序:</p>
+\]<p>这条公式的含义由量词顺序决定：</p>
 <ul>
 <li>先固定一个假的 instance \(x \notin L_R\)</li>
 <li>再对任意作弊 prover \(P^{*}\) 取上界</li>
@@ -228,7 +246,7 @@ R_{\mathrm{DL}}((G, g, y), w) = 1 \iff y = g^w.
 <p>最常见的误解是把它说成“验证者没有获得任何信息”。这句话几乎总是错误的，因为 verifier 至少学到了一个事实:</p>
 \[
 x \in L_R.
-\]<p>zero knowledge 的正确说法不是“没有信息”，而是“除了 statement validity 及其可从中高效推导出的内容外，没有获得额外知识”。而这句话若不通过 simulator 形式化，实际上仍然是空的。</p>
+\]<p>zero knowledge 要求 verifier 除 statement validity 及其高效推论外，不获得额外知识。simulator 将这句话变成可检验的分布命题。</p>
 <h3 id="honest-verifier-的-view">Honest Verifier 的 View</h3>
 <p>若先只看 honest verifier，定义会简单一些。诚实 verifier \(V\) 按协议规定产生随机性和挑战，因而其 view 分布是确定的：</p>
 \[
@@ -254,7 +272,7 @@ x \in L_R.
 \]<p>这比 HVZK 强得多，因为恶意 verifier 可以偏离协议、嵌入辅助输入、按自选策略生成挑战。</p>
 <blockquote>
 <p>Key Observation.
-zero knowledge 真正约束的对象是 real view distribution 和 simulated view distribution 之间的关系，而不是某句“泄露了多少”的直觉描述。</p>
+zero knowledge 约束 real view distribution 与 simulated view distribution 的距离。</p>
 </blockquote>
 <h2 id="为什么直觉不够-一条最小定义链">为什么直觉不够: 一条最小定义链</h2>
 <p>现在把前面的对象串起来。</p>
@@ -279,7 +297,7 @@ x \notin L_R \Longrightarrow \Pr[\langle P^{*},V\rangle(x)=1]\ \text{低},
 \]<p>同时</p>
 \[
 \mathrm{View}_{V^{*}}^{P}(x,w;z) \approx \mathrm{Sim}_{V^{*}}(x,z).
-\]<p>这三条不是一个性质的不同说法，而是三个不同维度:</p>
+\]<p>这三条属于三个独立维度：</p>
 <ul>
 <li>completeness 关心正确性</li>
 <li>soundness 关心伪造接受</li>
@@ -308,7 +326,7 @@ x \notin L_R \Longrightarrow \Pr[\langle P^{*},V\rangle(x)=1]\ \text{低},
 <p>这就引入 extractor。非正式地说，若存在一个高效算法 \(E\)，能够通过访问 prover 的行为恢复出 witness，那么协议就有 proof of knowledge 风格的保证。一个常见接口写法是:</p>
 \[
 \Pr[\text{accept}] - \Pr[R(x, E^{P^{*}}(x)) = 1] \le \kappa(\lambda),
-\]<p>其中 \(\kappa(\lambda)\) 是 knowledge error。它表达的不是“每次接受都必然抽出 witness”，而是“接受概率与可抽取性之间的缺口受到控制”。</p>
+\]<p>其中 \(\kappa(\lambda)\) 是 knowledge error，用来界定接受概率与可抽取性之间允许存在的缺口。</p>
 <p>这里要特别注意两点。</p>
 <h3 id="第一soundness-与-knowledge-soundness-的量词不同">第一，Soundness 与 Knowledge Soundness 的量词不同</h3>
 <p>plain soundness 只需要保证:</p>
@@ -352,8 +370,8 @@ x \notin L_R \Rightarrow \Pr[\text{accept}] \text{ 很低}.
 <li>argument/proof 区分 soundness 的计算边界</li>
 <li>knowledge soundness 通过 extractor 把“接受”与“知道 witness”连接起来</li>
 </ul>
-<p>如果没有这套分层，后面的协议分析很容易退化成模糊直觉: 有时把 HVZK 当成 full ZK，有时把 argument 当成 proof，有时把 soundness 当成 knowledge soundness。这些混淆都不是术语洁癖问题，而是会直接污染后续证明结构的问题。</p>
-<p>下一篇会把这个接口落到有限域、循环群、离散对数与 Pedersen 承诺上。届时 relation 不再只是抽象谓词，而会变成具体的代数约束；simulator 与 extractor 也会开始有真正可写下来的形式。</p>
+<p>这套分层排除了三类常见误用：把 HVZK 推广成 full ZK，把 argument 写成 proof，以及用 plain soundness 代替 knowledge soundness。每一种误用都会改变证明中的量词或计算假设。</p>
+<p>下一篇把这个接口落到有限域、循环群、离散对数与 Pedersen 承诺上。relation 将具体化为群上的代数约束，后续再给出 simulator 与 extractor 的完整构造。</p>
 <h2 id="references">References</h2>
 <div class="footnotes" role="doc-endnotes">
 <hr>

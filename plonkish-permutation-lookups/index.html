@@ -26,7 +26,7 @@
                             "url": "https:\/\/galoishlee.github.io\/images\/Apple-Devices-Preview.png",
                             "width":  3200 ,
                             "height":  2048 
-                        }],"genre": "posts","keywords": "cryptography, plonk, lookup, grand-product, custom-gates","wordcount":  3020 ,
+                        }],"genre": "posts","keywords": "cryptography, plonk, lookup, grand-product, custom-gates","wordcount":  3719 ,
         "url": "https:\/\/galoishlee.github.io\/plonkish-permutation-lookups\/","datePublished": "2025-12-08T08:00:00+08:00","dateModified": "2026-05-30T20:37:52+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
             "@type": "Organization",
             "name": "Halois","logo": "https:\/\/s2.loli.net\/2024\/03\/15\/3hzW1UX5dHkIKuL.png"},"author": {
@@ -106,8 +106,8 @@
             <div class="toc-content" id="toc-content-auto"></div>
         </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">PLONKish 体系：置换论证、lookup 与自定义门</h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Halois</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/cryptography/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Cryptography</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2025-12-08">2025-12-08</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 3020 字&nbsp;
-                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 7 分钟&nbsp;</div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2025-12-08">2025-12-08</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 3719 字&nbsp;
+                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 8 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
                     <span>目录</span>
@@ -132,10 +132,11 @@
       <ul>
         <li><a href="#why-plain-gates-hurt">Why Plain Gates Hurt</a></li>
         <li><a href="#table-membership-as-multiset-equality">Table Membership As Multiset Equality</a></li>
-        <li><a href="#lookup-relation-as-a-first-class-constraint">Lookup Relation As A First-Class Constraint</a></li>
+        <li><a href="#plookup-transcript-顺序">Plookup Transcript 顺序</a></li>
       </ul>
     </li>
-    <li><a href="#custom-gates-不是免费表达力">Custom Gates 不是免费表达力</a>
+    <li><a href="#从局部恒等式到-quotient-与批量开点">从局部恒等式到 Quotient 与批量开点</a></li>
+    <li><a href="#custom-gates-的度数与布局成本">Custom Gates 的度数与布局成本</a>
       <ul>
         <li><a href="#packing-more-semantics-per-row">Packing More Semantics Per Row</a></li>
         <li><a href="#degree-selectors-and-prover-cost">Degree, Selectors, And Prover Cost</a></li>
@@ -154,15 +155,13 @@
   </ul>
 </nav></div>
             </div><div class="content" id="content"><blockquote>
-<p>Reading: PLONKish as a design space, not a single protocol.</p>
+<p>Scope. 本文只展开经典三线 PLONK 的 permutation argument 和原始 plookup 的 sorted-table argument。“PLONKish”在这里是行、列、selector 证明面的统称；Halo2 等后继系统采用不同的 lookup、commitment 与 transcript 细节，不能直接套用下文公式。</p>
 </blockquote>
-<p>到了这一阶段，证明系统讨论的重点已经不再是“有没有多项式承诺”或者“有没有低度测试”，而是你把 computation 摆成什么 witness surface。PLONKish 的意义就在这里：它把现代 proving systems 的证明面固定成了 rows、columns、selectors、copy constraints、lookup tables、custom gates 这些对象，然后允许设计者在这个面上不断加表达力。</p>
-<p>如果把 permutation、lookup、custom gates 分开讲，很容易误以为它们是三种后来加上的 feature。更准确的理解是：它们都在回答同一个问题，</p>
+<p>这一证明面把 witness 排成 rows 和 columns，由 selectors 指定局部门语义，再用 permutation 与 lookup 处理跨位置关系。三类机制回答同一个问题：</p>
 <blockquote>
 <p>当 witness 被排成列多项式之后，系统如何表达“这些列之间哪些值必须相等、哪些值必须属于某张表、以及每一行到底允许执行什么语义”？</p>
 </blockquote>
-<p>PLONKish 的主角因此不是某篇单独论文，而是 grand-product machinery 和基于 selector 的约束设计。copy constraints 被重写成 permutation relation；lookup 被重写成 multiset relation；custom gates 则不断给 quotient degree、selector count、column layout 和 prover cost 施压。</p>
-<p>这一篇的主线因此也不是 feature list，而是同一个 proving surface 上的三类约束重写。<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> <sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
+<p>下文分别写出 grand product 的边界、交叉相乘恒等式和 quotient 检查，再说明 custom gate 如何改变度数预算。<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> <sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
 <h2 id="plonkish-证明面长什么样">PLONKish 证明面长什么样</h2>
 <p>PLONKish 最先改变的，是 witness 的组织方式。</p>
 <p>不同于 QAP 那种更“全局插值后一次性消费”的感觉，PLONKish 更像是把 witness 放进若干列，然后在每一行上施加局部代数条件。设评估域为</p>
@@ -182,8 +181,8 @@ q_M(X)a(X)b(X)+q_L(X)a(X)+q_R(X)b(X)+q_O(X)c(X)+q_C(X)=0
 <li>\(a,b,c\) 是 witness columns</li>
 <li>\(q_M,q_L,q_R,q_O,q_C\) 是 selector polynomials</li>
 </ul>
-<p>selector 的作用是：不是每一行都执行同一条语义，而是用多项式系数选择某一行上哪些项激活、哪些项关闭。</p>
-<p>所以 PLONKish 的 proving surface 不是“一个庞大的约束矩阵”，而是：</p>
+<p>selector 多项式决定每一行激活哪些项。</p>
+<p>这个 proving surface 可以拆成：</p>
 <ul>
 <li>列多项式承载 witness</li>
 <li>selector 多项式承载 gate semantics</li>
@@ -191,14 +190,14 @@ q_M(X)a(X)b(X)+q_L(X)a(X)+q_R(X)b(X)+q_O(X)c(X)+q_C(X)=0
 </ul>
 <p>这比纯 QAP 更适合表达现代系统常见的 copy constraints 和 richer gate semantics。</p>
 <h2 id="从-copy-constraints-到-permutation-argument">从 copy constraints 到 permutation argument</h2>
-<p>PLONKish 真正变聪明的地方，是它没有把“两个位置的值必须相等”继续硬编码成大量显式约束，而是把这些 copy constraints 改写成 permutation consistency。</p>
+<p>经典 PLONK 把 copy constraints 改写成 permutation consistency，避免为每一对复用位置增加一条显式等式。</p>
 <h3 id="what-copy-constraints-actually-say">What Copy Constraints Actually Say</h3>
 <p>在电路或行列布局里，copy constraint 的含义很朴素：</p>
 <ul>
 <li>某一行某一列的值，应当等于另一行另一列的值</li>
 <li>一个逻辑变量在不同 gate 位置复用时，所有出现点必须一致</li>
 </ul>
-<p>如果直接为每对位置写显式相等约束，系统会很笨重。PLONK 的做法是：不逐对检查，而是把整组“应该相等的位置”编码进一个排列。</p>
+<p>PLONK 把整组“应该相等的位置”编码进一个排列，再一次性检查全局一致性。</p>
 <h3 id="permutation-encoding">Permutation Encoding</h3>
 <p>设每个位置都带有一个身份标签 id，例如列编号和行编号的组合。copy constraint 指定了一组置换 \(\sigma\)，把“原始位置标签”映射到“应该与之相等的位置标签”。</p>
 <p>于是问题从</p>
@@ -211,17 +210,30 @@ q_M(X)a(X)b(X)+q_L(X)a(X)+q_R(X)b(X)+q_O(X)c(X)+q_C(X)=0
 </blockquote>
 <p>这就是 permutation argument 的核心转换。</p>
 <h3 id="grand-product-polynomial">Grand Product Polynomial</h3>
-<p>PLONK 不会直接逐点比较两个 multiset，而是引入一个 grand-product polynomial \(Z(X)\)，递推地累计两边比值。直觉上，可写成</p>
+<p>令</p>
 \[
-Z(\omega^{i+1}) = Z(\omega^i)\cdot \frac{ (a_i + \beta \cdot \mathrm{id}_{a,i} + \gamma) (b_i + \beta \cdot \mathrm{id}_{b,i} + \gamma) (c_i + \beta \cdot \mathrm{id}_{c,i} + \gamma) }{ (a_i + \beta \cdot \sigma_{a,i} + \gamma) (b_i + \beta \cdot \sigma_{b,i} + \gamma) (c_i + \beta \cdot \sigma_{c,i} + \gamma) }.
-\]<p>这里 \(\beta,\gamma\) 是随机挑战，用来把“值 + 位置标签”压成单个 field 元素，避免攻击者在不同分量上做巧妙抵消。</p>
-<p>如果 copy constraints 全都满足，那么分子和分母描述的是同一个 multiset，累计乘积最终应当回到 1；于是 \(Z(X)\) 作为一个 witness polynomial，可以在边界条件和递推关系下被 verifier 检查。</p>
+N_i=\prod_{w\in\{a,b,c\}}\left(w_i+\beta\,\mathrm{id}_{w,i}+\gamma\right),
+\]\[
+D_i=\prod_{w\in\{a,b,c\}}\left(w_i+\beta\,\sigma_{w,i}+\gamma\right).
+\]<p>prover 用 grand-product polynomial \(Z_{\mathrm{perm}}(X)\) 累计这些因子。概念上的递推为</p>
+\[
+Z_{\mathrm{perm}}(\omega^{i+1})
+=Z_{\mathrm{perm}}(\omega^i)\frac{N_i}{D_i}.
+\]<p>协议检查交叉相乘后的多项式关系，电路里不需要除法：</p>
+\[
+F_{\mathrm{perm}}(X)=
+Z_{\mathrm{perm}}(\omega X)D(X)-Z_{\mathrm{perm}}(X)N(X).
+\]<p>它应在 \(H\) 上为零，并与边界</p>
+\[
+L_0(X)\bigl(Z_{\mathrm{perm}}(X)-1\bigr)=0
+\]<p>一起进入 quotient，其中 \(L_0\) 是点 \(1\) 的 Lagrange basis polynomial。跨最后一行回到第一行的递推使全域乘积闭合；若两侧 multiset 相同，累计乘积回到 1。</p>
+<p>\(\beta,\gamma\) 在 wire commitments 固定后生成，用来随机压缩“值 + 位置标签”。prover 构造 \(Z_{\mathrm{perm}}\) 时可能遇到某个 \(D_i=0\)；诚实执行在这种情况下 abort 并重新开始。对已承诺的 witness，坏挑战只占有限个域点，概率可用 Schwartz&ndash;Zippel 或直接 union bound 控制。verifier 始终检查上面的交叉乘积恒等式，不能把“分母大概率非零”替代为一个未约束的除法假设。</p>
 <blockquote>
 <p>Key Observation.
-grand product 不是附加技巧，而是 PLONKish 把全局相等约束压成单一 witness object 的核心 machinery。</p>
+grand product 把全局 copy consistency 压成一个带起点和闭合条件的 witness polynomial。</p>
 </blockquote>
 <h3 id="why-this-matters">Why This Matters</h3>
-<p>有了 permutation argument，系统不再需要把变量复用翻译成大量手写等式。copy constraints 被收缩成：</p>
+<p>permutation argument 将变量复用收缩成：</p>
 <ul>
 <li>一个排列编码</li>
 <li>一个 grand-product witness</li>
@@ -229,7 +241,7 @@ grand product 不是附加技巧，而是 PLONKish 把全局相等约束压成�
 </ul>
 <p>这使得列式 witness layout 和复用变量之间的关系变得非常可扩展。</p>
 <h2 id="lookup把表成员关系压成-multiset-relation">Lookup：把表成员关系压成 multiset relation</h2>
-<p>仅仅有 permutation argument 还不够。很多工程约束并不是“两个位置相等”，而是“某个 witness 值必须属于某张合法表”。典型例子是：</p>
+<p>permutation argument 处理位置复用；表成员关系还需要 lookup。典型对象包括：</p>
 <ul>
 <li>range check</li>
 <li>byte decomposition</li>
@@ -239,39 +251,84 @@ grand product 不是附加技巧，而是 PLONKish 把全局相等约束压成�
 <p>如果不用 lookup，而只靠普通门去表达这些关系，row count 往往会爆炸。</p>
 <h3 id="why-plain-gates-hurt">Why Plain Gates Hurt</h3>
 <p>以 range check 为例。若想证明某个值 \(x\) 在 \([0, 2^8)\) 内，仅用普通低次数门去展开，通常需要很多 bit-decomposition 或 carry constraints。逻辑没错，但门数和列布局压力会很大。</p>
-<p>lookup 的思路是换问法：</p>
+<p>lookup 改为证明：</p>
 <blockquote>
-<p>与其证明这个值逐步满足一堆基础位约束，不如直接证明它出现在一张合法表里。</p>
+<p>witness 中的查询值全部出现在承诺的合法表中。</p>
 </blockquote>
 <h3 id="table-membership-as-multiset-equality">Table Membership As Multiset Equality</h3>
-<p>设 witness 中需要查表的一组值为</p>
+<p>原始论文先把 table padding 到 \(n+1\) 个值，把 \(n\) 个查询记为</p>
 \[
-f_1,\dots,f_m,
-\]<p>固定表中的值为</p>
+f_1,\dots,f_n,
+\]<p>并把固定表记为</p>
 \[
-t_1,\dots,t_N.
-\]<p>lookup 的核心不在“查”，而在把</p>
+t_1,\dots,t_{n+1}.
+\]<p>lookup 把</p>
 \[
 \{f_i\}
-\]<p>属于表的关系，重写成某种 multiset equality / inclusion relation。不同方案实现细节不同，但直觉一致：</p>
-<ul>
-<li>要么把 witness lookups 与 table entries 做排序拼接，证明排序后相邻差分满足结构关系</li>
-<li>要么构造类似 grand-product 的累计对象，证明两边压缩后的 multiset 一致</li>
-</ul>
-<p>所以 lookup 本质上不是数组访问，而是：</p>
-<blockquote>
-<p>table membership to multiset relation.</p>
-</blockquote>
-<h3 id="lookup-relation-as-a-first-class-constraint">Lookup Relation As A First-Class Constraint</h3>
-<p>这一步一旦有了，系统表达力会明显增强。比如某些非线性或离散约束，本来需要很多普通门，现在只要：</p>
+\]<p>属于表的关系重写成 multiset inclusion。具体构造彼此并不通用；下面只写原始 plookup 的核心对象。</p>
+<p>prover 按 table 的既定次序排列 \(f\Vert t\)，得到 \(2n+1\) 个值 \(s_1,\ldots,s_{2n+1}\)；重复查询放在对应表项旁边。这里的“排序”来自公开 table order，并未假设有限域自带大小关系。</p>
+<p>在 \(n+1\) 点域 \(H'=\{g,g^2,\ldots,g^{n+1}\}\) 上，两列采用带一个重叠点的切分：</p>
+\[
+h_1(g^i)=s_i,
+\qquad
+h_2(g^i)=s_{n+i}.
+\]<p>因此 \(h_1(g^{n+1})=h_2(g)=s_{n+1}\)。对 \(i=1,\ldots,n\)，定义</p>
+\[
+N_i=(1+\beta)(\gamma+f_i)
+\left(\gamma(1+\beta)+t_i+\beta t_{i+1}\right),
+\]\[
+D_i=
+\left(\gamma(1+\beta)+h_{1,i}+\beta h_{1,i+1}\right)
+\left(\gamma(1+\beta)+h_{2,i}+\beta h_{2,i+1}\right).
+\]<p>概念上的递推是</p>
+\[
+Z_{\mathrm{lookup}}(g^{i+1})
+=Z_{\mathrm{lookup}}(g^i)\frac{N_i}{D_i}.
+\]<p>论文在 \(H'\) 上检查四组条件。用 \(L_1,L_{n+1}\) 表示点 \(g,g^{n+1}\) 的 Lagrange basis polynomials：</p>
+\[
+L_1(X)\bigl(Z_{\mathrm{lookup}}(X)-1\bigr)=0,
+\]\[
+\begin{aligned}
+&(X-g^{n+1})Z_{\mathrm{lookup}}(X)N(X)\\
+={}&(X-g^{n+1})Z_{\mathrm{lookup}}(gX)D(X),
+\end{aligned}
+\]\[
+L_{n+1}(X)\bigl(h_1(X)-h_2(gX)\bigr)=0,
+\]\[
+L_{n+1}(X)\bigl(Z_{\mathrm{lookup}}(X)-1\bigr)=0.
+\]<p>因子 \(X-g^{n+1}\) 将终点排除在递推之外，两个 \(L\) 项分别固定 grand product 的起点和终点，第三条等式锁定 \(h_1,h_2\) 的重叠点。省略任一边界都会留下自由度。\(\beta,\gamma\) 产生零分母时采用与 permutation argument 相同的 abort 分析。</p>
+<p>上面保留的是 standalone plookup 的原始 \(H'\) 索引。把它嵌入 PLONK 时，协议要把 padding、末行 selectors 与 shift 重新对齐到共享 circuit domain。下文用 \(H,\omega\) 代表已完成这一步的集成版本，不声称原论文的 \(H'\) 可原样与三线 PLONK 拼接。</p>
+<h3 id="plookup-transcript-顺序">Plookup Transcript 顺序</h3>
+<p>把 permutation 与 lookup 放进同一份 Fiat&ndash;Shamir transcript，可以看到每个挑战约束什么：</p>
 <ol>
-<li>把候选值放进 lookup witness 列</li>
-<li>指定固定表列</li>
-<li>证明 lookup relation 成立</li>
+<li>transcript 先吸收 circuit、公开输入、固定表 commitments 和 domain separator。</li>
+<li>prover 承诺 challenge-independent 的 wire columns、查询列 \(f\) 与重排列 \(h_1,h_2\)。</li>
+<li>transcript 导出各 argument 域分离的 \(\beta,\gamma\)；prover 据此构造并承诺 \(Z_{\mathrm{perm}},Z_{\mathrm{lookup}}\)。</li>
+<li>transcript 导出组合挑战 \(\alpha\)，prover 构造 quotient polynomial 并承诺其 degree-bounded chunks。</li>
+<li>所有 quotient commitments 固定后导出随机点 \(\zeta\notin H\)，打开 \(\zeta\) 和相应 shift 点 \(\omega\zeta\) 处所需的 wire、selector、grand-product 与 quotient 值。</li>
+<li>最后的 batching challenge 将同一点或不同点的 PCS opening claims 合并；它必须晚于所有待合并 evaluations。</li>
 </ol>
-<p>代价当然不是零。lookup 会引入额外列、额外排序对象或额外 grand-product 结构，但在很多场景下，这比硬把逻辑拆成基础门更便宜。</p>
-<h2 id="custom-gates-不是免费表达力">Custom Gates 不是免费表达力</h2>
-<p>PLONKish 的第三个核心对象是 custom gates。它们的直觉很简单：别让每一行只表达最基础的乘加关系，而是允许一行承载更多语义。</p>
+<p>如果把 \(\beta,\gamma\) 放在 \(h_1,h_2\) 承诺之前，prover 可以针对随机压缩选择排列；如果把 \(\zeta\) 放在 quotient commitment 之前，prover 只需修补一个已知点。transcript 顺序由这些适应性攻击决定。</p>
+<p>lookup 会增加列、排序对象、grand product 和 openings。它是否比基础门便宜，要结合 table width、查询次数、quotient degree 与 PCS 成本判断。</p>
+<h2 id="从局部恒等式到-quotient-与批量开点">从局部恒等式到 Quotient 与批量开点</h2>
+<p>记门约束为 \(F_{\mathrm{gate}}(X)\)，把 permutation 与 lookup 的递推、起点和末行 selector 项依次记为 \(F_{\mathrm{perm}},F_{\mathrm{pbd}},F_{\mathrm{lookup}},F_{\mathrm{lbd}}\)。在挑战 \(\alpha\) 下形成</p>
+\[
+F_{\mathrm{all}}(X)=F_{\mathrm{gate}}(X)
++\alpha F_{\mathrm{perm}}(X)
++\alpha^2F_{\mathrm{pbd}}(X)
++\alpha^3F_{\mathrm{lookup}}(X)
++\alpha^4F_{\mathrm{lbd}}(X).
+\]<p>每一项都应在 \(H\) 上为零，所以</p>
+\[
+T(X)=\frac{F_{\mathrm{all}}(X)}{Z_H(X)},
+\qquad Z_H(X)=X^n-1
+\]<p>应为多项式。若 \(T\) 的度数超过 PCS 的单多项式上限，prover 按 \(X^n\) 分块承诺；验证点处再重组成 \(T(\zeta)\)。实现通常在更大的 coset 上计算 quotient evaluations，以避开 \(Z_H=0\) 的原域点。协议则在所有 commitments 固定后抽取 \(\zeta\)，并拒绝 \(\zeta\in H\)。</p>
+<p>verifier 在 \(\zeta\) 处检查</p>
+\[
+F_{\mathrm{all}}(\zeta)=T(\zeta)Z_H(\zeta),
+\]<p>同时需要 \(Z_{\mathrm{perm}}(\omega\zeta)\) 与 \(Z_{\mathrm{lookup}}(\omega\zeta)\) 来核对递推。PCS 最后证明这些 evaluations 确实来自先前承诺的多项式。随机线性 batching 降低 opening 数量，但不会补回漏写的边界 selector，也不会自动保证 quotient 的声明度数；这些条件必须由协议单独约束。</p>
+<h2 id="custom-gates-的度数与布局成本">Custom Gates 的度数与布局成本</h2>
+<p>custom gates 允许一行承载比基础乘加门更丰富的语义。</p>
 <h3 id="packing-more-semantics-per-row">Packing More Semantics Per Row</h3>
 <p>比如一个 custom gate 可以在一行里表达：</p>
 <ul>
@@ -282,24 +339,24 @@ t_1,\dots,t_N.
 </ul>
 <p>这会减少总 row 数，因为同样的 computation 被压进更丰富的每行语义里。</p>
 <h3 id="degree-selectors-and-prover-cost">Degree, Selectors, And Prover Cost</h3>
-<p>但 custom gates 从来不是白来的。表达力越强，系统通常要支付以下几类代价：</p>
+<p>表达力越强，系统通常要支付以下几类代价：</p>
 <ul>
 <li>quotient polynomial degree 上升</li>
 <li>selector 多项式更复杂</li>
 <li>witness 列布局更紧张</li>
 <li>prover 在构造和开点这些对象时成本更高</li>
 </ul>
-<p>换句话说，custom gate 不是“多加一个 feature”，而是直接改变 proving surface 的工程平衡点。</p>
+<p>因此，custom gate 会直接改变 proving surface 的工程平衡点。</p>
 <p>如果一个 gate 设计得太激进，虽然 row count 下降了，但 quotient degree 可能上升，最终导致证明大小、开点复杂度或者实现难度反而更糟。</p>
 <h3 id="why-this-becomes-a-system-design-problem">Why This Becomes A System Design Problem</h3>
-<p>这就是为什么到了 Halo2 一类实现里，讨论重点经常变成：</p>
+<p>在更一般的 PLONKish 后继系统中，设计者经常需要权衡：</p>
 <ul>
 <li>advice / fixed / instance columns 怎么排</li>
 <li>哪些关系值得做 custom gate</li>
 <li>哪些关系更适合做 lookup</li>
 <li>copy constraints 和 lookup constraints 会不会互相挤压布局</li>
 </ul>
-<p>也就是说，现代 proving system 已经不是“选一个协议然后填 witness”这么简单，而是在设计一个约束 DSL。</p>
+<p>这些选择共同构成约束 DSL 的设计工作。</p>
 <h2 id="统一视角一切都在重写约束接口">统一视角：一切都在重写约束接口</h2>
 <p>现在把这三者放回同一个表面。</p>
 <h3 id="permutation-argument">Permutation Argument</h3>
@@ -320,7 +377,7 @@ t_1,\dots,t_N.
 <p>每一行到底允许表达多丰富的局部语义。</p>
 </blockquote>
 <p>实现方式是 selector-polynomial design，加上对 degree / columns / prover cost 的控制。</p>
-<p>所以 PLONKish 真正统一的，不是某个单一协议公式，而是一套 row/column based proving surface：</p>
+<p>“PLONKish”的共性在于一套 row/column based proving surface：</p>
 <ul>
 <li>witness 被摆进列</li>
 <li>gate semantics 由 selectors 决定</li>
@@ -329,8 +386,8 @@ t_1,\dots,t_N.
 <li>系统表达力与 proving 成本由 custom gate 设计压平衡</li>
 </ul>
 <blockquote>
-<p>Quick Note.
-PLONKish 不是“PLONK 加几个补丁”，而是一整套现代 proving system 的约束设计语言。</p>
+<p>Scope Boundary.
+这套共同词汇不保证后继协议共享同一 grand product、lookup relation、PCS 或安全证明。</p>
 </blockquote>
 <h2 id="summary">Summary</h2>
 <p>如果只记住 PLONKish 支持 permutation、lookup、custom gates，这还只是 feature list。更有用的总结是：</p>
@@ -341,17 +398,17 @@ PLONKish 不是“PLONK 加几个补丁”，而是一整套现代 proving syste
 <li>table membership 被重写成 lookup multiset relation</li>
 <li>custom gates 决定每一行到底能塞多少语义，并同时改变 degree、布局和 prover cost</li>
 </ol>
-<p>所以 PLONKish 的核心不是某条单独方程，而是“如何设计约束接口，使现代 proving system 既能表达复杂语义，又不把 proving cost 推爆”。</p>
+<p>工程问题可以表述为：如何设计约束接口，在表达复杂语义的同时控制 quotient degree、列数、FFT 与 PCS opening 成本。</p>
 <p>下一篇进入 IPA / Halo / Nova / folding 时，这种“系统设计空间”的感觉还会更强，因为递归和 accumulation 会进一步把 proving surface 从静态约束推向跨 proof-state 的接口设计。</p>
 <h2 id="references">References</h2>
 <div class="footnotes" role="doc-endnotes">
 <hr>
 <ol>
 <li id="fn:1">
-<p>Ariel Gabizon, Zachary J. Williamson, and Oana Ciobotaru, <em>PLONK: Permutations over Lagrange-bases for Oecumenical Noninteractive arguments of Knowledge</em>, 2019.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p>Ariel Gabizon, Zachary J. Williamson, and Oana Ciobotaru, <em>PLONK: Permutations over Lagrange-bases for Oecumenical Noninteractive arguments of Knowledge</em>, IACR ePrint 2019/953, <a href="https://eprint.iacr.org/2019/953" target="_blank" rel="noopener noreffer ">https://eprint.iacr.org/2019/953</a>.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 <li id="fn:2">
-<p>Ariel Gabizon and Zachary J. Williamson, <em>plookup: A simplified polynomial protocol for lookup tables</em>, 2020.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p>Ariel Gabizon and Zachary J. Williamson, <em>plookup: A simplified polynomial protocol for lookup tables</em>, IACR ePrint 2020/315, <a href="https://eprint.iacr.org/2020/315" target="_blank" rel="noopener noreffer ">https://eprint.iacr.org/2020/315</a>.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
 </div></div><div class="post-footer" id="post-footer">
@@ -379,7 +436,7 @@ PLONKish 不是“PLONK 加几个补丁”，而是一整套现代 proving syste
     </div>
 
     <div class="post-nav"><a href="/stark-air-fri/" class="prev" rel="prev" title="STARK：AIR、低度测试与透明性"><i class="fas fa-angle-left fa-fw" aria-hidden="true"></i>STARK：AIR、低度测试与透明性</a>
-            <a href="/ipa-recursion-bulletproofs-halo-nova/" class="next" rel="next" title="IPA 系证明与递归：Bulletproofs、Halo、Nova/Folding">IPA 系证明与递归：Bulletproofs、Halo、Nova/Folding<i class="fas fa-angle-right fa-fw" aria-hidden="true"></i></a></div>
+            <a href="/ipa-recursion-bulletproofs-halo-nova/" class="next" rel="next" title="递归证明里的三种压缩：Bulletproofs、Halo 与 Nova">递归证明里的三种压缩：Bulletproofs、Halo 与 Nova<i class="fas fa-angle-right fa-fw" aria-hidden="true"></i></a></div>
 </div>
 <div id="comments"><div id="giscus" class="comment"></div><noscript>
                 Please enable JavaScript to view the comments powered by <a href="https://giscus.app">Giscus</a>.

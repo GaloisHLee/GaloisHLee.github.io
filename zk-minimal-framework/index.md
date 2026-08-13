@@ -1,13 +1,13 @@
 # 零知识证明的最小理论框架
 
 
-> Reading: GMR 1989, Goldreich, and the standard zero-knowledge definition chain.
+> Scope: relation、view、simulator 与 extractor 的最小定义链。
 
-开篇先不讲洞穴故事，也不讲“验证者虽然信了但什么都没学到”这种直觉口号。后面整条 ZK 系列都会反复调用同一批对象: relation、language、instance、witness、prover、verifier、transcript、view、simulator、extractor。第一篇的任务，只是把这些对象之间的接口一次性钉死。
+后面整条 ZK 系列都会调用同一批对象：relation、language、instance、witness、prover、verifier、transcript、view、simulator、extractor。本篇先固定它们的类型、量词和相互关系。
 
-零知识证明真正容易混掉的，不是某个协议细节，而是哪些性质分别由 completeness、soundness、zero knowledge、knowledge soundness 约束；哪些结论只对 honest verifier 成立；哪些地方已经从 proof 退到了 argument。只要这些边界不先写清楚，后面看到 Sigma、Fiat-Shamir、SNARK、STARK 时就会不断把不同层次的结论混在一起。
+completeness、soundness、zero knowledge 与 knowledge soundness 分别约束不同事件。honest-verifier 结论也不能直接推广到任意 verifier；argument 的可靠性还带有计算有界条件。混用这些层次会直接破坏后续的安全性论证。
 
-本文给出一个最小理论框架: 从 \(R(x, w)\) 定义语言，到交互证明的接受事件，再到 verifier view 与 simulator 的 indistinguishability，最后补上 argument/proof 与 knowledge soundness 的分界。它不是一篇历史综述，而是一份后续文章默认继承的接口说明书。[^gmr] [^goldreich]
+下面从 \(R(x, w)\) 定义语言和接受事件，再定义 verifier view 与 simulator 的分布关系，最后给出 argument/proof 与 knowledge soundness 的边界。[^gmr] [^goldreich]
 
 <!--more-->
 
@@ -32,7 +32,7 @@ L_R = \{x \in \mathcal{X} \mid \exists w \in \mathcal{W},\ R(x, w) = 1 \}.
 - verifier 通常不直接看到 \(w\)
 
 > Formal Definition.
-> 一个零知识协议讨论的对象不是“事实”本身，而是 relation membership: 给定公开实例 \(x\)，证明者知道某个见证 \(w\)，使得 \(R(x, w)=1\)。
+> 一个零知识协议以 relation membership 为对象：给定公开实例 \(x\)，证明者持有见证 \(w\)，并满足 \(R(x, w)=1\)。
 
 例如，离散对数关系可以写成
 
@@ -63,7 +63,41 @@ R_{\mathrm{DL}}((G, g, y), w) = 1 \iff y = g^w.
 
 其中 \(r\) 是 verifier 的随机性，\(z\) 是 auxiliary input。后面 zero knowledge 定义里，simulator 要模拟的是这个 view 的分布，而不只是消息串本身。
 
-这是第一条必须守住的边界: transcript 是外层消息对象，view 是分布对象；只讨论 transcript 常常不足以表述 zero knowledge。
+transcript 是外层消息对象，view 是包含随机性和辅助输入的分布对象。zero knowledge 必须在后者上陈述。
+
+### 一个 transcript 级数值例子
+
+取模 23 乘法群中阶为 11 的子群，令 \(g=2\)，witness 为 \(w=3\)，公开值为
+
+\[
+y=g^w=2^3=8 \pmod {23}.
+\]
+
+用 Schnorr 的三步消息做一个接口检查。prover 取 \(r=4\)，得到 \(a=g^r=16\)；verifier 取 challenge \(e=5\)；prover 返回
+
+\[
+z=r+ew=4+5\cdot 3=8 \pmod {11}.
+\]
+
+于是公开 transcript 为
+
+\[
+\tau=(a,e,z)=(16,5,8),
+\]
+
+且验证等式成立：
+
+\[
+2^8=16\cdot 8^5=3 \pmod {23}.
+\]
+
+这个 transcript 没有记录 prover 的 \(r\) 或 witness \(w\)。honest verifier 的 view 还包含自己的随机带；在这个例子里可写成 \((y,e,a,z)=(8,5,16,8)\)。simulator 无需 \(w\)：它先选 \((e,z)=(5,8)\)，再计算
+
+\[
+a=g^z y^{-e}=16 \pmod {23}.
+\]
+
+模拟结果与上面的 view 相同。这里仅展示“要模拟什么”；分布相等的证明留到 Sigma 协议一篇。
 
 ## Interactive Proof 的最小定义
 
@@ -95,7 +129,7 @@ soundness 约束的是假命题。若 \(x \notin L_R\)，则任意作弊 prover 
 \Pr[\langle P^{*}, V \rangle(x) = 1] \le \varepsilon_s(\lambda).
 \]
 
-这里最重要的不是公式，而是量词顺序:
+这条公式的含义由量词顺序决定：
 
 - 先固定一个假的 instance \(x \notin L_R\)
 - 再对任意作弊 prover \(P^{*}\) 取上界
@@ -128,7 +162,7 @@ soundness 约束的是假命题。若 \(x \notin L_R\)，则任意作弊 prover 
 x \in L_R.
 \]
 
-zero knowledge 的正确说法不是“没有信息”，而是“除了 statement validity 及其可从中高效推导出的内容外，没有获得额外知识”。而这句话若不通过 simulator 形式化，实际上仍然是空的。
+zero knowledge 要求 verifier 除 statement validity 及其高效推论外，不获得额外知识。simulator 将这句话变成可检验的分布命题。
 
 ### Honest Verifier 的 View
 
@@ -171,7 +205,7 @@ zero knowledge 的正确说法不是“没有信息”，而是“除了 stateme
 这比 HVZK 强得多，因为恶意 verifier 可以偏离协议、嵌入辅助输入、按自选策略生成挑战。
 
 > Key Observation.
-> zero knowledge 真正约束的对象是 real view distribution 和 simulated view distribution 之间的关系，而不是某句“泄露了多少”的直觉描述。
+> zero knowledge 约束 real view distribution 与 simulated view distribution 的距离。
 
 ## 为什么直觉不够: 一条最小定义链
 
@@ -210,7 +244,7 @@ x \notin L_R \Longrightarrow \Pr[\langle P^{*},V\rangle(x)=1]\ \text{低},
 \mathrm{View}_{V^{*}}^{P}(x,w;z) \approx \mathrm{Sim}_{V^{*}}(x,z).
 \]
 
-这三条不是一个性质的不同说法，而是三个不同维度:
+这三条属于三个独立维度：
 
 - completeness 关心正确性
 - soundness 关心伪造接受
@@ -256,7 +290,7 @@ knowledge soundness 要求更强。它讨论的是另一件事:
 \Pr[\text{accept}] - \Pr[R(x, E^{P^{*}}(x)) = 1] \le \kappa(\lambda),
 \]
 
-其中 \(\kappa(\lambda)\) 是 knowledge error。它表达的不是“每次接受都必然抽出 witness”，而是“接受概率与可抽取性之间的缺口受到控制”。
+其中 \(\kappa(\lambda)\) 是 knowledge error，用来界定接受概率与可抽取性之间允许存在的缺口。
 
 这里要特别注意两点。
 
@@ -316,9 +350,9 @@ knowledge soundness 则要求:
 - argument/proof 区分 soundness 的计算边界
 - knowledge soundness 通过 extractor 把“接受”与“知道 witness”连接起来
 
-如果没有这套分层，后面的协议分析很容易退化成模糊直觉: 有时把 HVZK 当成 full ZK，有时把 argument 当成 proof，有时把 soundness 当成 knowledge soundness。这些混淆都不是术语洁癖问题，而是会直接污染后续证明结构的问题。
+这套分层排除了三类常见误用：把 HVZK 推广成 full ZK，把 argument 写成 proof，以及用 plain soundness 代替 knowledge soundness。每一种误用都会改变证明中的量词或计算假设。
 
-下一篇会把这个接口落到有限域、循环群、离散对数与 Pedersen 承诺上。届时 relation 不再只是抽象谓词，而会变成具体的代数约束；simulator 与 extractor 也会开始有真正可写下来的形式。
+下一篇把这个接口落到有限域、循环群、离散对数与 Pedersen 承诺上。relation 将具体化为群上的代数约束，后续再给出 simulator 与 extractor 的完整构造。
 
 ## References
 

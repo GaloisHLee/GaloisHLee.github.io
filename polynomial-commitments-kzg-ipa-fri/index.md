@@ -1,11 +1,11 @@
 # 多项式承诺的统一看法：KZG、IPA、FRI
 
 
-> Reading: one article, three schemes, one interface.
+> Scope: KZG、IPA 与 FRI 在 commitment、claim、proof、verify 四个接口上的差异。
 
 前一篇已经把 computation 变成了多项式对象：QAP 里有 \(A_{\mathbf{w}}, B_{\mathbf{w}}, C_{\mathbf{w}}, H, Z\)，AIR 里有 trace polynomials 与 composition polynomial。到了这里，问题不再是“如何把程序写成多项式”，而是“如何承诺这些多项式，并在不泄露全部系数的前提下证明某些点值或低度性声明”。
 
-如果把 KZG、IPA、FRI 分别介绍，很容易写成三段协议百科。更有用的视角是：三者都在回答同一个问题，只是 machinery 不一样。这个问题可以先压成最小形式：
+三种方案都回答同一个问题，但使用不同 machinery。先固定最小形式：
 
 > 我已经对一个多项式 \(f(X)\) 做了承诺。现在我要证明在点 \(z\) 上，它的取值确实是 \(y = f(z)\)，或者至少证明它来自某个低度多项式家族。
 
@@ -15,7 +15,7 @@
 - IPA 把 opening 变成 coefficient vector 和 evaluation vector 的 inner-product proof
 - FRI 把 low-degree claim 变成 repeated folding and query consistency checks
 
-所以这一篇的重点不是“哪个更好”，而是它们各自把 evaluation proof 压成了什么对象，又因此带来了什么 setup、proof size 和 verifier cost。[^kzg] [^bulletproofs] [^fri]
+下面比较各自的 evaluation evidence，以及对应的 setup、proof size 和 verifier cost。[^kzg] [^bulletproofs] [^fri]
 
 <!--more-->
 
@@ -27,7 +27,7 @@
 2. `Open(f, z)`：给出点 \(z\) 处的 opening proof，证明 \(f(z)=y\)
 3. `Verify(C, z, y, \pi)`：检查证明 \(\pi\) 是否接受
 
-我们真正关心的是 statement：
+核心 instance 是：
 
 \[
 \text{given } C \text{ and } z,\ \text{prove that } y = f(z).
@@ -61,20 +61,20 @@ f(z) = y \neq y' = f'(z),
 
 ### Evaluation Proof Is The Real Interface
 
-多项式承诺最容易被讲空的一点是：承诺本身不难，难的是 evaluation proof。
+多项式承诺的主要技术负担落在 evaluation proof。
 
-因为真正进入后续 SNARK / STARK 的不是“我有一个多项式”，而是：
+后续 SNARK / STARK 需要验证：
 
 - 它在某个点的值是什么
 - 它是否满足某个商多项式关系
 - 它是否低度
 - 多个承诺对象之间是否在随机点上一致
 
-所以这篇的主角不是 commitment string，而是 opening contract。
+因此本篇围绕 opening contract 展开。
 
 ## KZG：把开点变成配对检验方程
 
-KZG 的思路最紧凑。它利用一个隐藏点 \(\tau\) 的 powers-of-tau 结构，把“承诺多项式”压成“承诺在秘密点 \(\tau\) 的取值”。
+KZG 利用隐藏点 \(\tau\) 的 powers-of-tau 结构，在群中编码 \(f(\tau)\)。
 
 ### Setup And Commitment
 
@@ -104,7 +104,7 @@ KZG commitment 定义为
 C = g_1^{f(\tau)} = \prod_{i=0}^d \left(g_1^{\tau^i}\right)^{f_i}.
 \]
 
-所以承诺本质上是“在不知道 \(\tau\) 的前提下，利用 SRS 对 \(f(\tau)\) 做群编码”。
+prover 在不知道 \(\tau\) 的前提下，利用 SRS 对 \(f(\tau)\) 做群编码。
 
 ### Opening At \(z\)
 
@@ -173,7 +173,7 @@ e\!\left(C / g_1^y,\ g_2\right)
 这就是 KZG opening equation。
 
 > Key Observation.
-> KZG 的核心不是“proof 很短”，而是它把 evaluation claim 直接压成了一个关于秘密点 \(\tau\) 的商多项式等式，并且这个等式可以用 pairing 一次检查。
+> KZG 用商多项式把 evaluation claim 变成秘密点 \(\tau\) 上的等式，再用 pairing 检查该等式。
 
 ### What KZG Buys
 
@@ -189,7 +189,7 @@ KZG 最吸引人的地方很明确：
 - toxic waste \(\tau\) 不能泄露
 - 透明性差于 FRI
 
-所以 KZG 不是“免费更快”，而是用强结构换开点简洁度。
+KZG 以结构化 setup 换取紧凑开点。
 
 ## IPA：把开点变成内积证明
 
@@ -253,11 +253,46 @@ f(z) = \langle \mathbf{a}, \mathbf{b}(z) \rangle.
 
 然后通过一轮挑战把长度 \(n\) 的内积证明压缩成长度 \(n/2\) 的新内积证明。重复下去，最终把“高维内积正确”收束成若干轮 transcript 加一个很小的终点检查。
 
-具体 Bulletproofs 风格 IPA 会在每轮发送左右交叉项承诺，然后用 verifier challenge 混合向量与基底，把维度对半折叠。这里不展开完整 transcript，只保留后续系统需要的接口结论：
+标准 IPA 同时承诺两组向量和内积值。写
 
-- proof size 是对数级而不是常数级
-- verifier 工作量也是对数级多标量运算
-- 不需要像 KZG 那样的 toxic waste
+\[
+P=\langle\mathbf{a},\mathbf{G}\rangle+\langle\mathbf{b},\mathbf{H}\rangle+\langle\mathbf{a},\mathbf{b}\rangle U.
+\]
+
+将向量与基底分成左右两半后，prover 发送交叉项
+
+\[
+L=\langle\mathbf{a}_L,\mathbf{G}_R\rangle+\langle\mathbf{b}_R,\mathbf{H}_L\rangle+\langle\mathbf{a}_L,\mathbf{b}_R\rangle U,
+\]
+
+\[
+R=\langle\mathbf{a}_R,\mathbf{G}_L\rangle+\langle\mathbf{b}_L,\mathbf{H}_R\rangle+\langle\mathbf{a}_R,\mathbf{b}_L\rangle U.
+\]
+
+verifier 从 transcript 采样 \(x\in\mathbb{F}^{*}\)，双方折叠
+
+\[
+\begin{aligned}
+\mathbf{a}'&=x\mathbf{a}_L+x^{-1}\mathbf{a}_R,
+&\mathbf{b}'&=x^{-1}\mathbf{b}_L+x\mathbf{b}_R,\\
+\mathbf{G}'&=x^{-1}\mathbf{G}_L+x\mathbf{G}_R,
+&\mathbf{H}'&=x\mathbf{H}_L+x^{-1}\mathbf{H}_R.
+\end{aligned}
+\]
+
+更新后的 commitment 为
+
+\[
+P'=x^2L+P+x^{-2}R.
+\]
+
+展开两边可验证
+
+\[
+P'=\langle\mathbf{a}',\mathbf{G}'\rangle+\langle\mathbf{b}',\mathbf{H}'\rangle+\langle\mathbf{a}',\mathbf{b}'\rangle U.
+\]
+
+一轮后维度减半，重复 \(\log_2 n\) 轮到标量终点。proof 含 \(2\log_2n\) 个主要轮消息；verifier 仍要完成与原向量长度相关的 MSM，不能把“对数轮数”直接写成“总验证工作量对数级”。该方案无需 powers-of-tau toxic waste。
 
 ### What IPA Buys
 
@@ -271,7 +306,7 @@ IPA 系方案更接近“transparent or hash-derived generators, logarithmic pro
 
 ## FRI：把低度性变成折叠与查询
 
-FRI 的思路又不一样。它最自然的对象不是“我承诺了系数向量”或“我承诺了 \(f(\tau)\)”，而是：
+FRI 从 evaluation domain 上的 codeword 出发：
 
 > 我给出某个 evaluation domain 上的 codeword，并声称它来自一个低度多项式。
 
@@ -316,17 +351,40 @@ g(x^2) = \frac{f(x)+f(-x)}{2} + \beta \cdot \frac{f(x)-f(-x)}{2x}.
 
 这一轮 folding 会把“度数上界 \(d\) 的低度性问题”压到“大约度数上界 \(d/2\) 的新问题”。
 
-重复很多轮之后，原本的大对象被压成一个非常小的最终多项式，verifier 再通过少量随机查询检查每一轮的局部一致性。
+重复多轮后，verifier 得到一个很小的最终多项式，并通过随机查询检查各轮局部一致性。
+
+### Oracle Commitment 与 Query Consistency
+
+每一轮的顺序属于 soundness contract：
+
+1. prover 先对当前 codeword \(f_i|_{D_i}\) 建立 Merkle commitment；
+2. verifier 在 commitment 固定后采样 folding challenge \(\beta_i\)；
+3. prover 计算下一轮 codeword \(f_{i+1}|_{D_{i+1}}\) 并再次承诺；
+4. 所有轮 commitment 固定后，verifier 才采样 query 位置。
+
+对一条查询路径，prover 打开
+
+\[
+f_i(x),\qquad f_i(-x),\qquad f_{i+1}(x^2)
+\]
+
+及相应 Merkle authentication paths。verifier 先验证叶子属于已承诺的 oracle，再检查
+
+\[
+f_{i+1}(x^2)=\frac{f_i(x)+f_i(-x)}{2}+\beta_i\frac{f_i(x)-f_i(-x)}{2x}.
+\]
+
+最终轮多项式足够小，可直接发送系数并检查次数界与所有终点 opening。Merkle binding 阻止 prover 在看到 query 后改写 codeword；随机 \(\beta_i\) 阻止提前选择能在所有折叠轮抵消的高次项；重复独立 query 将 Reed-Solomon 距离界转化为目标 soundness error。单条路径只提供一次抽查，不能单独支撑生产参数。
 
 ### What FRI Is Really Proving
 
-FRI 不是像 KZG 那样直接给出一个 quotient witness，也不是像 IPA 那样给出一条内积证明 transcript。它证明的是：
+FRI 证明以下三项：
 
 - codeword 在各轮 folding 下保持一致
 - 最终缩小后的对象确实低度
 - 因而原始 codeword 也应接近某个低度多项式
 
-所以 FRI 更像“query-based oracle proof of low degree”。
+其接口是 query-based oracle proof of low degree。
 
 如果在 STARK 场景里还要证明某个 evaluation claim，通常会先把 claim 合并进 composition polynomial 或 quotient-style low-degree object，然后再交给 FRI 去证明低度与一致性。
 
@@ -342,9 +400,9 @@ FRI 的优势也很明确：
 
 - proof 通常比 KZG、IPA 更大
 - verifier 需要做多轮查询和哈希验证
-- statement 更偏向“低度 oracle 是否一致”，而不是单个 pairing equation
+- claim 更偏向“低度 oracle 是否一致”，而不是单个 pairing equation
 
-所以 FRI 的“透明”不是免费标签，而是用 oracle/query machinery 换来的。
+FRI 以 oracle/query machinery 实现 transparent low-degree testing。
 
 ## 统一比较：KZG、IPA、FRI
 
@@ -383,13 +441,13 @@ FRI 的优势也很明确：
 
 ### Trusted Setup Versus Transparency
 
-这里最容易空谈。更准确地说：
+三者的 setup 条件可以精确写成：
 
 - KZG 需要结构化参考串，因为 verifier 最终要利用 \(\tau\) 的代数结构
 - IPA 通常只需公开 generators，可由 hash-to-curve 派生，不需要 toxic waste
-- FRI 本质上靠公开评估域、随机挑战和 oracle commitment 工作，因此是 transparent
+- FRI 依赖公开评估域、随机挑战和 oracle commitment，因此是 transparent
 
-所以“transparent”不是一句价值判断，而是“安全性不依赖某个隐藏结构参数没有泄露”。
+`transparent` 表示安全性不依赖某个隐藏结构参数保持秘密。
 
 ### What They Naturally Pair With
 
@@ -399,11 +457,11 @@ FRI 的优势也很明确：
 - IPA 很自然地配向量系数承诺、递归友好和 pairing-free 系统
 - FRI 很自然地配 AIR、STARK、低度测试型协议
 
-这不是历史偶然，而是由它们各自消费的 polynomial surface 决定的。
+这种对应由各方案消费的 polynomial surface 决定。
 
 ## Summary
 
-把 KZG、IPA、FRI 放在一起看，最重要的不是记住三套术语，而是记住同一个 interface：
+三种方案共享以下 interface：
 
 1. 先承诺一个多项式对象
 2. 再证明它满足 evaluation 或 low-degree claim
@@ -423,7 +481,7 @@ f(z) = \langle \mathbf{a}, \mathbf{b}(z) \rangle
 
 再加 inner-product folding transcript。
 
-FRI 用的是 even/odd decomposition 与 repeated folding，把低度性压成 query-based 一致性检查。
+FRI 用 even/odd decomposition、repeated folding 与认证查询检查低度性。
 
 所以：
 
@@ -431,7 +489,7 @@ FRI 用的是 even/odd decomposition 与 repeated folding，把低度性压成 q
 - 若你想要 pairing-free、对数级证明和更干净的 setup 边界，IPA 很自然
 - 若你要 transparent low-degree testing，并且能接受更大的 proofs 与查询式验证，FRI 是自然答案
 
-下一篇进入 Groth16 时，真正会被消费的就是这里已经写清楚的 KZG/QAP 那条接口：商多项式如何被承诺，evaluation claim 如何被压成最终的 pairing check。
+下一篇的 Groth16 将消费 KZG/QAP 接口：商多项式在秘密点评估后如何进入 pairing check。
 
 ## References
 
