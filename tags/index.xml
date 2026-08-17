@@ -9,8 +9,57 @@
     <managingEditor>maocred@gmail.com (Halois)</managingEditor>
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
-    <lastBuildDate>Tue, 21 Jul 2026 14:02:31 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 14 Aug 2026 14:13:02 +0800</lastBuildDate>
     <atom:link href="https://galoishlee.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Coppersmith</title>
+      <link>https://galoishlee.github.io/tags/coppersmith/</link>
+      <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/coppersmith/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cryptanalysis</title>
+      <link>https://galoishlee.github.io/tags/cryptanalysis/</link>
+      <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/cryptanalysis/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cryptography</title>
+      <link>https://galoishlee.github.io/tags/cryptography/</link>
+      <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/cryptography/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Hnp</title>
+      <link>https://galoishlee.github.io/tags/hnp/</link>
+      <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/hnp/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Lattice</title>
+      <link>https://galoishlee.github.io/tags/lattice/</link>
+      <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/lattice/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Linear-Programming</title>
+      <link>https://galoishlee.github.io/tags/linear-programming/</link>
+      <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/linear-programming/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Sage</title>
+      <link>https://galoishlee.github.io/tags/sage/</link>
+      <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/sage/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Algebraic Number Theory</title>
       <link>https://galoishlee.github.io/tags/algebraic-number-theory/</link>
@@ -30,13 +79,6 @@
       <link>https://galoishlee.github.io/tags/cyclotomic-field/</link>
       <pubDate>Mon, 20 Jul 2026 21:35:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/tags/cyclotomic-field/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Lattice</title>
-      <link>https://galoishlee.github.io/tags/lattice/</link>
-      <pubDate>Mon, 20 Jul 2026 21:35:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/lattice/</guid>
       <description></description>
     </item>
     <item>
@@ -124,13 +166,6 @@
       <description></description>
     </item>
     <item>
-      <title>Cryptanalysis</title>
-      <link>https://galoishlee.github.io/tags/cryptanalysis/</link>
-      <pubDate>Sun, 19 Jul 2026 09:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/cryptanalysis/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Gcm-Siv</title>
       <link>https://galoishlee.github.io/tags/gcm-siv/</link>
       <pubDate>Sun, 19 Jul 2026 09:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
@@ -198,13 +233,6 @@
       <link>https://galoishlee.github.io/tags/coding-theory/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/tags/coding-theory/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Cryptography</title>
-      <link>https://galoishlee.github.io/tags/cryptography/</link>
-      <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/cryptography/</guid>
       <description></description>
     </item>
     <item>
@@ -562,13 +590,6 @@
       <link>https://galoishlee.github.io/tags/ehnp/</link>
       <pubDate>Sat, 13 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/tags/ehnp/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Hnp</title>
-      <link>https://galoishlee.github.io/tags/hnp/</link>
-      <pubDate>Sat, 13 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/hnp/</guid>
       <description></description>
     </item>
     <item>
