@@ -3,7 +3,15 @@
         <link>https://galoishlee.github.io/posts/</link>
         <description>所有文章 | As it was</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>maocred@gmail.com (Halois)</managingEditor>
-            <webMaster>maocred@gmail.com (Halois)</webMaster><copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright><lastBuildDate>Thu, 13 Aug 2026 12:00:00 &#43;0800</lastBuildDate><atom:link href="https://galoishlee.github.io/posts/" rel="self" type="application/rss+xml" /><item>
+            <webMaster>maocred@gmail.com (Halois)</webMaster><copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright><lastBuildDate>Tue, 18 Aug 2026 00:00:00 &#43;0800</lastBuildDate><atom:link href="https://galoishlee.github.io/posts/" rel="self" type="application/rss+xml" /><item>
+    <title>当产出不再证明理解：Agent 时代的个人认知系统重构</title>
+    <link>https://galoishlee.github.io/cognition-first-agentic-learning/</link>
+    <pubDate>Tue, 18 Aug 2026 00:00:00 &#43;0800</pubDate>
+    <author>作者</author>
+    <guid>https://galoishlee.github.io/cognition-first-agentic-learning/</guid>
+    <description><![CDATA[当 Agent 把内容与软件生产的摩擦压低之后，学习如何从产出媒介型范式转向以 Prediction Error、Semantic Coverage、Recovery 与 Cognitive Sovereignty 为核心的个人认知系统。]]></description>
+</item>
+<item>
     <title>Automated Coppersmith 的渐近界：线性规划对偶与一个精确 SageMath 实现</title>
     <link>https://galoishlee.github.io/auto-coppersmith-lp-asymptotics/</link>
     <pubDate>Thu, 13 Aug 2026 12:00:00 &#43;0800</pubDate>
@@ -74,14 +82,6 @@
     <author>作者</author>
     <guid>https://galoishlee.github.io/lattice-hints-lu2025/</guid>
     <description><![CDATA[详读 Lu-Feng-Pan (2025)：将侧信道 hint 定义为一个 lattice hint，用 HNF 替代 LLL 嵌入 primal attack 格基，将 Kyber512 的基构造从 2 小时拉进 20 分钟。不止解释论文——兼论这条攻击路线的演化逻辑、与 belief propagation 的分工界面、以及论文未说的那些事。]]></description>
-</item>
-<item>
-    <title>从Agent Psychometrics到任务难度感知Agent：IRT、LLM-as-Judge与Planner/Audit模式</title>
-    <link>https://galoishlee.github.io/agent-psychometrics-runtime-irt/</link>
-    <pubDate>Sat, 23 May 2026 21:00:00 &#43;0800</pubDate>
-    <author>作者</author>
-    <guid>https://galoishlee.github.io/agent-psychometrics-runtime-irt/</guid>
-    <description><![CDATA[从Agent Psychometrics论文出发，讨论IRT、LLM-as-Judge与LLM能力/Scaffold能力分解如何外推为Agent运行时的任务难度感知机制。]]></description>
 </item>
 </channel>
 </rss>

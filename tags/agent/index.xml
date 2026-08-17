@@ -9,8 +9,15 @@
     <managingEditor>maocred@gmail.com (Halois)</managingEditor>
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
-    <lastBuildDate>Sat, 30 May 2026 20:37:52 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 18 Aug 2026 00:00:00 +0800</lastBuildDate>
     <atom:link href="https://galoishlee.github.io/tags/agent/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>当产出不再证明理解：Agent 时代的个人认知系统重构</title>
+      <link>https://galoishlee.github.io/cognition-first-agentic-learning/</link>
+      <pubDate>Tue, 18 Aug 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/cognition-first-agentic-learning/</guid>
+      <description>&lt;p&gt;我过去很依赖一种笨重但可靠的学习方式：读论文，手推，写 Sage 或 Python，Debug，再把过程压成 Markdown、Notion 和 Blog。最后能运行的代码与能公开的文章，不只是成果，也是我用来判断“自己是否真的理解”的证据。&lt;/p&gt;&#xA;&lt;p&gt;Coding Agent 改变了这个判断。今天，一个结构完整的项目、一篇公式齐全的讲义、一组跑通的实验，都可以在我尚未形成相应 Mental Model 时出现。Artifact 仍然漂亮，理解却可能没有同步发生。&lt;/p&gt;&#xA;&lt;p&gt;这迫使我重写自己的学习系统：保留问题、预测、证据、纠错与判断，把搜索、实现、排版和实验吞吐交给 Agent；不再最大化产出数量，而是管理有限的认知算力，使机器生成的 Artifact 最终变成稳定、可迁移的 Mental Model。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>从Agent Psychometrics到任务难度感知Agent：IRT、LLM-as-Judge与Planner/Audit模式</title>
       <link>https://galoishlee.github.io/agent-psychometrics-runtime-irt/</link>

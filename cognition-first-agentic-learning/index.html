@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>当产出不再证明理解：Agent 时代的个人认知系统重构 - As it was</title><meta name="Description" content="当 Agent 把内容与软件生产的摩擦压低之后，学习如何从产出媒介型范式转向以 Prediction Error、Semantic Coverage、Recovery 与 Cognitive Sovereignty 为核心的个人认知系统。"><meta property="og:title" content="当产出不再证明理解：Agent 时代的个人认知系统重构">
+<meta property="og:description" content="当 Agent 把内容与软件生产的摩擦压低之后，学习如何从产出媒介型范式转向以 Prediction Error、Semantic Coverage、Recovery 与 Cognitive Sovereignty 为核心的个人认知系统。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://galoishlee.github.io/cognition-first-agentic-learning/"><meta property="og:image" content="https://galoishlee.github.io/images/Apple-Devices-Preview.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="当产出不再证明理解：Agent 时代的个人认知系统重构">
+<meta name="twitter:description" content="当 Agent 把内容与软件生产的摩擦压低之后，学习如何从产出媒介型范式转向以 Prediction Error、Semantic Coverage、Recovery 与 Cognitive Sovereignty 为核心的个人认知系统。"><meta name="twitter:image" content="https://galoishlee.github.io/images/Apple-Devices-Preview.png"><meta name="application-name" content="As it was">
+<meta name="apple-mobile-web-app-title" content="As it was"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://galoishlee.github.io/cognition-first-agentic-learning/" /><link rel="prev" href="https://galoishlee.github.io/auto-coppersmith-lp-asymptotics/" /><link rel="stylesheet" href="/css/style.min.41aa629226b667e93718b67226da5f6cde75dfe4d6d01bbba9ef78fc936596fa.css" integrity="sha256-Qapikia2Z+k3GLZyJtpfbN513+TW0Bu7qe94/JNllvo="><link rel="preload" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0=" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0="></noscript><link rel="preload" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8=" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8="></noscript><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "当产出不再证明理解：Agent 时代的个人认知系统重构",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https:\/\/galoishlee.github.io\/cognition-first-agentic-learning\/"
+        },"image": [{
+                            "@type": "ImageObject",
+                            "url": "https:\/\/galoishlee.github.io\/images\/Apple-Devices-Preview.png",
+                            "width":  3200 ,
+                            "height":  2048 
+                        }],"genre": "posts","keywords": "Agent, Coding Agent, Learning, Mental Model, Cognitive Sovereignty","wordcount":  12742 ,
+        "url": "https:\/\/galoishlee.github.io\/cognition-first-agentic-learning\/","datePublished": "2026-08-18T00:00:00+08:00","dateModified": "2026-08-18T00:00:00+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
+            "@type": "Organization",
+            "name": "Halois","logo": "https:\/\/s2.loli.net\/2024\/03\/15\/3hzW1UX5dHkIKuL.png"},"author": {
+                "@type": "Person",
+                "name": "Halois"
+            },"description": "当 Agent 把内容与软件生产的摩擦压低之后，学习如何从产出媒介型范式转向以 Prediction Error、Semantic Coverage、Recovery 与 Cognitive Sovereignty 为核心的个人认知系统。"
+    }
+    </script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script type="text/javascript">(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="As it was"><span class="header-title-pre"><i class='fas fa-bacon' aria-hidden='true'></i></span>Think thickly</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/posts/"> 所有文章 </a><a class="menu-item" href="/tags/"> 标签 </a><a class="menu-item" href="/categories/"> 分类 </a><a class="menu-item" href="/categories/documentation/"> 文档 </a><a class="menu-item" href="/about/"> 关于 </a><a class="menu-item" href="/friends/" title="Freinds"> 友链 </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-desktop">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
+                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
+                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-desktop">
+                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </span><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                    <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+                </a><a href="javascript:void(0);" class="menu-item language" title="选择语言">
+                    <i class="fa fa-globe" aria-hidden="true"></i>                      
+                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;"><option value="/cognition-first-agentic-learning/" selected>简体中文</option></select>
+                </a></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="As it was"><span class="header-title-pre"><i class='fas fa-bacon' aria-hidden='true'></i></span>Think thickly</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <div class="search mobile" id="search-mobile">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-mobile">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
+                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
+                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-mobile">
+                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
+                        取消
+                    </a>
+                </div><a class="menu-item" href="/posts/" title="">所有文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/categories/documentation/" title="">文档</a><a class="menu-item" href="/about/" title="">关于</a><a class="menu-item" href="/friends/" title="Freinds">友链</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+            </a><a href="javascript:void(0);" class="menu-item" title="选择语言">
+                    <i class="fa fa-globe fa-fw" aria-hidden="true"></i>
+                    <select class="language-select" onchange="location = this.value;"><option value="/cognition-first-agentic-learning/" selected>简体中文</option></select>
+                </a></div>
+    </div>
+</header><div class="search-dropdown desktop">
+        <div id="search-dropdown-desktop"></div>
+    </div>
+    <div class="search-dropdown mobile">
+        <div id="search-dropdown-mobile"></div>
+    </div><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">当产出不再证明理解：Agent 时代的个人认知系统重构</h1><h2 class="single-subtitle">从 Production-mediated Learning 到 Cognition-first Agentic Learning</h2><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Halois</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>人工智能</a>&nbsp;<a href="/categories/%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>研究方法</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2026-08-18">2026-08-18</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 12742 字&nbsp;
+                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 26 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static"  data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#一篇-lll-blog-曾经怎样迫使我理解">一篇 LLL Blog 曾经怎样迫使我理解</a></li>
+    <li><a href="#agent-消灭的不是步骤而是阻力">Agent 消灭的不是步骤，而是阻力</a></li>
+    <li><a href="#production-mediated-learning-为什么曾经有效">Production-mediated Learning 为什么曾经有效</a></li>
+    <li><a href="#从-content-first-转向-cognition-first">从 Content-first 转向 Cognition-first</a></li>
+    <li><a href="#真正的学习事件是-model-update">真正的学习事件是 Model Update</a>
+      <ul>
+        <li><a href="#prediction-first-的-cold-start">Prediction-first 的 cold start</a></li>
+      </ul>
+    </li>
+    <li><a href="#先成为一次失败的-lll-设计者">先成为一次失败的 LLL 设计者</a></li>
+    <li><a href="#historical-information-boundary主动限制后验信息">Historical Information Boundary：主动限制后验信息</a></li>
+    <li><a href="#rag先展开-problem-space再学习组件名">RAG：先展开 Problem Space，再学习组件名</a></li>
+    <li><a href="#agent-的最大价值是缩短-hypothesis-到-reality">Agent 的最大价值是缩短 Hypothesis 到 Reality</a></li>
+    <li><a href="#coding-agent-以后我还需要读完所有代码吗">Coding Agent 以后，我还需要读完所有代码吗</a></li>
+    <li><a href="#semantic-coverage-大于-line-coverage">Semantic Coverage 大于 Line Coverage</a>
+      <ul>
+        <li><a href="#生成代码之前先预测-architecture">生成代码之前，先预测 architecture</a></li>
+        <li><a href="#semantic-coverage-的反例">Semantic Coverage 的反例</a></li>
+      </ul>
+    </li>
+    <li><a href="#cognitive-sovereigntyagent-proposes-patch">Cognitive Sovereignty：Agent proposes patch</a></li>
+    <li><a href="#assimilation-rate-才是新瓶颈">Assimilation Rate 才是新瓶颈</a></li>
+    <li><a href="#当一天全部变成高强度思考">当一天全部变成高强度思考</a>
+      <ul>
+        <li><a href="#cognitive-gearbox">Cognitive Gearbox</a>
+          <ul>
+            <li><a href="#g4--deep-design">G4 — Deep Design</a></li>
+            <li><a href="#g3--active-verification">G3 — Active Verification</a></li>
+            <li><a href="#g2--integration">G2 — Integration</a></li>
+            <li><a href="#g1--mechanical-production">G1 — Mechanical Production</a></li>
+            <li><a href="#g0--recovery">G0 — Recovery</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="#不最大化-cognition-density">不最大化 Cognition Density</a></li>
+    <li><a href="#artifact-不再是经验值">Artifact 不再是经验值</a></li>
+    <li><a href="#blognotes-与-project-应该移动到后端">Blog、Notes 与 Project 应该移动到后端</a></li>
+    <li><a href="#企业评价proxy-的解释力正在重分配">企业评价：Proxy 的解释力正在重分配</a></li>
+    <li><a href="#一个-agent-era-personal-cognitive-os">一个 Agent-era Personal Cognitive OS</a></li>
+    <li><a href="#八个暂时稳定的判断">八个暂时稳定的判断</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p>我过去很依赖一种笨重但可靠的学习方式：读论文，手推，写 Sage 或 Python，Debug，再把过程压成 Markdown、Notion 和 Blog。最后能运行的代码与能公开的文章，不只是成果，也是我用来判断“自己是否真的理解”的证据。</p>
+<p>Coding Agent 改变了这个判断。今天，一个结构完整的项目、一篇公式齐全的讲义、一组跑通的实验，都可以在我尚未形成相应 Mental Model 时出现。Artifact 仍然漂亮，理解却可能没有同步发生。</p>
+<p>这迫使我重写自己的学习系统：保留问题、预测、证据、纠错与判断，把搜索、实现、排版和实验吞吐交给 Agent；不再最大化产出数量，而是管理有限的认知算力，使机器生成的 Artifact 最终变成稳定、可迁移的 Mental Model。</p>
+<h2 id="一篇-lll-blog-曾经怎样迫使我理解">一篇 LLL Blog 曾经怎样迫使我理解</h2>
+<p>我以前学习一个算法，经常从一个模糊但具体的目标开始。比如我想理解 LLL，不只是知道它是 lattice basis reduction algorithm，而是想知道：一个看起来很差的整数格基，为什么经过一组整数操作以后，会变得更短、更接近正交？这种变化在密码分析里又为什么有用？</p>
+<p>实际路径通常很长：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">论文 / Regev 讲义
+</span></span><span class="line"><span class="cl">-&gt; 手推 Gram-Schmidt
+</span></span><span class="line"><span class="cl">-&gt; Sage / Python 实现
+</span></span><span class="line"><span class="cl">-&gt; Debug
+</span></span><span class="line"><span class="cl">-&gt; 调参数与构造例子
+</span></span><span class="line"><span class="cl">-&gt; 写 Markdown / Notion
+</span></span><span class="line"><span class="cl">-&gt; 重写成 Blog
+</span></span><span class="line"><span class="cl">-&gt; Hugo 预览与发布
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这条链可能走一周，也可能拖两个月。表面看，很多时间消耗在生产劳动上：查 API、处理矩阵类型、修索引、改代码、组织语言、排版公式、调整 Hugo。后来我才意识到，旧系统的力量并不来自它“足够辛苦”，而来自这些劳动暗中承担了几种认知功能。</p>
+<p>第一次阅读让我能够沿着作者的路线前进。写 Blog 却要求我离开作者的路线，决定先定义哪个对象、哪条因果链是主线、哪里必须举反例。它把“我能看懂作者”压成“我能脱离作者重建解释”。对我而言，Blog 是第二次认知压缩。</p>
+<p>Coding 承担的任务不同。纸面上，我很容易把一次 lattice attack 写成：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">construct lattice
+</span></span><span class="line"><span class="cl">-&gt; LLL / BKZ
+</span></span><span class="line"><span class="cl">-&gt; recover short vector
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>真正实现以后，问题会突然变成：dimension 到底是多少？缩放因子为什么这样选？目标向量的 norm 预计在哪个区间？HNF 是否改变了我正在观察的 basis representation？BKZ 为什么 timeout？输出的第一个向量为什么不是 candidate？Gaussian heuristic 给的是哪种尺度上的参照？</p>
+<p>这些细节构成现实对 Mental Model 的纠错。代码能跑，只说明语法和接口大致闭合；实验结果不符合预测，才暴露我对对象的理解缺了一层。</p>
+<p>因此，过去有三条经验相关性相当好用：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">写得出代码 ~= 对代码和问题有一定理解
+</span></span><span class="line"><span class="cl">写得出文章 ~= 对知识完成过一次组织
+</span></span><span class="line"><span class="cl">做得出项目 ~= 对系统边界具有一定掌控
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>它们从来不是逻辑等价。有人可以抄代码，也可以在不理解时拼出文章。但在没有大规模生成模型的环境里，持续产出高质量代码或长文通常需要本人穿过足够多的约束。Artifact 是一个不完美、却成本很高的理解信号。</p>
+<h2 id="agent-消灭的不是步骤而是阻力">Agent 消灭的不是步骤，而是阻力</h2>
+<p>今天，同样的流程可以写成另一种样子：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Prompt
+</span></span><span class="line"><span class="cl">-&gt; Coding Agent
+</span></span><span class="line"><span class="cl">-&gt; thousands LOC
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Paper
+</span></span><span class="line"><span class="cl">-&gt; LLM
+</span></span><span class="line"><span class="cl">-&gt; 15000 字学习讲义
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Repository
+</span></span><span class="line"><span class="cl">-&gt; Agent
+</span></span><span class="line"><span class="cl">-&gt; README / Blog / Documentation
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>步骤仍然存在，只是执行者变了。Agent 可以找到资料、生成推导、实现原型、运行实验、修测试、补文档，再把结果整理成一篇结构正确的文章。它主要压低了从 Idea 到 Artifact 之间的阻力。</p>
+<p>这带来了一个我反复遇到的错觉。</p>
+<blockquote>
+<p><strong>Cognitive Artifact Illusion（认知产物幻觉）</strong>：我拥有一个高质量认知产物，于是误以为自己已经拥有与它对应的 Mental Model。</p>
+</blockquote>
+<p>最典型的路径是：把一篇论文交给模型，让它生成详细讲义；得到一万多字、层次清楚、公式完整的笔记；阅读、收藏，然后产生“这个主题已经处理过”的完成感。几天后，如果有人问我为什么证明需要这个中间对象、假设改变以后哪里先失效，我却答不出来。</p>
+<p>此时外部的 Knowledge Artifact 很完整，内部的 model 仍然很浅。Artifact 甚至会掩盖这种浅：流畅语言替我消除了概念之间本应暴露的裂缝。</p>
+<p>Coding Agent 上的情况更明显。一个 Rust 密码学项目可以通过测试、拥有合理模块名、数千行实现和漂亮 README，但我可能只知道如何运行。于是下面两个量之间的相关性正在下降：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Code Output Quality
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Engineering Understanding
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Blog 也一样。语言风格、公式密度和结构完整性越来越容易生成，<code>Beautiful Blog</code> 对 <code>Understanding</code> 的证明力随之下降。</p>
+<p>这里需要避免另一个极端：相关性下降不等于相关性归零。一个 Artifact 如果保留了问题如何形成、哪些 Prediction 被证伪、实验为何这样设计、什么 evidence 改变了判断，它仍然可以是强信号。真正贬值的是只展示终态、隐藏认知过程的 Artifact。成品还在，provenance 变得更重要。</p>
+<h2 id="production-mediated-learning-为什么曾经有效">Production-mediated Learning 为什么曾经有效</h2>
+<p>我把旧方法称为 <strong>Production-mediated Learning（产出媒介型学习）</strong>。它的核心可以写成一条具体因果链：亲手创造会产生生产摩擦，其中一部分摩擦迫使认知加工发生。“输出倒逼输入”只是这条链的粗略缩写。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Problem
+</span></span><span class="line"><span class="cl">-&gt; Collect
+</span></span><span class="line"><span class="cl">-&gt; Understand
+</span></span><span class="line"><span class="cl">-&gt; Externalize
+</span></span><span class="line"><span class="cl">-&gt; Reconstruct
+</span></span><span class="line"><span class="cl">-&gt; Implement
+</span></span><span class="line"><span class="cl">-&gt; Debug
+</span></span><span class="line"><span class="cl">-&gt; Mental Model
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><code>Collect</code> 迫使我判断哪些论文和文档相关；<code>Understand</code> 迫使我跟随定义和推导；<code>Externalize</code> 把模糊印象写成可观察的句子；<code>Reconstruct</code> 要求我改变知识顺序，用自己的语言重建；<code>Implement</code> 把抽象对象映射到数据结构和控制流；<code>Debug</code> 则让环境、类型系统、数值行为和测试结果反驳我。</p>
+<p>这些环节并不等价。查 API 可能只是暂时的机械工作，写出一个反例却可能改变整个模型；修 frontmatter 通常没有认知收益，发现某个 scale 让 target vector 淹没在普通短向量中则有。旧流程把它们绑在一起，所以我很容易把耗时本身当作深度。</p>
+<p>Agent 把这个绑定拆开了。过去是：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Thinking
+</span></span><span class="line"><span class="cl">-&gt; Manual Production
+</span></span><span class="line"><span class="cl">-&gt; Artifact
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>现在常常是：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Idea
+</span></span><span class="line"><span class="cl">-&gt; Agent
+</span></span><span class="line"><span class="cl">-&gt; Artifact
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>问题在于，原来藏在 Manual Production 里的外化、预测、比较和纠错，并不会自动迁移到新流程。它们可能和 boilerplate、排版、查 API 一起被删除。</p>
+<p>所以我不想恢复所有旧劳动。继续手写八千行代码，并不会因为有 Agent 可用就突然变成更高尚的学习。真正要保留的是 <strong>Cognitive Friction（认知摩擦）</strong>：那些迫使我明确 prior、作出 prediction、面对 evidence、解释 failure、修改 model 的阻力。</p>
+<p>Production Friction 降低是好事。错误发生在认知资源没有重新分配时。</p>
+<h2 id="从-content-first-转向-cognition-first">从 Content-first 转向 Cognition-first</h2>
+<p>我暂时把新范式称为 <strong>Cognition-first Agentic Learning（认知优先的 Agentic Learning）</strong>。</p>
+<p>“Cognition-first” 容易被误读为“看任何资料之前都必须自己想”。这在完全陌生的领域没有意义。如果我连 field、basis、witness 或 retriever 分别是什么都不知道，所谓独立 Prediction 只是在随机生成句子。</p>
+<p>更准确的关系是：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Content &lt;-&gt; Thinking &lt;-&gt; Evidence
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入、思考和证据不断往返。控制权不体现在谁先出现，而体现在学习者能否持续回答：</p>
+<ul>
+<li>我为什么要看这个？</li>
+<li>我当前认为它是什么？</li>
+<li>我预计条件改变后会发生什么？</li>
+<li>哪种观察支持这个判断？</li>
+<li>什么结果能够推翻它？</li>
+<li>原模型错在对象、关系、尺度，还是边界？</li>
+<li>更新以后，这个模型能迁移到哪里？</li>
+</ul>
+<p>Thinking controls Content，不只意味着 Thinking before Content。它还意味着 Thinking 决定需要什么 Content、什么证据足够、Agent 应该生成哪种实验，以及生成结果是否被接受。</p>
+<h2 id="真正的学习事件是-model-update">真正的学习事件是 Model Update</h2>
+<p>我现在更愿意把一次有效学习写成下面的循环：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Prior Model
+</span></span><span class="line"><span class="cl">-&gt; Prediction
+</span></span><span class="line"><span class="cl">-&gt; Observation
+</span></span><span class="line"><span class="cl">-&gt; Prediction Error
+</span></span><span class="line"><span class="cl">-&gt; Model Update
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这和 Bayesian Learning 或机器学习有相似的结构：先有某种 prior，再接收 evidence，随后调整 model。Prediction 的价值是制造一个可观察的 error signal。如果我从未说清“我认为会发生什么”，现实与预期之间的差异就容易退化成一句“原来如此”。</p>
+<p>但这只是类比，不是数学等价。人的 Mental Model 没有统一参数化；我通常不知道 evidence 的 likelihood；认知过程没有稳定、可观测的 loss，也不存在可以直接计算的 gradient。把错误沿解释链向前追踪，有一点像 backpropagation；它不意味着大脑在一张显式 computational graph 上求导，更不保证收敛。</p>
+<p>这条边界很重要。类比可以帮助设计流程，不能替流程提供不存在的科学证明。</p>
+<p>没有 Prediction 时，阅读很容易变成：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Fact -&gt; Fact -&gt; Fact -&gt; Fact
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>外部信息量增加了，内部结构是否改变却不清楚。有 Prediction 时，至少会出现一个差分：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">我认为 X
+</span></span><span class="line"><span class="cl">-&gt; 现实是 Y
+</span></span><span class="line"><span class="cl">-&gt; 差异来自哪里？
+</span></span><span class="line"><span class="cl">-&gt; Mental Model v2
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这也解释了为什么错误预测不是负反馈。只要错误被可靠证据击中，并且我真的修改了模型，它就是学习系统最有价值的事件之一。</p>
+<h3 id="prediction-first-的-cold-start">Prediction-first 的 cold start</h3>
+<p>Prediction 也可能变成形式主义，甚至固化偏见。面对陌生领域，我会先做一个最小 bootstrap：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Vocabulary
+</span></span><span class="line"><span class="cl">-&gt; Objects
+</span></span><span class="line"><span class="cl">-&gt; Constraints
+</span></span><span class="line"><span class="cl">-&gt; Observable Failure
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>先知道基本词汇指向什么对象，对象允许哪些操作，问题受什么约束，失败如何被观察。然后再写低置信度 Prediction，而不是强迫自己发明答案。</p>
+<p>“我还不知道哪一个变量重要，但我猜测 failure 对 scale 比对 dimension 更敏感”是一条可测试的 Prediction。“我不知道”也可以是一条有效状态，只要后续知道需要什么 evidence 才能减少这部分不确定性。</p>
+<p>Prediction 的职责是暴露可纠错接口，不是证明我比资料更聪明。它必须带置信度，必须允许反例，也必须允许被删除。</p>
+<h2 id="先成为一次失败的-lll-设计者">先成为一次失败的 LLL 设计者</h2>
+<p>LLL 很适合说明这种差异。传统学习路径很容易从定义开始：背 size reduction，背 Lovász condition，照伪代码实现。每一个组件都显得像“算法规定如此”。</p>
+<p>我更想先问：给定一个很差的整数 lattice basis，我希望得到更短、更接近正交的 basis，可以尝试什么？</p>
+<p>在二维里，设 Gram-Schmidt coefficient 为</p>
+$$
+\mu_{2,1}=\frac{\langle b_2,b_1^*\rangle}{\langle b_1^*,b_1^*\rangle}.
+$$<p>因为 lattice basis 允许整数线性组合，一个自然操作是</p>
+$$
+b_2\leftarrow b_2-qb_1,\qquad q\in\mathbb{Z}.
+$$<p>这个 elementary unimodular basis operation 不改变 lattice。若目标是减少 (b_2) 在 (b_1^*) 方向上多余的投影，局部最自然的选择是</p>
+$$
+q=\operatorname{round}(\mu_{2,1}).
+$$<p>更新后，相应的 Gram-Schmidt coefficient 被压到靠近零的代表元，通常满足绝对值不超过 (1/2)。这就是 size reduction 的设计压力：整数约束下，删掉沿前一个方向可消去的投影冗余。LLL 的原始工作把这种 basis reduction 放进了有多项式时间保证的算法中。<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<p>但只做 size reduction 不够。一个 basis 可能局部投影已经很小，顺序却仍然很差：前面的 Gram-Schmidt vector 太长，后面的向量携带了本应更早出现的短方向。于是 <code>swap</code> 变得自然。</p>
+<p>下一问才是关键：什么时候 swap？如果只要看到更短就换，如何保证进展？如何避免反复交换？这时才需要一条把局部正交长度、投影项和 progress measure 连接起来的条件。标准 LLL 中，Lovász condition 可以写成</p>
+$$
+\delta\lVert b_{k-1}^*\rVert^2\leq \lVert b_k^*\rVert^2+\mu_{k,k-1}^2\lVert b_{k-1}^*\rVert^2,
+$$<p>其中 \(1/4<\delta<1\)。违反它时交换相邻 basis vectors，并更新 Gram-Schmidt 数据。</p>
+<p>我不是通过这几步“重新发明了 LLL”。从局部去冗余到带势函数的多项式时间算法，中间还有真正困难的证明。Lovász condition 也不是从上述直觉中逻辑唯一地推出。这里获得的是 <strong>Designer View（设计者视角）</strong>：size reduction 解决什么约束，swap 解决什么约束，progress condition 为什么必须存在。</p>
+<p>当我带着这些失败再读论文，问题从“作者给了我一个未知答案”变成“作者如何处理我刚才遇到的 termination、quality bound 和 bit complexity？”阅读密度完全不同。</p>
+<p>这个视角还会自然打开周围问题：orthogonality 用 Gram-Schmidt 还是 QR 表达？LLL 给的是 shortest vector approximation 的什么 upper bound？candidate vector 为什么不一定出现在第一个位置？Minkowski bound 与 Gaussian heuristic 分别提供哪种尺度？lattice scaling 怎样改变目标结构与普通短向量的相对位置？HNF 是 lattice 的 canonical representation，还是当前攻击需要的好 basis？</p>
+<p>这些对象不全是 LLL 的“组件”。它们属于 LLL 被实际使用时展开的 problem space。把它们混成一张术语表没有用；知道每个对象在什么 failure 之后出现，才形成结构。</p>
+<h2 id="historical-information-boundary主动限制后验信息">Historical Information Boundary：主动限制后验信息</h2>
+<p>我把上面的做法概括为 <strong>Historical Information Boundary（历史信息边界）</strong>：暂时不给自己最终 architecture，只给当时已知的问题、约束、前置理论和 observable failure，然后问，如果我是设计者，下一步会尝试什么？</p>
+<p>一个夸张的思想实验是：只给大模型 1910 年之前的数据，要求它尝试走向广义相对论。它大概率不会成为 Einstein；学习者也不可能靠隐藏答案复制历史突破。这个实验的价值不在于智力表演，而在于暴露 final theory 出现之前的 constraints：哪些观测与旧模型冲突，哪些不变量必须保留，哪些数学工具还缺失。</p>
+<p>Designer View 在算法、协议、系统架构和可以快速实验的问题上通常很高效，因为设计选择与 failure 可以反复对照。它在另一些领域可能浪费巨大：</p>
+<ul>
+<li>历史事实和规范约定并不是通过局部推理“自然出现”的；</li>
+<li>记忆型知识不值得每次重新发现；</li>
+<li>前置知识极厚的成熟理论，盲目探索可能只是在重演早已排除的死路；</li>
+<li>医学、硬件安全和生产密码系统等高风险领域，错误实验的成本可能不可接受；</li>
+<li>结果无法低成本验证时，Designer View 容易制造错误自信。</li>
+</ul>
+<p>因此，我只在 Knowledge-Critical Path 上设置历史信息边界。权威资料、原始论文和专家校验并不与它冲突。它们负责给出可靠边界；受限设计负责让我理解边界为何存在。</p>
+<h2 id="rag先展开-problem-space再学习组件名">RAG：先展开 Problem Space，再学习组件名</h2>
+<p>RAG 也可以用同样方式学习。若一开始看到的是：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">chunk
+</span></span><span class="line"><span class="cl">-&gt; embedding
+</span></span><span class="line"><span class="cl">-&gt; vector DB
+</span></span><span class="line"><span class="cl">-&gt; retrieval
+</span></span><span class="line"><span class="cl">-&gt; reranker
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>我很容易记住一个 framework pipeline，却不知道每个组件在解决什么 failure。</p>
+<p>更好的起点是一个真实问题：LLM 不知道公司内部安全知识，但现在要分析一场安全事件，怎么办？</p>
+<p>最朴素的答案是搜索，把相关内容放进 context。RAG 最初的经典形式也正是把 parametric model 与可检索的 non-parametric memory 组合起来。<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
+<p>一旦开始设计，问题空间会自己展开：</p>
+<ol>
+<li>怎么搜索？Incident 描述可能包含 CVE、内部资产名、日志片段和行为语义，semantic similarity 不必然等于任务 relevance。</li>
+<li>BM25 是否比 embedding 更适合精确标识符？是否需要 hybrid retrieval？</li>
+<li>metadata 能否表达资产、时间、密级、团队和数据来源？</li>
+<li>原始 query 是否足够，还是需要 decomposition 或 rewriting？</li>
+<li>working environment 很脏时，未提交代码、临时 patch 与主分支文档哪个是当前事实？</li>
+<li>retrieved knowledge 与模型内生知识冲突时，谁优先？来源和时间如何展示？</li>
+<li>旧 runbook、过期 CVE 结论和已撤销策略怎样失效？</li>
+<li>retrieval miss 如何被观察？“没有检索到”不能自动等于“事实不存在”。</li>
+<li>用户是否有权看到被检索的文档？ACL 应在哪一层执行？</li>
+<li>检索内容如果包含恶意 instruction，模型能否区分 data 与 command？</li>
+</ol>
+<p>最后两项会把 RAG 从 information retrieval 推到 security architecture。Indirect prompt injection 的攻击面正来自 LLM-integrated application 对外部内容的处理：攻击者不必直接控制用户输入，只要影响可能被检索的数据，就可能把 instruction 带入模型上下文。<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup> PoisonedRAG 进一步把 knowledge database 本身作为攻击面，展示少量恶意文本如何针对特定问题诱导目标答案。<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup></p>
+<p>这并不意味着每个 RAG 都必然被攻破，也不意味着加一个 content filter 就解决问题。它说明 retrieved context 必须被当作带 provenance、权限和 trust level 的输入；访问控制、来源隔离、instruction/data separation、审计日志和结果验证属于同一设计空间。</p>
+<p>此时，我正在亲自展开 RAG 的 Problem Space，而非记忆某个 framework 的模块列表。chunk size、reranker、query rewriting 只是对一组约束的具体回答。换一个问题、数据源或威胁模型，architecture 就可能改变。</p>
+<h2 id="agent-的最大价值是缩短-hypothesis-到-reality">Agent 的最大价值是缩短 Hypothesis 到 Reality</h2>
+<p>旧学习系统的反馈距离很长：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Hypothesis
+</span></span><span class="line"><span class="cl">-&gt; 自己 Coding
+</span></span><span class="line"><span class="cl">-&gt; Debug
+</span></span><span class="line"><span class="cl">-&gt; Benchmark
+</span></span><span class="line"><span class="cl">-&gt; 一天后看到结果
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>今天，我可以先明确假设和观测指标，再让 Agent 构造实验、补测试、运行几十组参数，十几分钟后返回结果。相较于 Typing Accelerator，我更愿意把它的学习价值理解为 <strong>Experiment Throughput Multiplier（实验吞吐放大器）</strong>。</p>
+<p>真正应该增加的吞吐单位是闭合回路，而非 LOC：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Hypothesis
+</span></span><span class="line"><span class="cl">-&gt; Evidence
+</span></span><span class="line"><span class="cl">-&gt; Prediction Error
+</span></span><span class="line"><span class="cl">-&gt; Revision
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>以 lattice scaling 为例，我不需要手工写十个近似相同的脚本。我可以先预测：某个 scale 区间会让目标向量进入可区分的 norm range；指定 dimension、basis construction、随机种子、候选判断和停止条件；让 Agent 批量实验；然后看 transition 出现在何处。一天内可以经历多次 model revision，而不是把大部分时间耗在复制参数。</p>
+<p>这里也有危险。如果 hypothesis 由 Agent 提出，metric 由 Agent 选择，实验由 Agent 实现，异常由 Agent 过滤，结论仍由 Agent 总结，那么所谓高速反馈可能只是同一个偏差在系统内自我确认。实验数量增加了，independent evidence 没有增加。</p>
+<p>我需要控制的至少包括：实验想区分哪两个 model、什么结果算 falsification、指标是否真的测量目标、哪些异常不能丢、什么时候停止、是否需要第二种实现或外部数据交叉验证。</p>
+<p>Agent 可以扩大 Reality 的采样带宽，不能自动决定哪一部分 Reality 与我的问题有关。</p>
+<h2 id="coding-agent-以后我还需要读完所有代码吗">Coding Agent 以后，我还需要读完所有代码吗</h2>
+<p>在 Sage 或 Python 小脚本里，我过去拥有很强的 implementation-level ownership：变量、控制流、API、错误、数学对象和代码结构都比较熟悉。这种掌控感部分来自代码规模小，也来自每个 bug 都经过我的手。</p>
+<p>面对 Agent 生成的 Rust 或 C++ 密码系统，条件完全不同：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">thousands LOC
+</span></span><span class="line"><span class="cl">traits / generics / lifetimes
+</span></span><span class="line"><span class="cl">FFT
+</span></span><span class="line"><span class="cl">serialization
+</span></span><span class="line"><span class="cl">field arithmetic
+</span></span><span class="line"><span class="cl">R1CS / QAP
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>逐行阅读不再现实，也未必合理。于是我开始把代码理解分层：</p>
+<table>
+  <thead>
+      <tr>
+          <th>Level</th>
+          <th>名称</th>
+          <th>我需要能够回答的问题</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>L0</td>
+          <td>Usage</td>
+          <td>如何运行，入口在哪里？</td>
+      </tr>
+      <tr>
+          <td>L1</td>
+          <td>Behavioral</td>
+          <td>输入、输出、边界和失败模式是什么？</td>
+      </tr>
+      <tr>
+          <td>L2</td>
+          <td>Structural</td>
+          <td>模块、数据流、调用关系与 abstraction 如何组织？</td>
+      </tr>
+      <tr>
+          <td>L3</td>
+          <td>Mechanistic</td>
+          <td>关键算法内部为什么这样实现？</td>
+      </tr>
+      <tr>
+          <td>L4</td>
+          <td>Reconstructive</td>
+          <td>能否脱离当前实现重写关键部分？</td>
+      </tr>
+  </tbody>
+</table>
+<p>这不是能力等级排行榜。L4 并不总比 L2 更“认真”。如果我研究的是 R1CS 到 QAP，把 CLI parser 读到 L4 是认知预算浪费；如果我要维护一个公开网络服务，serialization、错误处理和并发边界就不可能只停在 L0。</p>
+<p>不同代码值得不同深度。深度由问题重要性、failure impact、不确定性和未来复用决定，不由 Agent 生成了多少代码决定。</p>
+<h2 id="semantic-coverage-大于-line-coverage">Semantic Coverage 大于 Line Coverage</h2>
+<p>Agent 时代的 Code Ownership 不再适合用看过多少行来衡量：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Code Ownership != Line Coverage
+</span></span><span class="line"><span class="cl">Code Ownership ~= Semantic Coverage
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这里的 <strong>Semantic Coverage（语义覆盖）</strong>，指我是否覆盖了承载目标知识和主要风险的对象、变换、不变量与失败路径。</p>
+<p>假设 Agent 生成一个 R1CS/QAP Rust implementation。我的初始深度分配可能是：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span><span class="lnt">9
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">CLI                     L0
+</span></span><span class="line"><span class="cl">Logging                 L0 / L1
+</span></span><span class="line"><span class="cl">Serialization           L1
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Constraint IR           L3
+</span></span><span class="line"><span class="cl">Witness                  L3
+</span></span><span class="line"><span class="cl">R1CS satisfaction       L4
+</span></span><span class="line"><span class="cl">Interpolation            L3
+</span></span><span class="line"><span class="cl">QAP transform            L4
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>如果研究目标是 R1CS 到 QAP，我必须回答：为什么需要插值？(A_j(X))、(B_j(X))、(C_j(X)) 是什么？evaluation domain 是什么？vanishing polynomial 为什么出现？constraint satisfaction 为什么等价于 polynomial divisibility？代码对象如何对应数学定义？</p>
+<p>这条真正承载知识的路径，就是 <strong>Knowledge-Critical Path（知识关键路径）</strong>。</p>
+<h3 id="生成代码之前先预测-architecture">生成代码之前，先预测 architecture</h3>
+<p>我不会先让 Agent “实现完整 R1CS”。我会先写出一个可能失败的 architecture：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Constraint
+</span></span><span class="line"><span class="cl">Witness
+</span></span><span class="line"><span class="cl">Field
+</span></span><span class="line"><span class="cl">Polynomial
+</span></span><span class="line"><span class="cl">EvaluationDomain
+</span></span><span class="line"><span class="cl">QAP
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>再预测核心数据流：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">constraints
+</span></span><span class="line"><span class="cl">-&gt; coefficient vectors
+</span></span><span class="line"><span class="cl">-&gt; interpolation
+</span></span><span class="line"><span class="cl">-&gt; A / B / C polynomial families
+</span></span><span class="line"><span class="cl">-&gt; combine witness
+</span></span><span class="line"><span class="cl">-&gt; construct P(X)
+</span></span><span class="line"><span class="cl">-&gt; check P(X) mod Z(X)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>其数学接口是：第 (i) 条 R1CS constraint 满足</p>
+$$
+\langle A_i,w\rangle\langle B_i,w\rangle=\langle C_i,w\rangle.
+$$<p>选择互异 domain points (r_1,\ldots,r_m)，对每个 witness coordinate (j) 插值得到多项式族，使 (A_j(r_i)=A_{i,j})，并对 (B,C) 做同样构造。用 witness 组合后：</p>
+$$
+A_w(X)=\sum_jw_jA_j(X),\qquad B_w(X)=\sum_jw_jB_j(X),\qquad C_w(X)=\sum_jw_jC_j(X).
+$$<p>若全部 constraints 成立，那么</p>
+$$
+P_w(X)=A_w(X)B_w(X)-C_w(X)
+$$<p>在所有 (r_i) 上为零。对</p>
+$$
+Z(X)=\prod_{i=1}^{m}(X-r_i),
+$$<p>就有 (Z(X)\mid P_w(X))，即存在 quotient (H(X)) 使 (P_w(X)=H(X)Z(X))。这是 QAP 把 many-row constraint satisfaction 压成 polynomial divisibility claim 的核心接口；Pinocchio 一类系统沿着 QAP 接口把计算送入可验证计算协议。<sup id="fnref:5"><a href="#fn:5" class="footnote-ref" role="doc-noteref">5</a></sup></p>
+<p>这条等价依赖正确构造：domain points 必须互异，插值与矩阵行必须一致，witness ordering 必须一致，field 运算必须落在同一语义中。它不是“把矩阵换成多项式”后自动成立。</p>
+<p>因此我还会提前预测 failure points：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">constraint indexing
+</span></span><span class="line"><span class="cl">constant wire
+</span></span><span class="line"><span class="cl">domain ordering
+</span></span><span class="line"><span class="cl">coefficient / evaluation representation
+</span></span><span class="line"><span class="cl">field normalization
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Agent 生成代码以后，review 从逐行通读改成比较：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">My Mental Model
+</span></span><span class="line"><span class="cl">       vs
+</span></span><span class="line"><span class="cl">Agent Implementation
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Agent 为什么多出一个 intermediate representation？为什么 evaluation domain 被抽象成 trait？为什么常数 wire 放在 index 0？为什么 polynomial 在一处是 coefficient form，在另一处是 evaluation form？这些 architecture diff 本身就是学习材料。</p>
+<h3 id="semantic-coverage-的反例">Semantic Coverage 的反例</h3>
+<p>Semantic Coverage 很容易被滥用为“细节不用看”。在密码系统里，这可能直接出错。</p>
+<p>Serialization 看似外围，但非 canonical field encoding 可能产生歧义；field normalization 看似实现细节，却可能破坏相等性判断；constant-time behavior、unsafe code、memory layout 和 concurrency 可能不改变数学公式，却改变 side-channel 与内存安全结论。若 threat model 包含恶意输入，parser 也可能从 L1 突然升到 L3。</p>
+<p>所以 Knowledge-Critical Path 不是固定模块白名单。它必须随研究问题、威胁模型和 failure impact 动态重算。对安全关键代码，低层机制本身就是语义。</p>
+<h2 id="cognitive-sovereigntyagent-proposes-patch">Cognitive Sovereignty：Agent proposes patch</h2>
+<p>在这套系统里，我最想保护的是 <strong>Cognitive Sovereignty（认知主权）</strong>。</p>
+<p>AI 可以替我搜索、写代码、整理资料、排版、重构、跑实验、写文档和生成图表。但下面这些问题不能在我不知情时一起外包：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">什么问题重要？
+</span></span><span class="line"><span class="cl">为什么这样设计？
+</span></span><span class="line"><span class="cl">我预计会发生什么？
+</span></span><span class="line"><span class="cl">什么结果可信？
+</span></span><span class="line"><span class="cl">什么 evidence 足够？
+</span></span><span class="line"><span class="cl">哪个 failure 最重要？
+</span></span><span class="line"><span class="cl">为什么接受这个结论？
+</span></span><span class="line"><span class="cl">什么证据改变了我的观点？
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>我喜欢用一句工程比喻压缩它：</p>
+<blockquote>
+<p>Agent proposes patch. Human commits belief.</p>
+</blockquote>
+<p>Agent 可以生成 hypothesis，甚至比我更快地列出十种解释。但 hypothesis 出现在对话里，不等于应该被写进我的 Mental Model。最终 epistemic commit 属于我：我必须知道接受了什么、依据是什么、还剩哪些不确定性，并且在新证据出现时能够撤销。</p>
+<p>这也修正了我最初使用的 “Human-only Zone”。绝对禁止 AI 并不必要。更准确的是 <strong>Human-controlled Zone（人类控制区）</strong>：</p>
+<table>
+  <thead>
+      <tr>
+          <th>阶段</th>
+          <th>控制对象</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Before</td>
+          <td>Problem formulation、Prior、Prediction、Specification、Invariant</td>
+      </tr>
+      <tr>
+          <td>During</td>
+          <td>What to inspect、What evidence matters、Where uncertainty remains、Required depth</td>
+      </tr>
+      <tr>
+          <td>After</td>
+          <td>Compare、Interpret、Accept/Reject、Model Update、Transfer</td>
+      </tr>
+  </tbody>
+</table>
+<p>AI 可以参与每一栏。认知主权强调对 commit 流程的控制、追溯和撤销，不要求孤立思考。</p>
+<h2 id="assimilation-rate-才是新瓶颈">Assimilation Rate 才是新瓶颈</h2>
+<p>Agent Output Rate 的增长远快于 Human Assimilation Rate：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Agent Output Rate        ↑↑↑↑↑
+</span></span><span class="line"><span class="cl">Human Assimilation Rate  ↑
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>于是新系统的基本约束变成：</p>
+$$
+\mathrm{Production\ Rate}\gg \mathrm{Assimilation\ Rate}.
+$$<p>我不准备靠更快阅读或少用 AI 解决这个差距。关键是降低需要被完整内化的 Artifact 比例。</p>
+<p>我有时用一组很粗的比例提醒自己：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Agent generated           100%
+</span></span><span class="line"><span class="cl">需要知道存在              100%
+</span></span><span class="line"><span class="cl">需要理解 interface         40%
+</span></span><span class="line"><span class="cl">需要理解 architecture      20%
+</span></span><span class="line"><span class="cl">需要理解 mechanism         10%
+</span></span><span class="line"><span class="cl">需要能够重新实现             3%
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这些数字不是经验研究结果，更不是普遍配方。它们只表达一种预算关系：生成物可以全部进入外部系统，但只有少数部分进入 L3/L4。真正比例由问题重要性、风险、不确定性和未来复用决定。</p>
+<p>这就是 <strong>Depth Allocation（深度分配）</strong>。如果当前目标是理解 R1CS/QAP，可以让 Rust syntax 停在 L1/L2，让 ownership model 和 trait abstraction 到 L2，让 R1CS semantics 与 QAP transformation 到 L4，让关键实现到 L3。若未来目标变成 Rust cryptography engineer，语言、内存模型、serialization 和 constant-time implementation 会进入新的 Knowledge-Critical Path。</p>
+<p>认知预算跟着问题移动，不跟着 LOC 移动。</p>
+<h2 id="当一天全部变成高强度思考">当一天全部变成高强度思考</h2>
+<p>旧的两个月学习，并不意味着每天八小时都在做数学推导。Coding、formatting、writing、waiting、refactoring 和 documentation 中有大量低认知负荷工作。过去的节奏更像：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">High cognition
+</span></span><span class="line"><span class="cl">-&gt; Low cognition
+</span></span><span class="line"><span class="cl">-&gt; High cognition
+</span></span><span class="line"><span class="cl">-&gt; Low cognition
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Agent 清除大量低负荷劳动后，一天可能变成：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Design
+</span></span><span class="line"><span class="cl">-&gt; Hypothesis
+</span></span><span class="line"><span class="cl">-&gt; Prediction
+</span></span><span class="line"><span class="cl">-&gt; Critical Review
+</span></span><span class="line"><span class="cl">-&gt; Experiment
+</span></span><span class="line"><span class="cl">-&gt; Model Revision
+</span></span><span class="line"><span class="cl">-&gt; Design
+</span></span><span class="line"><span class="cl">-&gt; ...
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这不是纯收益。AI 解放了认知，也取消了旧流程里天然存在的休息区。过去我会在整理 bibliography、等待编译或重构 boilerplate 时降档；现在 Agent 在后台完成这些工作，我反而可以连续进入下一轮 G4，直到判断质量突然下降。</p>
+<h3 id="cognitive-gearbox">Cognitive Gearbox</h3>
+<p>我因此给工作状态划了几个 <strong>Cognitive Gear（认知档位）</strong>：</p>
+<h4 id="g4--deep-design">G4 — Deep Design</h4>
+<p>从零设计、数学推导、hypothesis、architecture、proof、hard debugging、cryptanalysis。它要求同时维持多个约束，适合成块时间，不适合无限续杯。</p>
+<h4 id="g3--active-verification">G3 — Active Verification</h4>
+<p>阅读论文关键段、review Agent architecture、验证推导、设计实验、找 counterexample、做 benchmark。负荷仍然高，但问题空间更受约束。</p>
+<h4 id="g2--integration">G2 — Integration</h4>
+<p>记录 Cognitive Delta、整理 experiment、画图、用自己的语言解释、复盘并重组已有理解。这类 integration 负责把短期更新写入长期模型，不能当成低价值整理。</p>
+<h4 id="g1--mechanical-production">G1 — Mechanical Production</h4>
+<p>Formatting、boilerplate、API glue、bibliography、migration、documentation。大部分可以 Agent 化。有时我会故意保留少量 G1 作为 cooldown，但不会把无意义劳动浪漫化为学习。</p>
+<h4 id="g0--recovery">G0 — Recovery</h4>
+<p>散步、运动、吃饭、聊天、音乐、洗澡、睡眠、发呆。它们不直接生成 Artifact，却决定下一次 G3/G4 是否还有判断质量。</p>
+<p>真正稳定的能力体现在正确切档，而非永远处于 G4。恢复可以用下面的训练类比理解：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Stimulus
+</span></span><span class="line"><span class="cl">-&gt; Fatigue
+</span></span><span class="line"><span class="cl">-&gt; Recovery
+</span></span><span class="line"><span class="cl">-&gt; Adaptation
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这个类比只服务于流程设计，不构成对个体认知的精确生理模型。它提醒我：Recovery 属于长期学习回路，不能简单记作 Productivity Failure。</p>
+<h2 id="不最大化-cognition-density">不最大化 Cognition Density</h2>
+<p>如果只优化 <code>Insight / Hour</code>，Agent 会把每一分钟都填成高负荷活动。这种局部最优很容易破坏长期吞吐。</p>
+<p>我更愿意用一个概念目标函数约束自己：</p>
+$$
+\mathrm{Learning\ Efficiency}\propto\frac{\mathrm{Meaningful\ Mental\ Model\ Updates}}{\mathrm{Time}\cdot\mathrm{Cognitive\ Fatigue}\cdot\mathrm{Recovery\ Cost}}.
+$$<p>它不可直接测量，也不应被伪装成科学定律。分母相乘只是为了强调：同样数量的 insight，如果带来更高疲劳与更长恢复，长期价值可能更低。</p>
+<p>一天得到十个 insight，第二天完全无法工作，可能不如每天六个、连续运行一个月。对复杂密码学问题尤其如此：疲劳往往先损坏边界判断、反例敏感度和对“看起来合理”答案的抵抗力，打字速度反而没那么关键。</p>
+<h2 id="artifact-不再是经验值">Artifact 不再是经验值</h2>
+<p>旧学习系统的正反馈非常容易观察：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">+1000 LOC
+</span></span><span class="line"><span class="cl">+1 Blog
+</span></span><span class="line"><span class="cl">+1 GitHub commit
+</span></span><span class="line"><span class="cl">+1 Notion page
+</span></span><span class="line"><span class="cl">项目跑起来
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>新的认知进展更隐形。如果不主动记录，我会因为“今天没有产出文件”而低估真正发生的更新，也会因为 Agent 生成了大量文件而高估进展。</p>
+<p>我开始记录另一类事件：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">+1 prediction confirmed
+</span></span><span class="line"><span class="cl">+1 prediction falsified
+</span></span><span class="line"><span class="cl">+1 counterexample found
+</span></span><span class="line"><span class="cl">+1 mental model revised
+</span></span><span class="line"><span class="cl">+1 design choice understood
+</span></span><span class="line"><span class="cl">+1 transfer succeeded
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>其中 Prediction 被证伪同样是正反馈：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Wrong Prediction
+</span></span><span class="line"><span class="cl">-&gt; Error Signal
+</span></span><span class="line"><span class="cl">-&gt; Model Update
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>但记录本身也会形式主义化。如果我每天强迫自己填写 Prediction、Cognitive Delta 和 Gear，最后只是为了完成模板，系统就又回到了 Artifact illusion。Metacognition 也必须被审计：这个字段最近是否真的改变过下一步行动？没有就删除。</p>
+<h2 id="blognotes-与-project-应该移动到后端">Blog、Notes 与 Project 应该移动到后端</h2>
+<p>过去，Blog、Notes 和 Project 同时是学习方法与最终产物。现在我更愿意把它们放到 pipeline 后端：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Questions
+</span></span><span class="line"><span class="cl">-&gt; Hypotheses
+</span></span><span class="line"><span class="cl">-&gt; Predictions
+</span></span><span class="line"><span class="cl">-&gt; Experiments
+</span></span><span class="line"><span class="cl">-&gt; Cognitive Delta
+</span></span><span class="line"><span class="cl">-&gt; Stable Mental Model
+</span></span><span class="line"><span class="cl">-&gt; Blog / Notes / Project
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Blog 不会消失。它变成 <strong>稳定 Mental Model 的编译产物</strong>。</p>
+<p>这个比喻也限定了 AI 的角色。Agent 可以做语言润色、排版、引用、图表、代码整理和文档结构；但作者必须拥有 Thesis、Argument、Evidence、Counterargument 和 Judgment。否则编译器生成了一个可执行 Artifact，source model 却不在作者手里。</p>
+<p>这篇文章本身也必须接受同一标准。拥有完整标题、概念和流程图不证明观点成立。真正需要检查的是：我是否说明了旧方法为什么有效、Agent 到底移除了什么、Prediction-first 在哪里失效、Semantic Coverage 如何避免成为偷懒借口、Recovery 为什么进入目标函数，以及这些判断能否迁移到下一个具体学习任务。</p>
+<h2 id="企业评价proxy-的解释力正在重分配">企业评价：Proxy 的解释力正在重分配</h2>
+<p>这个变化也会延伸到能力评价。</p>
+<p>过去，持续写出高质量代码是一个很强的 Bayesian Signal。严格说，企业并不会真的计算</p>
+$$
+P(\mathrm{Engineering\ Understanding}\mid\mathrm{High\ Quality\ Code}),
+$$<p>但在无法直接观察认知过程时，代码、学历、竞赛、论文、实习、本科背景和 GitHub 都可以被看成 proxy 或 prior。它们压缩了长期能力与执行记录。</p>
+<p>AI 生成降低了 Artifact production 的成本以后，下面两种方向性相关都会下降：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Corr(Code Output, Engineering Understanding)
+</span></span><span class="line"><span class="cl">Corr(Beautiful Blog, Understanding)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这里没有可辩护的统一相关系数，也不能推出学历或 GitHub 彻底失效。传统 Proxy 仍然携带筛选、持续投入、团队协作和历史执行信息。改变的是相对解释力：当成品更容易生成，评价者会更需要追问成品背后的判断。</p>
+<p>例如：</p>
+<ul>
+<li>为什么这样设计？</li>
+<li>条件改变后哪个模块先失效？</li>
+<li>你预期最危险的 failure 在哪里？</li>
+<li>怎么验证，不验证什么？</li>
+<li>什么 evidence 足够接受结论？</li>
+<li>为什么不用另一个 architecture？</li>
+<li>Agent 给出错误答案时，你怎样识别？</li>
+<li>能否把当前模型迁移到一个新问题？</li>
+</ul>
+<p>Artifact production commoditizes; Judgment becomes scarce.</p>
+<p>真正变稀缺的能力正在从连续生产，迁移到 Problem Formulation、Prediction、Design、Judgment、Verification、Interpretation 和 Transfer。Execution ability 仍然重要，只是不再能用 LOC 或文章数量单独代表。</p>
+<h2 id="一个-agent-era-personal-cognitive-os">一个 Agent-era Personal Cognitive OS</h2>
+<p>把这些原则放在一起，我得到一个仍在实验的 <strong>Agent-era Personal Cognitive OS（Agent 时代个人认知操作系统）</strong>。它描述资源与控制权如何流动，不是一套固定 SOP：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">                 QUESTION
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">               PRIOR MODEL
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">                 PREDICT
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">             DEPTH ALLOCATION
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">                  DESIGN
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">                DELEGATE
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">          +---------+---------+
+</span></span><span class="line"><span class="cl">          |                   |
+</span></span><span class="line"><span class="cl">        AGENT              RECOVERY
+</span></span><span class="line"><span class="cl">          |                   |
+</span></span><span class="line"><span class="cl">          +---------+---------+
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">                 EVIDENCE
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">             SEMANTIC REVIEW
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">            PREDICTION ERROR
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">              MODEL UPDATE
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">                 TRANSFER
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">                INTEGRATE
+</span></span><span class="line"><span class="cl">                    |
+</span></span><span class="line"><span class="cl">                RECOVERY
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>它的目标不是最大化知识输入，也不是最大化 Agent 产出。它要管理一个人的有限认知算力，让 Agent 提供的大规模执行能力转化为长期、稳定、可迁移的 Mental Model。</p>
+<p><code>Depth Allocation</code> 决定哪些地方需要 L4，哪些停在 interface；<code>Delegate</code> 把生产和实验吞吐交给 Agent；<code>Semantic Review</code> 检查知识关键路径；<code>Prediction Error</code> 定位 prior 与 evidence 的差异；<code>Transfer</code> 测试更新是否只适用于当前例子；<code>Recovery</code> 维持下一轮判断质量。</p>
+<p>这套系统仍然有失败模式。Prediction 可能变成模板，Designer View 可能浪费时间，Semantic Coverage 可能掩盖底层风险，Cognitive Gearbox 可能变成另一套自我量化表格。继续增加字段只会加重问题；metacognitive process 需要接受同样的收益审计：它是否产生了可识别的 Model Update？是否改变了 evidence threshold？是否帮助我停止了一条错误路径？</p>
+<p>如果没有，就删掉形式。</p>
+<h2 id="八个暂时稳定的判断">八个暂时稳定的判断</h2>
+<p>经过这轮重构，我目前愿意保留八个可以继续被实践检验的判断。</p>
+<p>第一，AI 主要降低的是 Production Friction。学习者需要主动保留 Cognitive Friction，即问题、预测、证据、解释和纠错造成的有效阻力。</p>
+<p>第二，高质量 Artifact 不再是高质量 cognition 的可靠证明。它仍然可以是 evidence，但需要 provenance、失败记录和判断链来恢复信号。</p>
+<p>第三，学习的核心指标应从 Output Volume 转向 Meaningful Mental Model Update。没有改变可迁移模型的输入和产出，价值需要重新审计。</p>
+<p>第四，Agent 最强的学习价值之一，是压缩 <code>Hypothesis -&gt; Reality</code> 的反馈距离并提高实验回路吞吐；代写只是其中较浅的一层。</p>
+<p>第五，代码掌控需要从 Line Coverage 转向 Semantic Coverage，同时允许威胁模型把任何底层细节重新提升为 Knowledge-Critical Path。</p>
+<p>第六，真正稀缺的能力正在向 Problem Formulation、Prediction、Design、Judgment、Verification、Interpretation 和 Transfer 移动。Artifact 的生成成本下降，不会自动生成这些能力。</p>
+<p>第七，学习系统不能只优化 Cognition Density。它必须共同优化 Cognition、Feedback、Recovery 与 Sustainability；否则 Agent 只是把过载速度提高了。</p>
+<p>第八，最终需要保护的是 Cognitive Sovereignty：</p>
+<blockquote>
+<p>Agent 可以产生 Artifact，但 Human 必须保留对 Belief 的 commit 权。</p>
+</blockquote>
+<p>机器仍然可以参与判断；每一次关键 commit 则要有可追溯的 evidence、明确的 uncertainty 和可撤销的路径。机器扩大执行，人保留问题与判断。对我而言，这才是 Agent 时代学习系统真正需要升级的地方。</p>
+<h2 id="references">References</h2>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>A. K. Lenstra, H. W. Lenstra Jr., and L. Lovász, <a href="https://ir.cwi.nl/pub/9304" target="_blank" rel="noopener noreffer "><em>Factoring Polynomials with Rational Coefficients</em></a>, 1982. 论文以格基约化为核心工具，给出有多项式时间保证的有理系数多项式分解算法。&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Patrick Lewis et al., <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreffer "><em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em></a>, 2020. 论文把预训练生成模型的 parametric memory 与可检索的 non-parametric memory 结合起来。&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>Kai Greshake et al., <a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener noreffer "><em>Not what you&rsquo;ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</em></a>, 2023. 论文讨论攻击者通过可能被应用检索或处理的外部数据间接注入指令的攻击面。&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:4">
+<p>Wei Zou et al., <a href="https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag" target="_blank" rel="noopener noreffer "><em>PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models</em></a>, USENIX Security 2025. 论文把 RAG knowledge database 建模为可被少量恶意文本利用的攻击面。&#160;<a href="#fnref:4" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:5">
+<p>Bryan Parno, Jon Howell, Craig Gentry, and Mariana Raykova, <a href="https://eprint.iacr.org/2013/279" target="_blank" rel="noopener noreffer "><em>Pinocchio: Nearly Practical Verifiable Computation</em></a>, 2013. 论文使用 Quadratic Arithmetic Program 作为算术电路与可验证计算协议之间的代数接口。&#160;<a href="#fnref:5" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div></div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-08-18</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"><span>
+                            <a class="link-to-markdown" href="/cognition-first-agentic-learning/index.md" target="_blank">阅读原始文档</a>
+                        </span></div>
+            <div class="post-info-share">
+                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="https://galoishlee.github.io/cognition-first-agentic-learning/" data-title="当产出不再证明理解：Agent 时代的个人认知系统重构" data-hashtags="Agent,Coding Agent,Learning,Mental Model,Cognitive Sovereignty"><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="https://galoishlee.github.io/cognition-first-agentic-learning/" data-hashtag="Agent"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Hacker News" data-sharer="hackernews" data-url="https://galoishlee.github.io/cognition-first-agentic-learning/" data-title="当产出不再证明理解：Agent 时代的个人认知系统重构"><i class="fab fa-hacker-news fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Line" data-sharer="line" data-url="https://galoishlee.github.io/cognition-first-agentic-learning/" data-title="当产出不再证明理解：Agent 时代的个人认知系统重构"><i data-svg-src="/lib/simple-icons/icons/line.min.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="https://galoishlee.github.io/cognition-first-agentic-learning/" data-title="当产出不再证明理解：Agent 时代的个人认知系统重构"><i class="fab fa-weibo fa-fw" aria-hidden="true"></i></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags fa-fw" aria-hidden="true"></i>&nbsp;<a href="/tags/agent/">Agent</a>,&nbsp;<a href="/tags/coding-agent/">Coding Agent</a>,&nbsp;<a href="/tags/learning/">Learning</a>,&nbsp;<a href="/tags/mental-model/">Mental Model</a>,&nbsp;<a href="/tags/cognitive-sovereignty/">Cognitive Sovereignty</a></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/auto-coppersmith-lp-asymptotics/" class="prev" rel="prev" title="Automated Coppersmith 的渐近界：线性规划对偶与一个精确 SageMath 实现"><i class="fas fa-angle-left fa-fw" aria-hidden="true"></i>Automated Coppersmith 的渐近界：线性规划对偶与一个精确 SageMath 实现</a></div>
+</div>
+<div id="comments"><div id="giscus" class="comment"></div><noscript>
+                Please enable JavaScript to view the comments powered by <a href="https://giscus.app">Giscus</a>.
+            </noscript></div></article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.152.2">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 0.2.11"><i class="far fa-kiss-wink-heart fa-fw" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2023 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank">Halois</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up fa-fw" aria-hidden="true"></i>
+            </a><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment fa-fw" aria-hidden="true"></i>
+            </a>
+        </div><link rel="stylesheet" href="/lib/lightgallery/css/lightgallery-bundle.min.cb289e50cc9ac33906b9be77654f1340844150a9150a1b4be88cab7b044c4e95.css" integrity="sha256-yyieUMyawzkGub53ZU8TQIRBUKkVChtL6IyrewRMTpU="><link rel="stylesheet" href="/lib/katex/katex.min.76e39bd605d45b2d1944123c66608b0c8bb9baeb70720b212571531c7cf9bc2a.css" integrity="sha256-duOb1gXUWy0ZRBI8ZmCLDIu5uutwcgshJXFTHHz5vCo="><script type="text/javascript" src="/lib/autocomplete/autocomplete.min.ae2da1bd62c6469ee27770ad1cddf2e8296d8a7f6d85b091463e5200c5e320af.js" integrity="sha256-ri2hvWLGRp7id3CtHN3y6Cltin9thbCRRj5SAMXjIK8="></script><script type="text/javascript" src="/lib/lunr/lunr.min.08a93c0120364b01159db3c287f39b2180bb740334472bda0675bd3f18981676.js" integrity="sha256-CKk8ASA2SwEVnbPCh/ObIYC7dAM0RyvaBnW9PxiYFnY="></script><script type="text/javascript" src="/lib/lunr/lunr.stemmer.support.min.8127f0ca4cabc7246f3620f3ef3bf9b1db02805dfe03d6d4c57bc74bc0bf6eea.js" integrity="sha256-gSfwykyrxyRvNiDz7zv5sdsCgF3+A9bUxXvHS8C/buo="></script><script type="text/javascript" src="/lib/lunr/lunr.zh.min.825fab54c26891370cbd3df4cdff5c9de31af8bb84474e6774573463d8708ae7.js" integrity="sha256-gl+rVMJokTcMvT30zf9cneMa+LuER05ndFc0Y9hwiuc="></script><script type="text/javascript" src="/lib/lazysizes/lazysizes.min.3d9120fa621da6d613c1698b7014ec6bdf4620366e8f2b7b547059f4b6f6272b.js" integrity="sha256-PZEg+mIdptYTwWmLcBTsa99GIDZujyt7VHBZ9Lb2Jys="></script><script type="text/javascript" src="/lib/lightgallery/lightgallery.min.e5bbc2bd6af379f5364d70b9056559385d8bb68526742b48db807bfb684863c7.js" integrity="sha256-5bvCvWrzefU2TXC5BWVZOF2LtoUmdCtI24B7+2hIY8c="></script><script type="text/javascript" src="/lib/lightgallery/plugins/thumbnail/lg-thumbnail.min.4c2c08058d5f9aae4340d57c7ea9ab541c03f941689335bc411d9c3c7f0d6bcd.js" integrity="sha256-TCwIBY1fmq5DQNV8fqmrVBwD+UFokzW8QR2cPH8Na80="></script><script type="text/javascript" src="/lib/lightgallery/plugins/zoom/lg-zoom.min.d746e47387fb55e63bcbc5742a62978949f74e1c5e814e75397cdee131b97cc1.js" integrity="sha256-10bkc4f7VeY7y8V0KmKXiUn3ThxegU51OXze4TG5fME="></script><script type="text/javascript" src="/lib/clipboard/clipboard.min.e17a1d816e13c0826e0ed7febfabc3277f45571234bde0bf9120829a7169edc9.js" integrity="sha256-4XodgW4TwIJuDtf+v6vDJ39FVxI0veC/kSCCmnFp7ck="></script><script type="text/javascript" src="/lib/sharer/sharer.min.cc31d902aa4f3fcc8bb8c81aa534a4e2103e9b11f65b9fbd5b7156e089889ceb.js" integrity="sha256-zDHZAqpPP8yLuMgapTSk4hA+mxH2W5+9W3FW4ImInOs="></script><script type="text/javascript" src="/lib/katex/katex.min.eb18207487161674e717087c317db14ac1a62dadaecccb802499ce173bfeb739.js" integrity="sha256-6xggdIcWFnTnFwh8MX2xSsGmLa2uzMuAJJnOFzv+tzk="></script><script type="text/javascript" src="/lib/katex/contrib/auto-render.min.cb7f4ca60ed5dc3e258415f8c7a3b46d4a93578a52adf83011f18a7f190e7602.js" integrity="sha256-y39Mpg7V3D4lhBX4x6O0bUqTV4pSrfgwEfGKfxkOdgI="></script><script type="text/javascript" src="/lib/katex/contrib/copy-tex.min.52ce78fab4860d24ef22128a52ce24ca01368a9034457a565a1d3fccbab0ddbb.js" integrity="sha256-Us54+rSGDSTvIhKKUs4kygE2ipA0RXpWWh0/zLqw3bs="></script><script type="text/javascript" src="/lib/katex/contrib/mhchem.min.5c0a121a8b490afc85860a522347aeb34fb508c6b23044e5d29f6b2194227b51.js" integrity="sha256-XAoSGotJCvyFhgpSI0eus0+1CMayMETl0p9rIZQie1E="></script><script type="text/javascript">window.config={"code":{"copyTitle":"复制到剪贴板","maxShownLines":50},"comment":{"giscus":{"category":"Announcements","categoryId":"DIC_kwDOLrwAO84CekJn","darkTheme":"dark","emitMetadata":"0","inputPosition":"bottom","lang":"zh-CN","lazyLoading":false,"lightTheme":"light","mapping":"pathname","reactionsEnabled":"1","repo":"GaloisHLee/Giscus","repoId":"R_kgDOLrwAOw"}},"lightgallery":true,"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":true,"left":"$$","right":"$$"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"},{"display":false,"left":"$","right":"$"}],"strict":false},"search":{"highlightTag":"em","lunrIndexURL":"/index.json","lunrLanguageCode":"zh","lunrSegmentitURL":"/lib/lunr/lunr.segmentit.js","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":50,"type":"lunr"}};</script><script type="text/javascript" src="/js/theme.min.d7121d72cd85153ec9d35a888cee3eb28c2700ca763f649a538f6c772d750021.js" integrity="sha256-1xIdcs2FFT7J01qIjO4+sownAMp2P2SaU49sdy11ACE="></script></body>
+</html>
