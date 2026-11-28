@@ -9,13 +9,97 @@
     <managingEditor>maocred@gmail.com (Halois)</managingEditor>
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
-    <lastBuildDate>Tue, 18 Aug 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 14 Oct 2026 19:10:53 +0800</lastBuildDate>
     <atom:link href="https://galoishlee.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>BKZ</title>
+      <link>https://galoishlee.github.io/tags/bkz/</link>
+      <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/bkz/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Bleichenbacher</title>
+      <link>https://galoishlee.github.io/tags/bleichenbacher/</link>
+      <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/bleichenbacher/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>CVP</title>
+      <link>https://galoishlee.github.io/tags/cvp/</link>
+      <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/cvp/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Hnp</title>
+      <link>https://galoishlee.github.io/tags/hnp/</link>
+      <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/hnp/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Lattice</title>
+      <link>https://galoishlee.github.io/tags/lattice/</link>
+      <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/lattice/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>LLL</title>
+      <link>https://galoishlee.github.io/tags/lll/</link>
+      <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/lll/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Padding Oracle</title>
+      <link>https://galoishlee.github.io/tags/padding-oracle/</link>
+      <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/padding-oracle/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>RSA</title>
+      <link>https://galoishlee.github.io/tags/rsa/</link>
+      <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/rsa/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Agent</title>
       <link>https://galoishlee.github.io/tags/agent/</link>
-      <pubDate>Tue, 18 Aug 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/tags/agent/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cryptography</title>
+      <link>https://galoishlee.github.io/tags/cryptography/</link>
+      <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/cryptography/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Evaluation</title>
+      <link>https://galoishlee.github.io/tags/evaluation/</link>
+      <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/evaluation/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Metacognition</title>
+      <link>https://galoishlee.github.io/tags/metacognition/</link>
+      <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/metacognition/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Planning</title>
+      <link>https://galoishlee.github.io/tags/planning/</link>
+      <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/planning/</guid>
       <description></description>
     </item>
     <item>
@@ -58,27 +142,6 @@
       <link>https://galoishlee.github.io/tags/cryptanalysis/</link>
       <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/tags/cryptanalysis/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Cryptography</title>
-      <link>https://galoishlee.github.io/tags/cryptography/</link>
-      <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/cryptography/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Hnp</title>
-      <link>https://galoishlee.github.io/tags/hnp/</link>
-      <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/hnp/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Lattice</title>
-      <link>https://galoishlee.github.io/tags/lattice/</link>
-      <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/lattice/</guid>
       <description></description>
     </item>
     <item>
@@ -299,6 +362,13 @@
       <description></description>
     </item>
     <item>
+      <title>Polynomial-Interpolation</title>
+      <link>https://galoishlee.github.io/tags/polynomial-interpolation/</link>
+      <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/polynomial-interpolation/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Python</title>
       <link>https://galoishlee.github.io/tags/python/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
@@ -327,13 +397,6 @@
       <description></description>
     </item>
     <item>
-      <title>BKZ</title>
-      <link>https://galoishlee.github.io/tags/bkz/</link>
-      <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/bkz/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Falcon</title>
       <link>https://galoishlee.github.io/tags/falcon/</link>
       <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
@@ -359,13 +422,6 @@
       <link>https://galoishlee.github.io/tags/kyber/</link>
       <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/tags/kyber/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>LLL</title>
-      <link>https://galoishlee.github.io/tags/lll/</link>
-      <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/lll/</guid>
       <description></description>
     </item>
     <item>
@@ -565,6 +621,13 @@
       <description></description>
     </item>
     <item>
+      <title>Polynomial-Commitment</title>
+      <link>https://galoishlee.github.io/tags/polynomial-commitment/</link>
+      <pubDate>Tue, 16 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/polynomial-commitment/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Alt_bn128</title>
       <link>https://galoishlee.github.io/tags/alt_bn128/</link>
       <pubDate>Mon, 15 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
@@ -656,10 +719,24 @@
       <description></description>
     </item>
     <item>
+      <title>Proof-Systems</title>
+      <link>https://galoishlee.github.io/tags/proof-systems/</link>
+      <pubDate>Wed, 10 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/proof-systems/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Soundness</title>
       <link>https://galoishlee.github.io/tags/soundness/</link>
       <pubDate>Wed, 10 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/tags/soundness/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Zero-Knowledge</title>
+      <link>https://galoishlee.github.io/tags/zero-knowledge/</link>
+      <pubDate>Wed, 10 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/zero-knowledge/</guid>
       <description></description>
     </item>
     <item>
@@ -768,13 +845,6 @@
       <description></description>
     </item>
     <item>
-      <title>Polynomial-Commitment</title>
-      <link>https://galoishlee.github.io/tags/polynomial-commitment/</link>
-      <pubDate>Fri, 05 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/polynomial-commitment/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Arithmetization</title>
       <link>https://galoishlee.github.io/tags/arithmetization/</link>
       <pubDate>Thu, 04 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
@@ -800,6 +870,27 @@
       <link>https://galoishlee.github.io/tags/sigma-protocol/</link>
       <pubDate>Wed, 03 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/tags/sigma-protocol/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Mpkc</title>
+      <link>https://galoishlee.github.io/tags/mpkc/</link>
+      <pubDate>Tue, 02 Dec 2025 16:33:26 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/mpkc/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Multivariate-Quadratic</title>
+      <link>https://galoishlee.github.io/tags/multivariate-quadratic/</link>
+      <pubDate>Tue, 02 Dec 2025 16:33:26 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/multivariate-quadratic/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>XL</title>
+      <link>https://galoishlee.github.io/tags/xl/</link>
+      <pubDate>Tue, 02 Dec 2025 16:33:26 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/xl/</guid>
       <description></description>
     </item>
     <item>
@@ -838,10 +929,38 @@
       <description></description>
     </item>
     <item>
-      <title>Zero-Knowledge</title>
-      <link>https://galoishlee.github.io/tags/zero-knowledge/</link>
-      <pubDate>Mon, 01 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/zero-knowledge/</guid>
+      <title>NTT</title>
+      <link>https://galoishlee.github.io/tags/ntt/</link>
+      <pubDate>Sat, 09 Aug 2025 15:19:24 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/ntt/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Polynomial-Arithmetic</title>
+      <link>https://galoishlee.github.io/tags/polynomial-arithmetic/</link>
+      <pubDate>Sat, 09 Aug 2025 15:19:24 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/polynomial-arithmetic/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>FFT</title>
+      <link>https://galoishlee.github.io/tags/fft/</link>
+      <pubDate>Fri, 08 Aug 2025 15:19:24 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/fft/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Linear-Algebra</title>
+      <link>https://galoishlee.github.io/tags/linear-algebra/</link>
+      <pubDate>Sun, 16 Mar 2025 19:37:17 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/linear-algebra/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Uov</title>
+      <link>https://galoishlee.github.io/tags/uov/</link>
+      <pubDate>Sun, 16 Mar 2025 19:37:17 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/uov/</guid>
       <description></description>
     </item>
     <item>
@@ -870,6 +989,13 @@
       <link>https://galoishlee.github.io/tags/ml-kem/</link>
       <pubDate>Fri, 25 Oct 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/tags/ml-kem/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>AI Security</title>
+      <link>https://galoishlee.github.io/tags/ai-security/</link>
+      <pubDate>Sun, 13 Oct 2024 12:41:37 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/ai-security/</guid>
       <description></description>
     </item>
     <item>
@@ -922,6 +1048,13 @@
       <description></description>
     </item>
     <item>
+      <title>Adversarial-Examples</title>
+      <link>https://galoishlee.github.io/tags/adversarial-examples/</link>
+      <pubDate>Sat, 27 Jul 2024 19:07:08 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/adversarial-examples/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>FHE</title>
       <link>https://galoishlee.github.io/tags/fhe/</link>
       <pubDate>Thu, 25 Jul 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
@@ -947,6 +1080,55 @@
       <link>https://galoishlee.github.io/tags/relinearization/</link>
       <pubDate>Thu, 25 Jul 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/tags/relinearization/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Dilithium</title>
+      <link>https://galoishlee.github.io/tags/dilithium/</link>
+      <pubDate>Sat, 22 Jun 2024 13:37:52 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/dilithium/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>SIS</title>
+      <link>https://galoishlee.github.io/tags/sis/</link>
+      <pubDate>Thu, 20 Jun 2024 18:54:57 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/sis/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>LCG</title>
+      <link>https://galoishlee.github.io/tags/lcg/</link>
+      <pubDate>Sat, 06 Apr 2024 20:43:19 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/lcg/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>JWT</title>
+      <link>https://galoishlee.github.io/tags/jwt/</link>
+      <pubDate>Thu, 04 Apr 2024 23:26:22 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/jwt/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Symmetric-Polynomials</title>
+      <link>https://galoishlee.github.io/tags/symmetric-polynomials/</link>
+      <pubDate>Thu, 04 Apr 2024 15:41:57 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/symmetric-polynomials/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Git</title>
+      <link>https://galoishlee.github.io/tags/git/</link>
+      <pubDate>Thu, 04 Apr 2024 15:06:59 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/git/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>SVP</title>
+      <link>https://galoishlee.github.io/tags/svp/</link>
+      <pubDate>Wed, 14 Jun 2023 16:10:25 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/tags/svp/</guid>
       <description></description>
     </item>
     <item>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Groebner-Basis on As it was</title>
+    <link>http://localhost:1313/tags/groebner-basis/</link>
+    <description>Recent content in Groebner-Basis on As it was</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>maocred@gmail.com (Halois)</managingEditor>
+    <webMaster>maocred@gmail.com (Halois)</webMaster>
+    <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
+    <lastBuildDate>Tue, 01 Sep 2026 18:00:00 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/groebner-basis/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>我把 UOV 的 vinegar 轴重新算了一遍</title>
+      <link>http://localhost:1313/mpkc-uov-structured-attack-boundary/</link>
+      <pubDate>Tue, 01 Sep 2026 18:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>http://localhost:1313/mpkc-uov-structured-attack-boundary/</guid>
+      <description>&lt;p&gt;我原本也把 direct MQ 当成 UOV 参数表里的安全参照：变量越多，先猜掉的 vinegar 越多，成本大致就是 \(q^v\)。但把几条结构攻击的公式真正放到同一张表里以后，这个参照线并不总在最下面。&lt;/p&gt;&#xA;&lt;p&gt;问题于是变得具体起来：沿着 vinegar 轴增加一个变量时，direct、intersection、wedge 和 Kipnis–Shamir 各自到底增加了什么？哪些交叉点是公式直接给出的，哪些只是半正则或核结构猜想的影子？我下面只做这件事，把每条曲线的适用条件和成本单位一起记下来。&lt;/p&gt;&#xA;&lt;p&gt;算出来的形状是分段的。在 \(o\lt v\lt 2o\) 内，intersection 和 wedge 会换挡，但都没有碰到 direct；越过 \(2o\) 后，额外核元素让扩展 wedge 继续向右延伸；而把 Kipnis–Shamir 也算进来时，\(q^{v-o}\lt q^v\) 这一层指数差足以否定 plain UOV 存在一个无条件的 direct 安全地板。这不是新攻击的声明，只是一次把旧公式、实现和边界放回同一坐标系的核算。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>再访 MPKC：从 UOV 油空间到 Macaulay 线性化的 MQ 系统攻防</title>
+      <link>http://localhost:1313/mpkc-uov-macaulay-system-research/</link>
+      <pubDate>Mon, 31 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>http://localhost:1313/mpkc-uov-macaulay-system-research/</guid>
+      <description>&lt;p&gt;研究一个 MPKC/MQ 系统时，最容易被误认成安全性的东西，恰好是最直观的那一项：官方求解器在某台机器上跑了多久。本文从一组反复重设计的 UOV 型公开二次系统出发，追踪这个判断如何被结构攻击、额外 syzygy 和优化线性代数后端逐次推翻。&lt;/p&gt;&#xA;&lt;p&gt;主线不是某个具体实例的解题复盘，而是从 oil-oil 零块推到公共全各向同性空间、截断 Macaulay family kernel、MinRank 与直接 MQ/F4-F5 的竞争关系。所有结论都区分为 &lt;code&gt;proved&lt;/code&gt;、&lt;code&gt;small-field measured&lt;/code&gt;、&lt;code&gt;target-field measured&lt;/code&gt; 和 &lt;code&gt;estimated&lt;/code&gt;，不让小域实验、目标域实测与复杂度猜测互相冒充。&lt;/p&gt;&#xA;&lt;p&gt;最终得到的也不是一个已经建立了二十小时下界的构造，而是一套更可靠的 MPKC 审计方法：结构、代数、目标域和优化后端四道门必须同时闭合。失败样本的价值，就在于指出哪一道门仍然开着。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

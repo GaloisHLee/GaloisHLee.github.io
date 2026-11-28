@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Postmortem on As it was</title>
+    <link>http://localhost:63662/tags/postmortem/</link>
+    <description>Recent content in Postmortem on As it was</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>maocred@gmail.com (Halois)</managingEditor>
+    <webMaster>maocred@gmail.com (Halois)</webMaster>
+    <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
+    <lastBuildDate>Sun, 22 Nov 2026 00:00:00 +0800</lastBuildDate>
+    <atom:link href="http://localhost:63662/tags/postmortem/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>仓库一直在动，比赛却没有向前：金密杯临时 Agent 的五次现场维修</title>
+      <link>http://localhost:63662/fincry2-agent-completion/</link>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>http://localhost:63662/fincry2-agent-completion/</guid>
+      <description>&lt;p&gt;比赛报名到开赛前，负责开发的队友一直告诉我，比赛 Agent 可以由他那边独立完成，不会有问题。我因此没有及时把 Agent-Cry 的研究、完成契约和控制面设计完整摊开，也没有把它们变成赛前验收门槛。&lt;/p&gt;&#xA;&lt;p&gt;11 月 15 日凌晨四点，他突然告诉我，自己不能来参加线下比赛。另一位队友很早就说清楚了只能在线协助；现场现在没有第二个人。我在凌晨五点买了票，九点半上车，下午两点到达赛场，开始摸平台、抓接口、确认操作机。真正属于赛用 Agent 的第一笔 Git 提交，却要到当晚 21:36 才出现。&lt;/p&gt;&#xA;&lt;p&gt;第二天，金融密码杯开始，这套临时赶出的 Agent 以 v0.3 的名字进了现场。此后的三天里，仓库一直很热闹：代码还在写，Agent 还在自动提交，commit 一笔接一笔。可赛场里始终只有我一个人。操作机、网络、组委会协调、部署按钮和每一次故障后的取舍，都只能由我当场处理；另一位队友在远程帮我支撑两次增量包和专项任务。&lt;/p&gt;&#xA;&lt;p&gt;五次窗口里出现的问题并不一样：有的是部署时仍然亮着的红灯，有的是重启之后不断刷新的“本轮 0 题”，有的是三个主循环同时派题，有的是会话已经写下 goal completed，进程却还在后台跑。它们当时像五件互不相干的急事；赛后把运维 JSONL、Git 和现场审计按时间叠在一起，才看出它们都在追问同一个问题：&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;一个 Agent 究竟怎样才算完成了一次工作？&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;现在回看，我最大的遗憾，甚至愤怒，不只是临时系统出了几个 bug。现场人选如果更早说清，Agent-Cry 如果更早进入交接，开发如果在接口准备好后就启动，调试窗口之间如果真正围绕刚暴露的问题收口，后面的许多事情本不必发展到这样。可首轮窗口结束、问题和完整操作轨迹都已经交回开发侧以后，代码仍然增长得很快，赛场上最要命的几条闭环却没有跟着向前。下面这条时间线，记录的就是这段距离。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

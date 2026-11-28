@@ -9,27 +9,41 @@
     <managingEditor>maocred@gmail.com (Halois)</managingEditor>
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
-    <lastBuildDate>Tue, 18 Aug 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 14 Oct 2026 19:10:53 +0800</lastBuildDate>
     <atom:link href="https://galoishlee.github.io/categories/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cryptography</title>
+      <link>https://galoishlee.github.io/categories/cryptography/</link>
+      <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/categories/cryptography/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Research Notes</title>
+      <link>https://galoishlee.github.io/categories/research-notes/</link>
+      <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/categories/research-notes/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>密码学</title>
+      <link>https://galoishlee.github.io/categories/%E5%AF%86%E7%A0%81%E5%AD%A6/</link>
+      <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/categories/%E5%AF%86%E7%A0%81%E5%AD%A6/</guid>
+      <description></description>
+    </item>
     <item>
       <title>人工智能</title>
       <link>https://galoishlee.github.io/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/</link>
-      <pubDate>Tue, 18 Aug 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/</guid>
       <description></description>
     </item>
     <item>
       <title>研究方法</title>
       <link>https://galoishlee.github.io/categories/%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95/</link>
-      <pubDate>Tue, 18 Aug 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/categories/%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Cryptography</title>
-      <link>https://galoishlee.github.io/categories/cryptography/</link>
-      <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/categories/cryptography/</guid>
       <description></description>
     </item>
     <item>

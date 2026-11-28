@@ -9,14 +9,42 @@
     <managingEditor>maocred@gmail.com (Halois)</managingEditor>
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
-    <lastBuildDate>Sat, 30 May 2026 20:37:52 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 14 Oct 2026 19:10:53 +0800</lastBuildDate>
     <atom:link href="https://galoishlee.github.io/tags/lll/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bleichenbacher 攻击的格视角：从 Padding Oracle 到有界模方程</title>
+      <link>https://galoishlee.github.io/bleichenbacher-padding-oracle-lattice/</link>
+      <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/bleichenbacher-padding-oracle-lattice/</guid>
+      <description>&lt;p&gt;一个解密端只回答“格式对不对”，为什么足以恢复 RSA 明文？Bleichenbacher 攻击的关键是：对密文乘上一个公开可计算的因子，就能让解密端检查未知明文的一个已知倍数。正响应随后变成区间约束，也可以写成共享未知数的有界模方程。&lt;/p&gt;&#xA;&lt;p&gt;这篇笔记沿着这条方程链重建原始自适应攻击和格解释。编码给出的界是精确的；需要多少正响应样本，依赖采样模型；格算法是否恢复，还取决于基和误差方向。把这三件事分开，才能读懂文献里的 16 bit、40/80 个样本，以及 LLL 后为什么还需要 Babai。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Solving LWE with Independent Hints about Secret and Errors — Lu, Feng, Pan (2025)</title>
       <link>https://galoishlee.github.io/lattice-hints-lu2025/</link>
       <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
       <guid>https://galoishlee.github.io/lattice-hints-lu2025/</guid>
       <description>&lt;p&gt;Reading: Lu, Feng, Pan (2025). &lt;em&gt;Solving LWE with Independent Hints about Secret and Errors.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;问题设定：&lt;/strong&gt; 给定 LWE 实例 \((A, \mathbf{b} = \mathbf{s}A + \mathbf{e} \bmod q)\) 和一组精确的侧信道 hint（关于 \(\mathbf{s}\) 或 \(\mathbf{e}\) 的内积值），构造 primal attack 格基进行密钥恢复。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;本文的改进：&lt;/strong&gt; 将 Nowakowski-May (ASIACRYPT 2023) 嵌入 hint 时使用的 LLL 约简替换为 Hermite 标准型（HNF）——一个多项式次数更低的整数线性代数操作。Kyber512 上 234 个完美 hint 的基构造从 2.16 小时降至 0.35 小时。格基维度与行列式与 MN23 等价，对完美 hint 行列式略有增大。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;本笔记关注：&lt;/strong&gt; (1) 构造链——hint 转为 lattice hint 后如何通过矩阵乘法嵌入 primal attack 格基；(2) HNF 比 LLL 快在哪——多项式次数的差距及其工程含义；(3) 论文未说但值得追问的部分——带噪 hint、联合 hint、attack pipeline 完整评测的缺失。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>WayToCoppersmith0x00</title>
+      <link>https://galoishlee.github.io/waytocoppersmith-0x00/</link>
+      <pubDate>Sun, 26 May 2024 15:10:32 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/waytocoppersmith-0x00/</guid>
+      <description>&lt;h1 id=&#34;re从零开始的crypto生活&#34;&gt;RE:从零开始的crypto生活&lt;/h1&gt;</description>
+    </item>
+    <item>
+      <title>Lattice Part 3</title>
+      <link>https://galoishlee.github.io/lattice-part-3/</link>
+      <pubDate>Sun, 18 Jun 2023 16:57:25 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/lattice-part-3/</guid>
+      <description>&lt;p&gt;&lt;img&#xA;        class=&#34;lazyload&#34;&#xA;        src=&#34;https://galoishlee.github.io/svg/loading.min.svg&#34;&#xA;        data-src=&#34;https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png&#34;&#xA;        data-srcset=&#34;https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png, https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png 1.5x, https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png 2x&#34;&#xA;        data-sizes=&#34;auto&#34;&#xA;        alt=&#34;https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png&#34;&#xA;        title=&#34;image-20240618170231600&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Begin with Knapsack.&lt;/p&gt;&#xA;&lt;p&gt;Note from CS355 &amp;amp; Regev.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Lattice Part 1</title>
+      <link>https://galoishlee.github.io/lattice-part-1/</link>
+      <pubDate>Fri, 26 May 2023 00:02:20 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/lattice-part-1/</guid>
+      <description>&lt;p&gt;&lt;img&#xA;        class=&#34;lazyload&#34;&#xA;        src=&#34;https://galoishlee.github.io/svg/loading.min.svg&#34;&#xA;        data-src=&#34;https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png&#34;&#xA;        data-srcset=&#34;https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png, https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png 1.5x, https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png 2x&#34;&#xA;        data-sizes=&#34;auto&#34;&#xA;        alt=&#34;https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png&#34;&#xA;        title=&#34;image-20240613204948885&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Regev讲义学习笔记&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-    <head>
+    <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
-        <title> - As it was</title><meta name="Description" content="Reed–Solomon 码讲义：原理、译码与工程实践 Reed–Solomon 码不是“把数据多复制几份”。它把有限域上的 $k$ 个符号解释为一个低次多项式，再通过多点求值或等价的生成多项式构造 $n-k$ 个代数冗余符号。 本讲义面向已经有工程经验、但多年未系统接触编码理论的读者。目标不是复述教科书目录，而是把工程上真正会遇到的三条主线重新接通：损坏模型与恢复边界、有限域与 MDS 结构、代数译码与实际实现之间的接口。 行文顺序如下：先区分 error 与 erasure，再建立 Hamming distance、有限域、Vandermonde 生 …"><meta property="og:title" content="">
-<meta property="og:description" content="Reed–Solomon 码讲义：原理、译码与工程实践 Reed–Solomon 码不是“把数据多复制几份”。它把有限域上的 $k$ 个符号解释为一个低次多项式，再通过多点求值或等价的生成多项式构造 $n-k$ 个代数冗余符号。 本讲义面向已经有工程经验、但多年未系统接触编码理论的读者。目标不是复述教科书目录，而是把工程上真正会遇到的三条主线重新接通：损坏模型与恢复边界、有限域与 MDS 结构、代数译码与实际实现之间的接口。 行文顺序如下：先区分 error 与 erasure，再建立 Hamming distance、有限域、Vandermonde 生 …">
+        <title> - As it was</title><meta name="Description" content="title: “Reed–Solomon 码讲义：原理、译码与工程实践” draft: true Reed–Solomon 码讲义：原理、译码与工程实践 Reed–Solomon 码不是“把数据多复制几份”。它把有限域上的 $k$ 个符号解释为一个低次多项式，再通过多点求值或等价的生成多项式构造 $n-k$ 个代数冗余符号。 本讲义面向已经有工程经验、但多年未系统接触编码理论的读者。目标不是复述教科书目录，而是把工程上真正会遇到的三条主线重新接通：损坏模型与恢复边界、有限域与 MDS 结构、代数译码与实际实现之间的接口。 行文顺序如下：先区分 error …"><meta property="og:title" content="">
+<meta property="og:description" content="title: “Reed–Solomon 码讲义：原理、译码与工程实践” draft: true Reed–Solomon 码讲义：原理、译码与工程实践 Reed–Solomon 码不是“把数据多复制几份”。它把有限域上的 $k$ 个符号解释为一个低次多项式，再通过多点求值或等价的生成多项式构造 $n-k$ 个代数冗余符号。 本讲义面向已经有工程经验、但多年未系统接触编码理论的读者。目标不是复述教科书目录，而是把工程上真正会遇到的三条主线重新接通：损坏模型与恢复边界、有限域与 MDS 结构、代数译码与实际实现之间的接口。 行文顺序如下：先区分 error …">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://galoishlee.github.io/reed-solomon/"><meta property="og:image" content="https://galoishlee.github.io/images/Apple-Devices-Preview.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="http://localhost:1313/reed-solomon/"><meta property="og:image" content="http://localhost:1313/images/Apple-Devices-Preview.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="">
-<meta name="twitter:description" content="Reed–Solomon 码讲义：原理、译码与工程实践 Reed–Solomon 码不是“把数据多复制几份”。它把有限域上的 $k$ 个符号解释为一个低次多项式，再通过多点求值或等价的生成多项式构造 $n-k$ 个代数冗余符号。 本讲义面向已经有工程经验、但多年未系统接触编码理论的读者。目标不是复述教科书目录，而是把工程上真正会遇到的三条主线重新接通：损坏模型与恢复边界、有限域与 MDS 结构、代数译码与实际实现之间的接口。 行文顺序如下：先区分 error 与 erasure，再建立 Hamming distance、有限域、Vandermonde 生 …"><meta name="twitter:image" content="https://galoishlee.github.io/images/Apple-Devices-Preview.png"><meta name="application-name" content="As it was">
-<meta name="apple-mobile-web-app-title" content="As it was"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://galoishlee.github.io/reed-solomon/" /><link rel="next" href="https://galoishlee.github.io/lattice-part-0/" /><link rel="stylesheet" href="/css/style.min.41aa629226b667e93718b67226da5f6cde75dfe4d6d01bbba9ef78fc936596fa.css" integrity="sha256-Qapikia2Z+k3GLZyJtpfbN513+TW0Bu7qe94/JNllvo="><link rel="preload" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0=" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<meta name="twitter:description" content="title: “Reed–Solomon 码讲义：原理、译码与工程实践” draft: true Reed–Solomon 码讲义：原理、译码与工程实践 Reed–Solomon 码不是“把数据多复制几份”。它把有限域上的 $k$ 个符号解释为一个低次多项式，再通过多点求值或等价的生成多项式构造 $n-k$ 个代数冗余符号。 本讲义面向已经有工程经验、但多年未系统接触编码理论的读者。目标不是复述教科书目录，而是把工程上真正会遇到的三条主线重新接通：损坏模型与恢复边界、有限域与 MDS 结构、代数译码与实际实现之间的接口。 行文顺序如下：先区分 error …"><meta name="twitter:image" content="http://localhost:1313/images/Apple-Devices-Preview.png"><meta name="application-name" content="As it was">
+<meta name="apple-mobile-web-app-title" content="As it was"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://localhost:1313/reed-solomon/" /><link rel="next" href="http://localhost:1313/lattice-part-0/" /><link rel="stylesheet" href="/css/style.min.41aa629226b667e93718b67226da5f6cde75dfe4d6d01bbba9ef78fc936596fa.css" integrity="sha256-Qapikia2Z+k3GLZyJtpfbN513+TW0Bu7qe94/JNllvo="><link rel="preload" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0=" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0="></noscript><link rel="preload" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8=" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8="></noscript><script type="application/ld+json">
     {
@@ -20,14 +20,14 @@
         "inLanguage": "zh-CN",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https:\/\/galoishlee.github.io\/reed-solomon\/"
+            "@id": "http:\/\/localhost:1313\/reed-solomon\/"
         },"image": [{
                             "@type": "ImageObject",
-                            "url": "https:\/\/galoishlee.github.io\/images\/Apple-Devices-Preview.png",
+                            "url": "http:\/\/localhost:1313\/images\/Apple-Devices-Preview.png",
                             "width":  3200 ,
                             "height":  2048 
-                        }],"genre": "posts","wordcount":  11850 ,
-        "url": "https:\/\/galoishlee.github.io\/reed-solomon\/","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
+                        }],"genre": "posts","wordcount":  11892 ,
+        "url": "http:\/\/localhost:1313\/reed-solomon\/","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
             "@type": "Organization",
             "name": "Halois","logo": "https:\/\/s2.loli.net\/2024\/03\/15\/3hzW1UX5dHkIKuL.png"},"author": {
                 "@type": "Person",
@@ -106,7 +106,7 @@
             <div class="toc-content" id="toc-content-auto"></div>
         </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX"></h1><div class="post-meta">
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Halois</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="0001-01-01">0001-01-01</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 11850 字&nbsp;
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="0001-01-01">0001-01-01</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 11892 字&nbsp;
                 <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 24 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
@@ -114,6 +114,11 @@
                     <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
                 </div>
                 <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#draft-true">title: &ldquo;Reed–Solomon 码讲义：原理、译码与工程实践&rdquo;
+draft: true</a></li>
+  </ul>
+
   <ul>
     <li><a href="#进入正文前的最小背景">进入正文前的最小背景</a>
       <ul>
@@ -210,7 +215,10 @@
     <li><a href="#参考文献">参考文献</a></li>
   </ul>
 </nav></div>
-            </div><div class="content" id="content"><h1 id="reedsolomon-码讲义原理译码与工程实践">Reed–Solomon 码讲义：原理、译码与工程实践</h1>
+            </div><div class="content" id="content"><hr>
+<h2 id="draft-true">title: &ldquo;Reed–Solomon 码讲义：原理、译码与工程实践&rdquo;
+draft: true</h2>
+<h1 id="reedsolomon-码讲义原理译码与工程实践">Reed–Solomon 码讲义：原理、译码与工程实践</h1>
 <blockquote>
 <p>Reed–Solomon 码不是“把数据多复制几份”。它把有限域上的 $k$ 个符号解释为一个低次多项式，再通过多点求值或等价的生成多项式构造 $n-k$ 个代数冗余符号。</p>
 </blockquote>
@@ -1643,7 +1651,7 @@ $$<p>评价码视角解释“为什么距离最优”，循环码视角解释“
 <p>Consultative Committee for Space Data Systems, <em>TM Synchronization and Channel Coding</em>, CCSDS 131.0-B-5. <a href="https://ccsds.org/Pubs/131x0b5.pdf" target="_blank" rel="noopener noreffer ">https://ccsds.org/Pubs/131x0b5.pdf</a>&#160;<a href="#fnref:9" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 <li id="fn:10">
-<p>James S. Plank, “A tutorial on Reed-Solomon coding for fault-tolerance in RAID-like systems,” <em>Software: Practice and Experience</em>, 27(9), pp. 995–1012, 1997. <a href="https://doi.org/10.1002/%28SICI%291097-024X%28199709%2927:9%3C995::AID-SPE111%3E3.0.CO;2-6" target="_blank" rel="noopener noreffer ">https://doi.org/10.1002/(SICI)1097-024X(199709)27:9%3C995::AID-SPE111%3E3.0.CO;2-6</a>&#160;<a href="#fnref:10" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p>James S. Plank, “A tutorial on Reed-Solomon coding for fault-tolerance in RAID-like systems,” <em>Software: Practice and Experience</em>, 27(9), pp. 995–1012, 199&#160;<a href="#fnref:10" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
 </div>
@@ -1658,7 +1666,7 @@ $$<p>评价码视角解释“为什么距离最优”，循环码视角解释“
                             <a class="link-to-markdown" href="/reed-solomon/index.md" target="_blank">阅读原始文档</a>
                         </span></div>
             <div class="post-info-share">
-                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="https://galoishlee.github.io/reed-solomon/" data-title=""><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="https://galoishlee.github.io/reed-solomon/"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Hacker News" data-sharer="hackernews" data-url="https://galoishlee.github.io/reed-solomon/" data-title=""><i class="fab fa-hacker-news fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Line" data-sharer="line" data-url="https://galoishlee.github.io/reed-solomon/" data-title=""><i data-svg-src="/lib/simple-icons/icons/line.min.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="https://galoishlee.github.io/reed-solomon/" data-title=""><i class="fab fa-weibo fa-fw" aria-hidden="true"></i></a></span>
+                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="http://localhost:1313/reed-solomon/" data-title=""><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="http://localhost:1313/reed-solomon/"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Hacker News" data-sharer="hackernews" data-url="http://localhost:1313/reed-solomon/" data-title=""><i class="fab fa-hacker-news fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Line" data-sharer="line" data-url="http://localhost:1313/reed-solomon/" data-title=""><i data-svg-src="/lib/simple-icons/icons/line.min.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="http://localhost:1313/reed-solomon/" data-title=""><i class="fab fa-weibo fa-fw" aria-hidden="true"></i></a></span>
             </div>
         </div>
     </div>

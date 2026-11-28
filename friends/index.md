@@ -61,7 +61,7 @@
 
 {{< friend name="Emma" url="https://emmaaaaaaaaaaaaaaaaa.github.io/" logo="https://cdn.jsdelivr.net/gh/Emmaaaaaaaaaaaaaaaaa/blog-img/image/logo.jpg" word="追风赶月莫停留，平芜尽处是春山" >}}
 
-{{< friend name="Lov3" url="https://lov2.netlify.app" logo="https://avatars.githubusercontent.com/u/30841158?v=4" word="Sage for vscode开发者" >}}
+{{< friend name="1ceS1amese" url="https://1ces1amese.cn/" logo="https://github.com/1ceS1amese.png" word="我想想嗷" >}}
 
 {{< friend name="Huangx607087" url="https://huangx607087.online" logo="https://s2.loli.net/2024/11/27/QVIGFyLvHPSZlhc.jpg" word="退役两年又复出的Cryptoer." >}}
 
@@ -82,7 +82,8 @@
 
 
 
-{{< friend name="komiko" url="https://notion-next-yeye.vercel.app/" logo="https://www.notion.so/image/https%3A%2F%2Fprod-files-secure.s3.us-west-2.amazonaws.com%2Fe549a579-2c2f-4a01-ab69-720e615313ef%2Fe0a6fdf6-aad7-4965-a81c-6dd7dd2be2d7%2FGTTlHkmaUAAgnlP.jpg?table=collection&id=11ff19d3-b212-81a3-affe-000b87802ec2&t=11ff19d3-b212-81a3-affe-000b87802ec2&width=800&cache=v2" word="方糕爱好者" >}}
+{{< friend name="komiko" url="https://komiko.top/" logo="https://www.notion.so/image/https%3A%2F%2Fprod-files-secure.s3.us-west-2.amazonaws.com%2Fe549a579-2c2f-4a01-ab69-720e615313ef%2Fe0a6fdf6-aad7-4965-a81c-6dd7dd2be2d7%2FGTTlHkmaUAAgnlP.jpg?table=collection&id=11ff19d3-b212-81a3-affe-000b87802ec2&t=11ff19d3-b212-81a3-affe-000b87802ec2&width=800&cache=v2" word="方糕爱好者" >}}
 
 </div>
 </div>
+

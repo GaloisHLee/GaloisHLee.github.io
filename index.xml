@@ -3,9 +3,25 @@
         <link>https://galoishlee.github.io/</link>
         <description>Keep Crazy</description>
         <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>maocred@gmail.com (Halois)</managingEditor>
-            <webMaster>maocred@gmail.com (Halois)</webMaster><copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright><lastBuildDate>Tue, 18 Aug 2026 00:00:00 &#43;0800</lastBuildDate>
+            <webMaster>maocred@gmail.com (Halois)</webMaster><copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright><lastBuildDate>Sun, 22 Nov 2026 00:00:00 &#43;0800</lastBuildDate>
             <atom:link href="https://galoishlee.github.io/index.xml" rel="self" type="application/rss+xml" />
         <item>
+    <title>Bleichenbacher 攻击的格视角：从 Padding Oracle 到有界模方程</title>
+    <link>https://galoishlee.github.io/bleichenbacher-padding-oracle-lattice/</link>
+    <pubDate>Tue, 13 Oct 2026 14:50:00 &#43;0800</pubDate>
+    <author>作者</author>
+    <guid>https://galoishlee.github.io/bleichenbacher-padding-oracle-lattice/</guid>
+    <description><![CDATA[从 PKCS#1 v1.5 的固定前缀推导 Bleichenbacher 自适应攻击，再逐坐标构造 HNP 类 CVP，区分样本计数、Gaussian heuristic、唯一最近点和 Babai 恢复条件，并检查 Seysen 与教学实验的证据边界。]]></description>
+</item>
+<item>
+    <title>午夜谈 Agent，科研里该把什么交给它？</title>
+    <link>https://galoishlee.github.io/midnight-agent-usage/</link>
+    <pubDate>Sat, 10 Oct 2026 02:05:30 &#43;0800</pubDate>
+    <author>作者</author>
+    <guid>https://galoishlee.github.io/midnight-agent-usage/</guid>
+    <description><![CDATA[一份 RSA 小根报告和一场 Agent 反思记忆评测，能让研究者改变什么判断？用两个假设案例讨论如何委托、如何核验，以及什么时候值得继续投入。]]></description>
+</item>
+<item>
     <title>当产出不再证明理解：Agent 时代的个人认知系统重构</title>
     <link>https://galoishlee.github.io/cognition-first-agentic-learning/</link>
     <pubDate>Tue, 18 Aug 2026 00:00:00 &#43;0800</pubDate>
@@ -68,22 +84,6 @@
     <author>作者</author>
     <guid>https://galoishlee.github.io/reed-solomon-code-from-zero-to-practice/</guid>
     <description><![CDATA[从错误与擦除模型出发，推导 Reed–Solomon 码的有限域评价、Vandermonde 生成矩阵、MDS 距离和代数译码流程，并用 reedsolo 完成可复现的 Python 纠错实验。]]></description>
-</item>
-<item>
-    <title>基于 Reed–Solomon 码的公钥密码系统的代数结构攻击</title>
-    <link>https://galoishlee.github.io/reed-solomon-structural-attacks/</link>
-    <pubDate>Fri, 17 Jul 2026 00:00:00 &#43;0800</pubDate>
-    <author>作者</author>
-    <guid>https://galoishlee.github.io/reed-solomon-structural-attacks/</guid>
-    <description><![CDATA[从 GRS 码的 Vandermonde 与 Schur 积结构出发，推导等价私钥恢复、平方码区分器、随机列掩码的参数代价，并厘清 RLCE 与 NIST 编码方案的真实历史边界。]]></description>
-</item>
-<item>
-    <title>Solving LWE with Independent Hints about Secret and Errors — Lu, Feng, Pan (2025)</title>
-    <link>https://galoishlee.github.io/lattice-hints-lu2025/</link>
-    <pubDate>Wed, 27 May 2026 12:00:00 &#43;0800</pubDate>
-    <author>作者</author>
-    <guid>https://galoishlee.github.io/lattice-hints-lu2025/</guid>
-    <description><![CDATA[详读 Lu-Feng-Pan (2025)：将侧信道 hint 定义为一个 lattice hint，用 HNF 替代 LLL 嵌入 primal attack 格基，将 Kyber512 的基构造从 2 小时拉进 20 分钟。不止解释论文——兼论这条攻击路线的演化逻辑、与 belief propagation 的分工界面、以及论文未说的那些事。]]></description>
 </item>
 </channel>
 </rss>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>密码学 on As it was</title>
+    <link>http://localhost:63662/tags/%E5%AF%86%E7%A0%81%E5%AD%A6/</link>
+    <description>Recent content in 密码学 on As it was</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>maocred@gmail.com (Halois)</managingEditor>
+    <webMaster>maocred@gmail.com (Halois)</webMaster>
+    <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
+    <lastBuildDate>Sun, 22 Nov 2026 00:00:00 +0800</lastBuildDate>
+    <atom:link href="http://localhost:63662/tags/%E5%AF%86%E7%A0%81%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>密码研究 Agent 凭什么宣布完成？</title>
+      <link>http://localhost:63662/agentic-cry-research-evidence/</link>
+      <pubDate>Tue, 10 Nov 2026 09:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>http://localhost:63662/agentic-cry-research-evidence/</guid>
+      <description>&lt;p&gt;三个研究项目都排到过队首，真正领到工作的只有两个。如果你只有一张表，该看哪一列才能判断有没有项目一直在等？同样，如果研究助手报告“复现完成”，你该看哪份记录，才能确认它真的重算过？&lt;/p&gt;&#xA;&lt;p&gt;从开源协作框架 Cairn 的一次误判出发，最后用五张写着数字的纸，亲手检查一项密码学主张。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

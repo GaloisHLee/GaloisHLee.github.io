@@ -9,8 +9,15 @@
     <managingEditor>maocred@gmail.com (Halois)</managingEditor>
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
-    <lastBuildDate>Sat, 30 May 2026 20:37:52 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 14 Oct 2026 19:10:53 +0800</lastBuildDate>
     <atom:link href="https://galoishlee.github.io/tags/bkz/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bleichenbacher 攻击的格视角：从 Padding Oracle 到有界模方程</title>
+      <link>https://galoishlee.github.io/bleichenbacher-padding-oracle-lattice/</link>
+      <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/bleichenbacher-padding-oracle-lattice/</guid>
+      <description>&lt;p&gt;一个解密端只回答“格式对不对”，为什么足以恢复 RSA 明文？Bleichenbacher 攻击的关键是：对密文乘上一个公开可计算的因子，就能让解密端检查未知明文的一个已知倍数。正响应随后变成区间约束，也可以写成共享未知数的有界模方程。&lt;/p&gt;&#xA;&lt;p&gt;这篇笔记沿着这条方程链重建原始自适应攻击和格解释。编码给出的界是精确的；需要多少正响应样本，依赖采样模型；格算法是否恢复，还取决于基和误差方向。把这三件事分开，才能读懂文献里的 16 bit、40/80 个样本，以及 LLL 后为什么还需要 Babai。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Solving LWE with Independent Hints about Secret and Errors — Lu, Feng, Pan (2025)</title>
       <link>https://galoishlee.github.io/lattice-hints-lu2025/</link>

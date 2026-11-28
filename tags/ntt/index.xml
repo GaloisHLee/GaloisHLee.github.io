@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>NTT on As it was</title>
+    <link>https://galoishlee.github.io/tags/ntt/</link>
+    <description>Recent content in NTT on As it was</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>maocred@gmail.com (Halois)</managingEditor>
+    <webMaster>maocred@gmail.com (Halois)</webMaster>
+    <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
+    <lastBuildDate>Fri, 22 Aug 2025 10:35:05 +0800</lastBuildDate>
+    <atom:link href="https://galoishlee.github.io/tags/ntt/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>WayToNTT Part 0</title>
+      <link>https://galoishlee.github.io/waytontt-part-0/</link>
+      <pubDate>Sat, 09 Aug 2025 15:19:24 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/waytontt-part-0/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Survey:NTT,as it was.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+    </item>
+    <item>
+      <title>WayToFFT Part 2</title>
+      <link>https://galoishlee.github.io/waytofft-part-2/</link>
+      <pubDate>Fri, 08 Aug 2025 15:19:24 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/waytofft-part-2/</guid>
+      <description>&lt;h1 id=&#34;way-to-ntt&#34;&gt;Way To NTT&amp;hellip;&amp;hellip;&lt;/h1&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Note&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;The Number Theoretic Transform (NTT) is a powerful mathematical tool that has become increasingly important in developing Post Quantum Cryptography (PQC) and Homomorphic Encryption (HE).&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

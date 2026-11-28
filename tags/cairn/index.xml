@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Cairn on As it was</title>
+    <link>http://localhost:63662/tags/cairn/</link>
+    <description>Recent content in Cairn on As it was</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>maocred@gmail.com (Halois)</managingEditor>
+    <webMaster>maocred@gmail.com (Halois)</webMaster>
+    <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
+    <lastBuildDate>Sun, 22 Nov 2026 00:00:00 +0800</lastBuildDate>
+    <atom:link href="http://localhost:63662/tags/cairn/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>密码研究 Agent 凭什么宣布完成？</title>
+      <link>http://localhost:63662/agentic-cry-research-evidence/</link>
+      <pubDate>Tue, 10 Nov 2026 09:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>http://localhost:63662/agentic-cry-research-evidence/</guid>
+      <description>&lt;p&gt;三个研究项目都排到过队首，真正领到工作的只有两个。如果你只有一张表，该看哪一列才能判断有没有项目一直在等？同样，如果研究助手报告“复现完成”，你该看哪份记录，才能确认它真的重算过？&lt;/p&gt;&#xA;&lt;p&gt;从开源协作框架 Cairn 的一次误判出发，最后用五张写着数字的纸，亲手检查一项密码学主张。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>长程研究 Agent 的设计，从一次错判开始</title>
+      <link>http://localhost:63662/agentic-cry-harness-design/</link>
+      <pubDate>Fri, 06 Nov 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>http://localhost:63662/agentic-cry-harness-design/</guid>
+      <description>&lt;p&gt;三个研究项目都排到过队首，实际领到工作的是其中两个。Agentic-Cry 对开源协作框架 Cairn 的第 4 轮报告已经同时记下这两列，却用队首记录得出了公平的结论。下一轮重放派发过程，才找到了第三个项目一直在等的原因。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;p&gt;研究 Agent 每天都会遇到这个错误的变体。进程重新上线，工作有没有接着做？模型保存了一份摘要，接手的人能不能找到原始结果？会话说任务完成，验收器依据哪条证据让它结束？这些问题各有一个能够回答它的系统组件。设计的难点在于让那些组件看到正确的量，还要在看不见时允许它们给出一个明确的答复。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Decision Making on As it was</title>
+    <link>http://localhost:1313/tags/decision-making/</link>
+    <description>Recent content in Decision Making on As it was</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>maocred@gmail.com (Halois)</managingEditor>
+    <webMaster>maocred@gmail.com (Halois)</webMaster>
+    <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
+    <lastBuildDate>Sat, 10 Oct 2026 10:11:37 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/decision-making/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>午夜被问起如何使用 Agent</title>
+      <link>http://localhost:1313/midnight-agent-usage/</link>
+      <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>http://localhost:1313/midnight-agent-usage/</guid>
+      <description>&lt;p&gt;有一次午夜，我被问起如何使用 Agent。这个问题很具体，却很难用一个功能清单回答完整。写代码、整理资料、生成文档，都可以成为答案；但知道它能做什么，和知道此刻值得让它做什么，中间还隔着一层判断。&lt;/p&gt;&#xA;&lt;p&gt;我想从这层判断展开：我们容易看见确定、即时、能够验收的产出，却不容易看见重新定义问题、排除错误路线、发现遗漏约束的收益。Thinking、Planning、Executing 可以帮助整理这些机会，但这套结构同样需要被质疑。思考、计划和核验都要花成本，使用 Agent 的收益也可能来自直接完成一件小事。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

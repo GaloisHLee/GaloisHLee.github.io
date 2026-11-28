@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>仓库一直在动，比赛却没有向前：金密杯临时 Agent 的五次现场维修 - As it was</title><meta name="Description" content="开赛前一天凌晨，原定现场人选临时退出，我买票赶往赛场；队友直到当晚才开始提交赛用 Agent。此后三天，现场只有我一人，另一位队友远程支撑两次增量，而仓库在自动提交中越跑越远。"><meta property="og:title" content="仓库一直在动，比赛却没有向前：金密杯临时 Agent 的五次现场维修">
+<meta property="og:description" content="开赛前一天凌晨，原定现场人选临时退出，我买票赶往赛场；队友直到当晚才开始提交赛用 Agent。此后三天，现场只有我一人，另一位队友远程支撑两次增量，而仓库在自动提交中越跑越远。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="http://localhost:1313/fincry2-agent-completion/"><meta property="og:image" content="http://localhost:1313/images/Apple-Devices-Preview.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="仓库一直在动，比赛却没有向前：金密杯临时 Agent 的五次现场维修">
+<meta name="twitter:description" content="开赛前一天凌晨，原定现场人选临时退出，我买票赶往赛场；队友直到当晚才开始提交赛用 Agent。此后三天，现场只有我一人，另一位队友远程支撑两次增量，而仓库在自动提交中越跑越远。"><meta name="twitter:image" content="http://localhost:1313/images/Apple-Devices-Preview.png"><meta name="application-name" content="As it was">
+<meta name="apple-mobile-web-app-title" content="As it was"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://localhost:1313/fincry2-agent-completion/" /><link rel="prev" href="http://localhost:1313/agentic-cry-research-evidence/" /><link rel="stylesheet" href="/css/style.min.41aa629226b667e93718b67226da5f6cde75dfe4d6d01bbba9ef78fc936596fa.css" integrity="sha256-Qapikia2Z+k3GLZyJtpfbN513+TW0Bu7qe94/JNllvo="><link rel="preload" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0=" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0="></noscript><link rel="preload" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8=" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8="></noscript><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "仓库一直在动，比赛却没有向前：金密杯临时 Agent 的五次现场维修",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "http:\/\/localhost:1313\/fincry2-agent-completion\/"
+        },"image": [{
+                            "@type": "ImageObject",
+                            "url": "http:\/\/localhost:1313\/images\/Apple-Devices-Preview.png",
+                            "width":  3200 ,
+                            "height":  2048 
+                        }],"genre": "posts","keywords": "Agent, CTF, Engineering, Postmortem, Agentic System","wordcount":  20929 ,
+        "url": "http:\/\/localhost:1313\/fincry2-agent-completion\/","datePublished": "2026-11-22T00:00:00+08:00","dateModified": "2026-11-22T00:00:00+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
+            "@type": "Organization",
+            "name": "Halois","logo": "https:\/\/s2.loli.net\/2024\/03\/15\/3hzW1UX5dHkIKuL.png"},"author": {
+                "@type": "Person",
+                "name": "Halois"
+            },"description": "开赛前一天凌晨，原定现场人选临时退出，我买票赶往赛场；队友直到当晚才开始提交赛用 Agent。此后三天，现场只有我一人，另一位队友远程支撑两次增量，而仓库在自动提交中越跑越远。"
+    }
+    </script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script type="text/javascript">(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="As it was"><span class="header-title-pre"><i class='fas fa-bacon' aria-hidden='true'></i></span>Think thickly</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/posts/"> 所有文章 </a><a class="menu-item" href="/tags/"> 标签 </a><a class="menu-item" href="/categories/"> 分类 </a><a class="menu-item" href="/categories/documentation/"> 文档 </a><a class="menu-item" href="/about/"> 关于 </a><a class="menu-item" href="/friends/" title="Freinds"> 友链 </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-desktop">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
+                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
+                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-desktop">
+                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </span><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                    <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+                </a><a href="javascript:void(0);" class="menu-item language" title="选择语言">
+                    <i class="fa fa-globe" aria-hidden="true"></i>                      
+                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;"><option value="/fincry2-agent-completion/" selected>简体中文</option></select>
+                </a></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="As it was"><span class="header-title-pre"><i class='fas fa-bacon' aria-hidden='true'></i></span>Think thickly</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <div class="search mobile" id="search-mobile">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-mobile">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
+                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
+                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-mobile">
+                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
+                        取消
+                    </a>
+                </div><a class="menu-item" href="/posts/" title="">所有文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/categories/documentation/" title="">文档</a><a class="menu-item" href="/about/" title="">关于</a><a class="menu-item" href="/friends/" title="Freinds">友链</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+            </a><a href="javascript:void(0);" class="menu-item" title="选择语言">
+                    <i class="fa fa-globe fa-fw" aria-hidden="true"></i>
+                    <select class="language-select" onchange="location = this.value;"><option value="/fincry2-agent-completion/" selected>简体中文</option></select>
+                </a></div>
+    </div>
+</header><div class="search-dropdown desktop">
+        <div id="search-dropdown-desktop"></div>
+    </div>
+    <div class="search-dropdown mobile">
+        <div id="search-dropdown-mobile"></div>
+    </div><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">仓库一直在动，比赛却没有向前：金密杯临时 Agent 的五次现场维修</h1><h2 class="single-subtitle">开赛前一天临时赴场；此后三天，我独守五次窗口，另一位队友在线撑住两次增量</h2><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Halois</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>人工智能</a>&nbsp;<a href="/categories/%E5%B7%A5%E7%A8%8B%E7%AC%94%E8%AE%B0/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>工程笔记</a>&nbsp;<a href="/categories/ctf/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>CTF</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2026-11-22">2026-11-22</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 20929 字&nbsp;
+                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 42 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static"  data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#第一次窗口11-月-16-日-1000红灯还亮着先上线">第一次窗口，11 月 16 日 10:00：红灯还亮着，先上线</a></li>
+    <li><a href="#首轮窗口结束后我提出改架构队友继续写">首轮窗口结束后：我提出改架构，队友继续写</a></li>
+    <li><a href="#第二次窗口11-月-16-日-1600恢复了进程丢了任务流">第二次窗口，11 月 16 日 16:00：恢复了进程，丢了任务流</a></li>
+    <li><a href="#窗口之外仓库还在狂奔">窗口之外，仓库还在狂奔</a></li>
+    <li><a href="#第三次窗口11-月-17-日-1000三个主循环同时活着">第三次窗口，11 月 17 日 10:00：三个主循环同时活着</a></li>
+    <li><a href="#第四次窗口11-月-17-日-1600五个-completed十五个僵尸">第四次窗口，11 月 17 日 16:00：五个 completed，十五个僵尸</a></li>
+    <li><a href="#第五次窗口11-月-18-日-1000最后一小时先救运行时">第五次窗口，11 月 18 日 10:00：最后一小时，先救运行时</a></li>
+    <li><a href="#五次窗口修不回一套架构">五次窗口修不回一套架构</a></li>
+    <li><a href="#agent-cry-里我已经写过这些答案">Agent-Cry 里，我已经写过这些答案</a></li>
+    <li><a href="#这些故障后来都有名字">这些故障后来都有名字</a></li>
+    <li><a href="#如果重来一次把-agent-cry-变成交付门槛">如果重来一次：把 Agent-Cry 变成交付门槛</a></li>
+    <li><a href="#参赛感悟一句没有问题不是交付">参赛感悟：一句“没有问题”不是交付</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p>比赛报名到开赛前，负责开发的队友一直告诉我，比赛 Agent 可以由他那边独立完成，不会有问题。我因此没有及时把 Agent-Cry 的研究、完成契约和控制面设计完整摊开，也没有把它们变成赛前验收门槛。</p>
+<p>11 月 15 日凌晨四点，他突然告诉我，自己不能来参加线下比赛。另一位队友很早就说清楚了只能在线协助；现场现在没有第二个人。我在凌晨五点买了票，九点半上车，下午两点到达赛场，开始摸平台、抓接口、确认操作机。真正属于赛用 Agent 的第一笔 Git 提交，却要到当晚 21:36 才出现。</p>
+<p>第二天，金融密码杯开始，这套临时赶出的 Agent 以 v0.3 的名字进了现场。此后的三天里，仓库一直很热闹：代码还在写，Agent 还在自动提交，commit 一笔接一笔。可赛场里始终只有我一个人。操作机、网络、组委会协调、部署按钮和每一次故障后的取舍，都只能由我当场处理；另一位队友在远程帮我支撑两次增量包和专项任务。</p>
+<p>五次窗口里出现的问题并不一样：有的是部署时仍然亮着的红灯，有的是重启之后不断刷新的“本轮 0 题”，有的是三个主循环同时派题，有的是会话已经写下 goal completed，进程却还在后台跑。它们当时像五件互不相干的急事；赛后把运维 JSONL、Git 和现场审计按时间叠在一起，才看出它们都在追问同一个问题：</p>
+<blockquote>
+<p>一个 Agent 究竟怎样才算完成了一次工作？</p>
+</blockquote>
+<p>现在回看，我最大的遗憾，甚至愤怒，不只是临时系统出了几个 bug。现场人选如果更早说清，Agent-Cry 如果更早进入交接，开发如果在接口准备好后就启动，调试窗口之间如果真正围绕刚暴露的问题收口，后面的许多事情本不必发展到这样。可首轮窗口结束、问题和完整操作轨迹都已经交回开发侧以后，代码仍然增长得很快，赛场上最要命的几条闭环却没有跟着向前。下面这条时间线，记录的就是这段距离。</p>
+<p>&lt;</p>
+<h1 id="11-月-15-日凌晨四点现场责任突然只剩我一个人">11 月 15 日：凌晨四点，现场责任突然只剩我一个人</h1>
+<p>直到那天凌晨四点以前，我仍按原来的分工理解比赛：开发队友负责 Agent，另一位队友在线完成专项工作，我不需要在开赛前一天接管线下现场。四点以后，这个前提消失了。</p>
+<p>我凌晨五点买票，并不是因为已有一套系统等着我去部署，而是因为必须先确保现场有人。九点半上车，下午两点到赛场以后，我先处理平台登录、网络、操作机和接口。平台访问记录在 14:52 已经落盘，15:20 的接口清单整理出一千一百余个去重端点；到下午五点前后，Agent 开发真正需要的平台入口、赛程、题目和运行环境并不是完全未知。</p>
+<p>我记得自己再三要求开发队友尽快把工作进入 Git。Git 能独立证明的边界是：真正属于比赛的第一笔 fork 到 21:36 才落库。它证明不了我催了几次，却能证明从我下午到场、接口材料形成，到第一笔赛用提交之间，仍然过去了数个小时。</p>
+<p>14:35 到 17:05 的会话主要在处理平台登录、代理、SSH、Tailscale 和运维信息。那不是 Agent 开发，更像是先确认第二天能不能碰到那台机器。真正属于比赛的第一笔 fork 在 21:36 落进 Git：三十八个文件，两千多行新增，名字叫 private unattended competition source fork。</p>
+<p>后面的提交几乎把夜晚切成了刻度。</p>
+<p>Git author time 是 02:03、落库时间是 02:51，CTF 辅助层在这笔提交里进来；04:43，调度、完成过滤和提交分类进来；05:15，文件题状态和 FTP 处理进来；06:27，多题 orchestrator 进来；08:16，静态题与 Web 题的并行车道、native 与 dynamic 的串行车道合上；09:04，编排 CLI 补齐；10:15，v0.3 已经部署到赛场机器。</p>
+<p>队友把那一夜概括成八小时。Git 比记忆更冷静：从 21:36 到 06:27 是 8 小时 51 分，到 08:16 则已经是 10 小时 40 分。提交时间不等于净开发时间，也包含既有分支和导入代码；但这不改变开发归属：赛用 Agent 的初版由队友完成。能确定的是，这套比赛控制壳是在一个没有真正结束的通宵里成形的，而不是一个按周推进的正式工程。</p>
+<p>它也不是从零造出的“智能体”。底下已经有 OMP/Pi 提供模型、工具和会话运行时；那一夜，队友做的是在这个成熟 harness 上拼出一套比赛专用的无人值守控制壳：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">平台题目
+</span></span><span class="line"><span class="cl">  -&gt; Python orchestrator 取题、建 workspace
+</span></span><span class="line"><span class="cl">  -&gt; ./ideal --foreground 启动长期 run
+</span></span><span class="line"><span class="cl">  -&gt; 私有 tmux 托管 controller
+</span></span><span class="line"><span class="cl">  -&gt; 模型调用工具解题
+</span></span><span class="line"><span class="cl">  -&gt; flag.txt 出现
+</span></span><span class="line"><span class="cl">  -&gt; orchestrator 提交平台并记录 outcome
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这条 happy path 很合理。CTF 的题量大，赛程长，模型调用昂贵，又不可能一直有人盯着终端。团队需要的正是一个能取题、并发、续跑、提交和止损的系统。</p>
+<p>问题在于，队友的初版虽然有 timeout、stop-loss 和 submission triage，却没有闭合 normal no-flag、任务所有权、单主和统一 stop 这几条关键路径。</p>
+<p>run.json 记录状态、session、turn 和 tool 数，却没有 owner、lease、heartbeat 或 leader epoch；controller 收到模型发出的 goal complete，就把 run 写成 completed；前台 wrapper 看到 completed、failed 或 stopped 就返回，却不因此保证私有 tmux 里的 controller 已经被终止。executor 只有 start，没有完整的 stop 和所有权契约。编排器先阻塞等待前台进程返回，再查看 flag.txt；没有 Flag 的正常返回路径，也没有可靠的回收动作。</p>
+<p>换句话说，那晚真正实现的是：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">模型说完成
+</span></span><span class="line"><span class="cl">  -&gt; run.json 写 completed
+</span></span><span class="line"><span class="cl">  -&gt; foreground 返回
+</span></span><span class="line"><span class="cl">  -&gt; 编排器检查有没有 flag
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>而没有实现的是：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">谁拥有这个 run
+</span></span><span class="line"><span class="cl">  -&gt; 谁能证明它仍然活着
+</span></span><span class="line"><span class="cl">  -&gt; 谁能宣布它成功
+</span></span><span class="line"><span class="cl">  -&gt; 失败后谁负责停止和重派
+</span></span><span class="line"><span class="cl">  -&gt; 控制面重启后谁继承它
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这也是最让我难以接受的地方：我此前并非没有想过这些问题。11 月 6 日，我在 Agent-Cry 编排草案里已经写下 WorkOrder、ExecutionReceipt、completed、failed、timeout、cancelled、unknown，也写了独立 verifier、版本绑定和证据绑定。我甚至明确建议先把单题闭环做完，再增加多题并行。</p>
+<p>九天以后，队友交付的赛用实现把这些名词压扁成了 subprocess exit code、run.json、tmux session 和 flag.txt。我在研究里要求“完成由外部证据确认”，他的实现却先相信模型会在正确的时候调用 goal complete；我写了取消与恢复，比赛壳里却只有 start；我要求先闭合单题生命周期，初版却直接进入多题和并发。</p>
+<p>第二天十点就要上机，八小时期限能够解释队友为什么优先拼出 happy path，却不能改变这些错误由谁写进实现。我不要求他在一夜之间造出完整的分布式任务系统；但任务完成、停止回收和单主边界并不是锦上添花，它们正是无人值守 Agent 能不能安全运行的最小条件。交到我手里的，是一套已经把“能跑”当成“完成”的控制壳。从那一刻起，现场部署和五次抢修落到我身上；首轮窗口之后，开发队友还会继续写，真正的分歧也正是在那之后才彻底暴露。</p>
+<p>第一张账单在不到一小时后就来了。</p>
+<h2 id="第一次窗口11-月-16-日-1000红灯还亮着先上线">第一次窗口，11 月 16 日 10:00：红灯还亮着，先上线</h2>
+<p>赛程手册给出的第一个调试窗口是 10:00 到 11:00。开发队友不在现场，另一位队友也只能在线；v0.3 没有提前躺在操作机上等我验证，我们临到窗口才把 tar 包传进现场。我一个人完成校验、解包、路径归位和启动。10:15，v0.3 部署完成，预检却没有全绿。</p>
+<p>nq 检查失败；八十一个测试里有一个 failure、一个 error；gateway 的 POST 请求返回 403。这里没有哪个错误足以证明整套系统不能工作，却也没有哪个错误应该在无人值守部署前被轻轻放过。</p>
+<p>我先处理最挡路的部分。到 10:20 左右，nq 与 gateway 路径已经被补上，调试题闭环开始跑。10:38 和 10:58 都出现了调试任务 accepted，说明模型、工具、工作区和平台提交通路并不是纸面设计。系统确实有解题能力。</p>
+<p>紧接着我又发现，现场并发上限还停在 4。我把它改成 8；下午两个非标准 Flag 任务又各自占去一个长期执行槽，普通 Flag 题实际只能得到六个并发位置。这个数字并不是一个无关紧要的默认值：比赛分数会随时间衰减，前半天少掉的吞吐，后面无法靠“最终也做出来了”完全追回。这里说的是 worker 并发，不是 <code>MAX_CHALLENGES</code> 那种“本轮最多选择多少题”的测试限制；赛后代码也把两者分开了。</p>
+<p>但测试仍未完全变绿，provider 切换还在进行。10:55 左右切向正式环境时，平台 CLI 又报 SQLite busy。时间已经走到窗口边缘，我没有再获得一轮完整、安静、带真实配额的彩排，只能一边上线，一边把现场差异补进系统。</p>
+<p>后来回看初版 README，那里其实已经承认两件事：真实模型因为 403 和配额条件没有完整验证，容器运行也没有验证。第一次窗口没有制造这些未知，它只是把队友在通宵开发中没有完成验证的部分变成了生产故障。</p>
+<p>当时我更在意“它能不能开始做题”。从结果看，这个判断并不荒唐：11 月 16 日系统拿到了三十五道 accepted，分数大约来到 6500。一个完全失效的 Agent 做不到这一点。可同一天的运维记录也说明，我发布到现场的是队友交付的一份尚未冻结、无法可靠重放、仍需要操作者解释的运行方案。</p>
+<p>我当时盯着榜单看到的衰减损失接近四百分。归档里没有逐题衰减后的独立分数，今天已经无法把这个数重新精确计算，所以我只能把“接近四百”写成现场观察，而不是审计结论。但在我的判断里，这几乎在第一天下午就花光了争夺冠军所需要的容错：不是题永远做不出来，而是本该更早并行启动的题，已经把最值钱的时间让掉了。</p>
+<p>这两种事实必须同时保留。只写测试红灯，会把真实产出抹掉；只写三十五道 accepted，又会把现场运维当成无关紧要的摩擦。</p>
+<p>接手时，我原来把部署看成开发完成后的最后一道手续。这个窗口结束以后，它更像另一段工作的开始：路径、二进制、gateway 和平台契约只有到了现场才逐一显形，所谓制品仍然需要操作者解释。到下午，问题也从“能否上线”变成了“上线的东西到底由谁照看”。</p>
+<h2 id="首轮窗口结束后我提出改架构队友继续写">首轮窗口结束后：我提出改架构，队友继续写</h2>
+<p>我后来最不愿意承认的，是这一段不能写成“我指出了问题，而他什么都没改”。</p>
+<p>如果只看 11 月 15 日的初版和后面五次维修，很容易得到一个过于简单的故事：队友通宵写了一个落后的 Agent，我接手以后不断救火。真实情况不是这样。第一次窗口结束，我已经看见调度、重试、完成和恢复上的问题，也明确提出要改架构；开发队友随后去做了，而且做出了不少代码。我的愤怒并不来自“我说了，他什么都没做”，而来自另一件更难受的事：他做了很多，仓库也越来越大，可这些修改没有收敛成下一次窗口能够信任的东西。</p>
+<p>我交过去的也不只是几句口头抱怨。11 月 16 日下午，首轮运维的完整操作轨迹已经保存进项目；同一时间，还有一份专门写给接手开发者的清单。那份清单把现场最急的问题列得很直白：同一题重试会撞 run 名，第二次 attempt 实际没有启动；Flag 必须等整个 run 退出以后才检查；单题没有硬超时；supervisor 只确认 tmux 会话存在，不确认任务是否仍在推进。它甚至给出了下一步的最小修复入口。</p>
+<p>这是我第一次把赛场事实反馈给开发侧。后来我又把窗口操作的完整 JSONL 交给负责后续开发的队友。那里面不是赛后摘要，而是我当时输入过什么、工具返回了什么、现场怎样变化的原始轨迹。Git 无法证明一个人是否逐行读完了它；但我能确认，问题、证据和修改方向都已经交过去了。</p>
+<p>我提出的方向也不是“再加一点提示词”。它来自 Agent-Cry 里已经写过的控制面：追加式调度账本，明确的 Step Contract，带目标版本和证据的完成回执，有界的时间窗，provider confirmation，以及对 cooldown、公平性和失败类型的区分。核心只有一句话：不要再让模型声明、进程退出、任务完成和平台得分共用一个 completed。</p>
+<p>开发队友随后把这一方向写进了仓库。12:43 左右，一笔加固提交补了并发上限、Flag 轮询、旧 Flag 归档和进程清理；14:11 左右，十九个文件又增加了两千八百多行，调度账本、策略模块、Advisor 和新的时间窗 API 都进来了。设计文档甚至直接引用了我此前做 Agent-Cry、Cairn 和 Muteki 研究时留下的材料。</p>
+<p>所以我不能诚实地写“队友拒绝修改”，也不能写“仓库里什么都没有发生”。发生的问题更具体：新架构作为一套旁路能力存在了，却没有完成生产接入。</p>
+<p>当时的 orchestrator 同时保留了两条路：旧的 <code>run_pending()</code> 一次跑完整批任务；新的 <code>run_window()</code> 才按有界时间片、ledger state 和 cooldown 做自适应选择。代码注释明确说，只有主动 opt in 的部署才会使用新路径；两份现场启动脚本里的四个调用点，仍然全部调用 <code>run_pending()</code>。Advisor 的 <code>set_concurrency</code> 也只是把建议写进一个“下次并发”变量，没有任何消费方真的用它改变并发。</p>
+<p>这就是“实现了”与“上线了”之间最危险的缝。类、函数、测试和设计文档都在，现场主循环却继续走旧路径。如果只按 diff 数量评价，架构修改已经很大；如果按下一窗口能否观察到的行为评价，最关键的切换根本没有发生。</p>
+<p>更危险的是，窗口后半段的目标还在继续膨胀。16:30 以后，开发队友强烈要求我把最后一轮改造继续交给运维 Agent，希望它赶在窗口结束前完成状态恢复和无人值守切换。这个要求来自谁，是我的一手记忆；JSONL 能独立证明的，是我随后确实把一串仍在增长的目标送进了现场会话：16:36，拉取所有 session、日志和中间文件，同时调整并发、把 compact 点位改到 400K，并执行已经研判出的修复；16:38，又设定 16:50 为熔断点，要求 17:00 前恢复成可无人值守运行的状态；16:42 以后，还在追加参考新代码、检查缺失工具与网络硬阻塞、评估 CPU。16:45，运维 Agent 已经测出正式赛状态是暂停，待调度任务为零；16:46:56，它甚至明确提醒，如果 17:00 后状态没有恢复，新循环只会继续等待。直到 16:47:30，我才输入“停止改造，进入状态恢复”，离预定切换只剩两分半。到了 16:54 至 16:59，队列里仍有无人值守检查、CTF skill 可见性、新模型与子 Agent 并行、final 检测和“保障可运行”。</p>
+<p>这不是一条能在剩余窗口内完成的指令，而是一组相互依赖、还在变动的交付要求。需求澄清、代码修改、环境探测、状态迁移、制品冻结、部署验证和回滚演练被挤进了二十多分钟。运维 Agent 可以同时开更多子 Agent，却不能让 17:00 推迟，也不能用并行替代一个已经不存在的冻结期。</p>
+<p>仓库里的节奏与这组指令完全重合。16:40，调度槽位、run 名和 timeout/Flag 回收还在改；16:43 到 16:44，cutover 时怎样清 Chrome 连续补了两次；16:47，又改成先提交候选结果再停止 run；16:48，tmux kill 才被加上时限。两分钟以后，我在现场执行 16:50 cutover。</p>
+<p>从代码角度看，这是五笔快速修复；从运维角度看，这是没有冻结期的生产切换。最终把要求送进运维 Agent、设定 16:50 熔断并按下切换按钮的人是我，所以随后杀掉五个正式 run 的直接责任在我。但承担按钮责任，不等于这是一项由我独立提出、已经具备发布闭包的维护方案；同样，上游的强烈要求解释了它为什么会在最后二十分钟进入现场，也不能替我取消执行决定的责任。代码完成、制品冻结、部署验证和现场操作，被压在了一条没有缓冲带的时间线上。</p>
+<p>我们终于有了一座从我的研究通向赛用代码的桥，却没有一扇门去检查这座桥是否真的接到了生产道路。下午四点，第二个窗口开始。接下来发生的事，既是初版架构欠账的后果，也是这次“修改已经写进仓库，却没有变成稳定发布”的后果。</p>
+<h2 id="第二次窗口11-月-16-日-1600恢复了进程丢了任务流">第二次窗口，11 月 16 日 16:00：恢复了进程，丢了任务流</h2>
+<p>第二个窗口从 16:00 开始。15:56 左右，网络和运行状态已经不稳定。我看到正式 run 占着大量内存，历史 Chrome 进程和 cgroup 留在机器上，控制面又缺少一个足够清楚的总览。</p>
+<p>我最初给这一次修复定的目标很直接：把早期启动方式切成 managed、supervisor 和 watchdog，清理旧会话，让 Agent 能在掉线或进程退出后自己回来。开发队友把相应修改写进实现；另一位队友在远程帮我准备和核对材料，到了窗口里，是否切换、怎样观察、是否回滚以及怎样与组委会协调，仍然只能由我一个人在现场决定。可到了窗口后半段，这个目标已经扩张成前面那组不可能在剩余时间里完成闭环的要求。</p>
+<p>16:50，cutover 执行。五个运行数小时的正式 run 被终止，新的受管循环启动。记录里的机器内存从大约 20G 降到 3.1G。只看进程表，这是一次成功得近乎漂亮的维护：旧进程消失，新进程出现，内存回收，supervisor 在位。</p>
+<p>然后新循环开始反复打印：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">本轮 0 题
+</span></span><span class="line"><span class="cl">本轮 0 题
+</span></span><span class="line"><span class="cl">本轮 0 题
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>正式赛此时处于暂停状态，内部状态码仍然是 3。17:00:11，窗口结束后，平台仍没有向新循环提供任务；随后运维入口也不可达。我在 cutover 中杀掉了旧 run，新 run 却没有题可取。系统恢复了“会不断轮询的进程”，却没有恢复“正在进行的任务”。</p>
+<p>这件事让我在现场看见，为什么我在 Agent-Cry 里写的恢复不能只等于重启进程。</p>
+<p>现场时间只有一小时，我们先用 supervisor 把主循环拉起，我也一度把它当成自愈的最低实现。可进程重启只回答了“程序是否又在运行”，没有回答“刚才那五个任务现在属于谁”。旧 run 没有 lease，新循环没有 durable queue，平台暂停时又不能重新取题。进程世界恢复了，任务世界已经断掉。</p>
+<p>更麻烦的是，监控把“零题”当成一种可以继续等待的正常空闲。它没有区分三个完全不同的世界：平台真的没有待处理任务，平台处于暂停而暂时不会发任务，或者本地控制面已经失去原来的任务所有权。这三个状态在日志里都长成“本轮 0 题”，处理方法却完全不同。第一个可以等待，第二个需要观察赛程状态，第三个应该报警、对账并决定恢复或重派。当时的监控没有 reason code，也没有把平台状态、队列长度、活跃 worker 和最近 outcome 放进同一个健康判断。</p>
+<p>第二次窗口不是一次单纯的“脚本杀错进程”。直接事故确实来自破坏性 cutover，但系统之所以无法自动恢复，是因为 11 月 15 日那套壳从来没有定义任务所有权。它知道怎样启动一个任务，不知道控制面换代以后如何证明这个任务仍由自己负责。</p>
+<p>窗口结束以后，我仍然回答不了最关键的问题：控制面重启时，正在执行的任务究竟归谁所有？恢复进程以后，凭什么认为任务也恢复了？我在这一次窗口里提出并部署了 supervisor，开发队友负责把它写进后续实现。第二天上午，它的确把程序拉了起来——而且拉起了不止一份。</p>
+<h2 id="窗口之外仓库还在狂奔">窗口之外，仓库还在狂奔</h2>
+<p>第二个窗口 17:00 结束以后，我失去了现场入口。操作机上的 run 能不能恢复，我暂时看不见；开发仓库却没有停下来。</p>
+<p>当晚 23:32，我又把当天完整的运维 JSONL 整理进项目。到这个时间点，开发侧拿到的已经不是一句“线上有问题”，而是一条从上午部署到下午 cutover 的完整轨迹。哪一步执行了什么，哪一条命令返回了什么，哪一个判断后来被现场推翻，都可以沿记录重看。</p>
+<p>也是从那一晚开始，开发队友开启了 Agent 自动提交。Git 很快呈现出一种近乎发烧的活跃：11 月 17 日 03:20 到 07:25，四小时零四分里，main 的第一父链落下四十八笔提交；按提交标题粗分，其中三十笔集中在人脸注入、素材与专项工具，另外十八笔分布在原生控制台、迁移、模型配置和文档。首轮已经暴露的生产调度入口、<code>fully-managed.sh</code>、调度账本和 Advisor 接线，在这四十八笔里一次都没有被碰到。</p>
+<p>如果把范围从当晚完整 JSONL 归档一直拉到次日上午 10:54 的现场审计，结论仍然一样：十一小时二十一分钟里，主线没有一笔非合并提交直接修改那几条最紧急的生产控制路径。</p>
+<p>最刺眼的一段发生在凌晨。一个专项工具链先以“通用化”的名义一次加入一万九千多行；六分钟后，下一笔提交承认这是误推，并明确写出“改名不构成通用化”，于是整包撤回；又过五分钟，同一套测试工具以稍微不同的边界恢复回来。此前一个小时里，同一专项资料还经历过更大规模的加入和清除。另一个关于四十万 Token 压缩阈值的七文件补丁，又在不同分支上重复落了一次，稳定 patch-id 完全相同。</p>
+<p>我在现场等的是一份能回答下面四个问题的增量：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">新的调度路径是否真的被入口调用
+</span></span><span class="line"><span class="cl">旧任务在 cutover 后由谁继承
+</span></span><span class="line"><span class="cl">无 Flag 的正常结束是否一定 stop
+</span></span><span class="line"><span class="cl">这一版是否经过真实平台与部署验证
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>仓库给我的却是另一种“完成”：工具链完成了，文档完成了，控制台完成了，迁移协议完成了，某条专项链路也被写成“打通”了。可同一批记录紧接着又写着服务端回包没有取得，端到端提交的后台结果仍然是 0，真人对照也没有得到有效结论。代码里的完成越来越多，裁判能够确认的完成没有因此增加。</p>
+<p>甚至仓库自己生成的 CHANGELOG 都比提交节奏更诚实。它统计，从 11 月 16 日早上到 17 日 07:25，二十三小时二十七分钟里，按包含分支提交和 merge 的完整区间计数共有六十六笔提交；下一段紧接着声明：这不是稳定语义版本，也不是全量运行验收。新 <code>run_window()</code> 仍没有替换 CLI 的 <code>run_pending()</code>；Advisor 提出的并发值没有消费者；实际只跑了七项纯策略测试；repo-wide build、正式网关、真实平台提交、真实设备和端到端迁移都没有做。</p>
+<p>这份 CHANGELOG 几乎替我写完了判断：仓库的确产出了很多工程对象，但没有产出一份可以在赛场上负责的 release。</p>
+<p>到这里，“对比赛没用”有了一个很具体的意思。它不是对代码审美的评价，也不是说专项工具、原生控制台或迁移协议永远不值得做；它只问一件事：在下一个运维窗口到来以前，这些提交有没有变成可部署、可回滚、可验证，而且能改善当前得分闭环的版本？答案是没有。</p>
+<p>真正与当时生产故障直接相撞的两个修复——去掉累计失败后的永久封死，以及修正真实执行器在现场 Python 版本上的非法调用——直到 11 月 17 日 20:06 和 20:24 才进入主线。它们来得比凌晨的提交洪水晚了将近十三小时，也晚于当天两个运维窗口。代码不是没有最终碰到问题，而是它在比赛时间里没有按问题的重要性收敛。</p>
+<p>与此同时，真正的部署线完全是另一条时间线。v0.3 之后，我们做了两个增量包。第一个覆盖二百余个文件，从 v0.3 把现场带到首轮后的增量态；第二个又包含一百五十七个 overlay 文件，带备份、删除清单和回滚脚本，准备在最后一个窗口继续升级。把这两个包做出来、核对、送进窗口、观察结果并承担回滚风险的，只有我和另一位队友；他始终在线上，真正坐在赛场操作机前执行部署和处理现场关系的人只有我。</p>
+<p>这位队友还扛住了两条不能被自动提交洪水淹没的专项工作：一套证据驱动的 Android 检测流程，以及一套可以离线复现的人脸注入环境。他先证明相机帧确实进入了算法；慢设备把十二秒素材播成一秒，他就把推进逻辑改成墙钟；随后又逐项排查无脸片段、眨眼和彩闪时序，最后留下能重建、能推帧、能打包的交付物。现有材料只能证明产物完成并交付，不能证明裁判最后给了分；我仍然要把这部分贡献单独记下来。</p>
+<p>所以那三天里始终有两条互相分叉的时间线：一条在 Git 里高速增长，另一条在操作机前检查 SHA、备份、覆盖、启动、观察和回滚。前一条看起来拥有更多代码，后一条才真正承担“这东西现在能不能上场”的责任。</p>
+<p>11 月 17 日上午，当操作机终于重新可达时，这两条时间线的距离变成了一个可以计数的现场：Git 那边刚经历一夜自动提交；生产机器这边，仍停在旧基线加 overlay，工作树里堆着一百九十一个 dirty 或 untracked 项。</p>
+<h2 id="第三次窗口11-月-17-日-1000三个主循环同时活着">第三次窗口，11 月 17 日 10:00：三个主循环同时活着</h2>
+<p>第三次窗口开始前，现场职责仍没有第二个可交接点：操作机、网络、部署、组委会沟通和回滚判断都在我手上。</p>
+<p>11 月 17 日 10:03 左右，赛场主机重新启动。第三个窗口里的第一件事仍然是让环境回到可运行状态。</p>
+<p>这次我没有完整替换镜像。另一位队友在线上协助准备和复核第一份增量包，我在现场把它作为 overlay 覆盖上去。Python 3.14 带来兼容问题，现场补丁又继续叠加。测试最终跑到 108 项通过，看起来比第一天稳得多；可审计里的 Git HEAD 仍停在 v0.3 的旧基线，因为增量根本没有形成现场 commit。工作树里已经有 191 个 dirty 或 untracked 项。测试结果在变好，部署对象却越来越难描述。</p>
+<p>10:54 的审计给出了更直接的画面：机器上有三个 fully-managed.sh 主循环。只有一个还在可见的 tmux 会话里，另外两个是在旧 session 被 kill 后仍由 tmux server 或父进程关系留下的孤儿循环。与此同时，还有三个状态已经是 failed 或 stopped 的 Agent session，底层 __serve 仍然活着。</p>
+<p>前一天我还担心 Agent 起不来；这一天的问题是，它起得太多。</p>
+<p>三个主循环理论上都能取题、建工作区、启动 run、写状态。系统没有 leader lock，也没有 epoch 或 fencing token。supervisor 的逻辑是“看不到我认识的 session，就再启动一个”，而不是“全局证明此刻只有一个有效 leader”。旧 leader 如果没有真正死亡，就会与新 leader 同时工作。</p>
+<p>这不是传统意义上两台机器之间的网络脑裂，而是更朴素、更尴尬的一种脑裂：同一台机器上，几个脚本对“谁是主循环”有不同看法。</p>
+<p>它也暴露了 tmux 在这套系统里的角色混乱。tmux 原本只是会话托管工具，后来逐渐同时承担了进程所有权、存活证明、恢复锚点和运维界面。系统的健康判断便退化成一串危险的近似：session 存在，近似等于进程存在，近似等于主循环健康，最后又近似等于任务仍被正确处理。每一个近似在平静时都够用，叠在一起就会出错。session 不存在，不代表里面启动的子进程已经消失；session 存在，也不代表 controller 仍能调用模型、能够取题、没有卡在 wrapper，或者仍然拥有它正在处理的任务。</p>
+<p>10:35 左右的更新审计已经把几个门禁打成失败：监控失败，cutover guard 失败，零题静默失败，硬超时只部分成立；只有 run-name 冲突的局部检查通过。这一次，我在现场检查里不再只问“进程在不在”，而开始问“是不是唯一的、是不是可解释的、是不是能被停止”。</p>
+<p>但窗口只有一小时。10:54 的审计明确标着“只读发现，未做修改”。窗口结束前，我至少确认了下一步必须清孤儿、收敛到一个受管循环并补探活；真正的单实例状态是在后续记录里才出现。那一个小时没有给控制面加入真正的单主协议。</p>
+<p>我原来担心 supervisor 没有把主循环拉起来，日志却迫使我把问题倒过来：任何 supervisor 都能再拉起一份主循环时，谁才是 leader，旧 leader 恢复后又由谁阻止它继续写状态？下一次窗口又把另一条既有契约的缺失摊到我面前：即使只剩一个 leader，“完成”这个词在实现里仍然没有共同含义。</p>
+<h2 id="第四次窗口11-月-17-日-1600五个-completed十五个僵尸">第四次窗口，11 月 17 日 16:00：五个 completed，十五个僵尸</h2>
+<p>11 月 17 日下午，剩下六道题。日志里的循环仍然会打印“本轮 6 题”，可一个新 run 都没有启动。</p>
+<p>原因是默认的 max_attempts 等于 3。六道题都已经打满三次，调度器把它们永久跳过。这个参数最初是止损：不要让一题无限消耗 token，不要让失败任务挤占所有并发。到了比赛后半程，它却从保险丝变成了墓碑。循环看得见六道题，也知道它们没有 accepted，但因为历史计数达到上限，决定什么都不做。</p>
+<p>16:18，我把 MAX_ATTEMPTS 改成 0，也就是不再用固定次数封死；把预算放宽到五千万 token，超时拉长，并重新开启剩余任务。这个动作恢复了调度，却没有回答前三次尝试为什么失败，也没有让失败状态更可信。它只是承认：此刻最危险的不是多试一次，而是系统安静地永远不再尝试。</p>
+<p>随后出现了整场比赛最关键的一组证据。</p>
+<p>五个 run 分别在 11:08、11:37、12:09、12:11 和 13:09 左右写下 goal completed，但都没有对应的 Flag。这里的“五个会话”与“五次官方运维窗口”只是数字碰巧相同，两者没有一一映射关系。</p>
+<p>对模型来说，它可能已经完成一次分析，判断当前路线走不通，或者认为交付物已经足够；对 controller 来说，goal_updated: complete 意味着可以把 run.json 写成 completed；对 orchestrator 来说，前台进程返回后还要找 flag.txt；对平台来说，只有提交并 accepted 才算得分。</p>
+<p>同一个“完成”，在四层系统里至少有四种含义：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">模型完成了本轮推理
+</span></span><span class="line"><span class="cl">进程进入 completed 状态
+</span></span><span class="line"><span class="cl">本地任务产出了候选结果
+</span></span><span class="line"><span class="cl">平台接受了最终提交
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>控制面把第一层信号直接接到了第二层，又希望它自然穿过第三层和第四层。没有 Flag 时，这条链断了；更糟糕的是，正常 no-flag 返回路径没有 stop 动作。前台 wrapper 已经回到 orchestrator，私有 tmux 里的 __serve 却可能继续存在数小时。</p>
+<p>16:24 的分析确认了这件事。五个无 Flag 的 completed run 背后还有孤儿服务；历史积累下来，需要回收的僵尸进程达到十五个。这里也必须把分母说清：五个是特定的 goal-completed 会话，十五个是一次 orphan reaper 清理的历史僵尸进程，不是“每个会话恰好留下三个进程”的统计关系。</p>
+<p>16:28，reaper 清掉十五个历史残留。机器变得干净了一些，运行语义仍然没有闭合。这次解决的只是已经看得见的僵尸，不是制造僵尸的那条正常返回路径。</p>
+<p>这次窗口不是第一次让我知道成功需要外部验证；我已经在 Agent-Cry 里写过这条契约。它真正让我看见的是，一旦契约没有进入实现，模型声明、进程状态、本地产物和平台结果就会在现场裂成四套互不相认的真相。模型可以说“我的工作结束了”，runner 可以说“进程返回了”，但任务只有在目标版本、证据和外部验证绑定以后，才能从 uncertain 进入 confirmed complete。</p>
+<p>如果当时把完成契约写全，它至少应该像这样：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">attempt_finished
+</span></span><span class="line"><span class="cl">  -&gt; collect artifact
+</span></span><span class="line"><span class="cl">  -&gt; verify against current task version
+</span></span><span class="line"><span class="cl">  -&gt; submit to platform
+</span></span><span class="line"><span class="cl">  -&gt; accepted: stop + seal receipt
+</span></span><span class="line"><span class="cl">  -&gt; rejected / no artifact: stop + classify + requeue
+</span></span><span class="line"><span class="cl">  -&gt; verifier unavailable: unknown, never completed
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>不是把 goal complete 禁掉，而是把它降回它本来的地位：一个来自执行者的声明，而不是最终裁决。</p>
+<p>窗口结束以后，又有两道剩余题分别在 17:17、17:45 被 accepted。系统仍在产生结果，这一点很重要。第四次修复并没有证明模型不会做题，相反，它证明模型能力与控制面可靠性是两个可以同时为真的判断：Agent 会做题，系统却不总能正确结束一次做题。</p>
+<p>第四次窗口留下的问题是：</p>
+<blockquote>
+<p>Agent 说“完成”时，完成的是推理、进程、任务，还是平台已经接受的结果？没有成功的完成应该由谁 stop、requeue 和验证？</p>
+</blockquote>
+<p>最后一个窗口，我终于开始直接处理 stop、wrapper 和运行时之间的缝隙。</p>
+<h2 id="第五次窗口11-月-18-日-1000最后一小时先救运行时">第五次窗口，11 月 18 日 10:00：最后一小时，先救运行时</h2>
+<p>11 月 18 日的任务单与前几次不同。它先写健康，再写投放；先写备份和回滚点，再写修改；要求尽量只做加法，10:50 左右冻结，给 11:00 开闸留下观察时间。</p>
+<p>这是三天里第一次明显把“怎么安全地改”放到“要改什么”前面。可惜运行时没有因此停止制造新问题。</p>
+<p>私有 tmux server 的环境变量已经陈旧，监控脚本发现 IDEAL_API_KEY_FILE 不符合预期后，会在它认为没有活跃 run 时执行 kill-server，然后重建。问题是，监控用进程匹配同时数到了真正工作的 __serve 和前台 ideal.ts start wrapper。</p>
+<p>当私有 tmux server 被杀掉时，__serve 会消失，wrapper 却可能继续等待。如果 server 死后只剩 wrapper，监控仍会把它计作 active run；它无法区分真正的 worker 与负责等待它的人，orchestrator 也可能继续等 wrapper 返回。</p>
+<p>10:25 到 10:42，monitor.log 几乎每分钟记录一次 recycling server。10:43，它又因为看见一条“active run”而 defer。日志没有标出这条进程究竟是 worker 还是 wrapper；偏偏监控的 matcher 两者都匹配，因此它可能只看见一个仍在等待的 wrapper，却把它当成继续 defer 的理由。机器就在自愈与误判之间来回摆动。</p>
+<p>10:35，我杀掉旧循环。10:44，我把仍显示 running、starting 或 stalled 的两个 run.json 人工改成 failed，原因写成 private tmux server died。这不是普通的配置更新，而是一次需要如实记录的状态改写：系统已经无法从自己的状态判断任务究竟活着、死了还是该重派，只能由人根据外部观察重写本地真相。</p>
+<p>我随后加入 reap-wrappers.py。它检查对应的 __serve 是否存在；如果真正的服务已经消失，就终止悬空 wrapper，并把 run 标记为 failed，允许编排器继续。这把扫帚正对着故障。</p>
+<p>但这把扫帚又暴露了另一层问题。monitor-agent.sh 调用它时，把错误重定向到 /dev/null；最终提交的 03-Agent源码里又没有这个文件，也缺少若干现场 supervisor、watchdog 和非标准 daemon 脚本。实际机器上有修复，正式源码闭包里却不一定能重新构造同一套控制面。</p>
+<p>10:48 的状态表仍然把健康门禁判为通过，依据是 managed、supervisor 和 monitor 三个 tmux session 都存在。可同一时间段的原始日志正在显示私有 server 抖动。状态表又一次用“会话还在”替代“执行链健康”。</p>
+<p>这个误判很有代表性。最容易自动化的 health check，是检查进程名、PID、session 或端口；真正有意义的 health，要一路回答当前 leader 是谁、它领取了哪些任务、对应 worker 是否仍活着、wrapper 与 worker 是否属于同一 attempt、最近一次进展是什么，以及停滞后谁会在什么期限内回收。这样的检查更贵，却才接近“系统是否在工作”。</p>
+<p>最后一个窗口也不只有故障。10:42 到 10:47，16.54 GB 的 PoC 包完成校验，2539 个归档、30201 个文件被核对；设计黑板测试通过，skills 扩展到十五项，统一目标被注入上下文。它们补的是解题侧的知识供给与证据组织。与前三天相比，这些材料更完整，也更接近我在 Agent-Cry 中研究的那种 Agent。</p>
+<p>然而 skills 无法替代控制面。再多密码学方法，也不会自动让 wrapper 在 worker 死亡时退出；再丰富的黑板，也不会自动产生 leader lease；目标写得再清楚，也不会让平台 accepted 与模型 goal complete 变成同一个事件。</p>
+<p>14:06，又有一道题 accepted。14:19，wrapper-reap.log 才把两个已经没有 __serve、也没有 wrapper 的 run 标成 failed，等待重派。窗口在 11:00 结束，真正的收尾仍继续了几个小时。最终结果是三十九道 Flag 题 accepted，总分 7250/8000；还有一道 Flag 题没有解决，特殊任务则有独立的交付与评审口径。</p>
+<p>最后一次窗口没有再给我一个漂亮结论。自愈逻辑会杀死执行层，会把 wrapper 误认成活任务，关键补丁又没有完整进入源码闭包；所谓“修复”本身仍然需要另一个人去监督和验证。比赛到这里结束。系统没有突然圆满，我只得到足够多的现场证据，可以把五次修复看成同一条链。</p>
+<h2 id="五次窗口修不回一套架构">五次窗口修不回一套架构</h2>
+<p>11 月 22 日，我把代码、运维记录、运行日志、提交包和研究材料放进同一块设计黑板，才比较清楚地看见那三天发生了什么。</p>
+<p>开始时，我以为现场最先欠的只是发布门槛：真实配额、gateway、测试和一个能部署的制品。下午杀掉五个 run 以后，欠账露出了任务所有权；第二天补上 supervisor，又撞见系统根本没有唯一 leader；等到 completed 与僵尸同时出现，我在 Agent-Cry 里写过、却没有进入赛用实现的完成与回收契约，也变成了眼前的故障。最后一天的 wrapper 问题不过是把这条链继续往下追了一层：tmux server、__serve、foreground wrapper、run.json 和 monitor 各自保存一部分真相，没有一个对象拥有完整的 attempt。</p>
+<p>所以它们不是五个随机 bug，而是一套还没有进入 durable 阶段的控制面从不同接缝漏水。底层模型能调用工具、读题、写代码、运行 PoC，也能真正拿到三十九道 accepted；上层控制壳却主要靠目录、轮询、进程名、tmux session 和操作者记忆维持一致性。</p>
+<p>我现在愿意直接用“落后”来形容这套架构。不是因为文件、shell 或 tmux 天生落后，而是它们被迫承担了本不该承担的职责：目录充当任务账本，session 充当所有权，进程名充当健康检查，模型的一句 goal completed 充当完成证明。每一个替代品在正常路径上都能工作，故障一来，它们又同时失去解释力。</p>
+<p>这也解释了为什么五次现场修补那么难。一个小时里，我可以补 gateway、改 provider、部署 supervisor、修 monitor、清僵尸、写 reaper；另一位队友也可以在线上重新打包、校验并和我一起观察。但赛场里没有第二个人替我接手操作机、组委会沟通和回滚判断，我更不可能在一套仍要继续拿分的系统下面，临时换掉任务状态、leader 选举、执行回执和验证边界。第一次补丁让它重新上线，第二次让它自动拉起，第三次又要处理自动拉起太多，后面再用 reaper 收拾没有被正确结束的进程。每次修复都是真的，每次也都只能压住架构缺口露出来的一个侧面。</p>
+<p>自动提交让这种困难又多了一层。过去我只需要问“代码有没有修”；现在还要问“这笔提交属于哪条运行路径、有没有进入增量包、有没有在目标环境验证、现场到底是不是这个版本”。Agent 原本应该替人减少机械劳动，最后却让 Git 本身变成了另一个需要人监督的 Agent：它会不停地产出动作，却没有权威的赛场目标、冻结点和发布裁决。</p>
+<p>责任链在这里并不模糊，但它也不是简单的两段。Agent-Cry 是我的研究；11 月 15 日的赛用初版由开发队友完成，任务所有权、完成契约、单主和回收路径的底层缺口在那一夜进入实现。首轮窗口结束后，我提出架构修改，并把交接清单和完整运维轨迹交过去；开发队友继续写出了 ledger、时间窗和 Advisor，却没有让新路径成为生产默认，随后开启的自动提交也没有围绕赛场发布收敛。v0.3 之后，两次增量包及后续维护只剩我和另一位队友支撑：他在线上承担打包、复核和专项工程，我独自在现场完成部署、抢修、回滚判断与组委会协调。</p>
+<p>第二窗的破坏性 cutover 最终由我决定并执行，它杀掉五个正式 run 的直接后果由我负责。16:30 以后，开发队友强烈要求我继续把无法在剩余窗口闭环的一组改造交给运维 Agent，这是我的一手记忆；JSONL 能独立确认的，是我随后在 16:36 至 16:59 连续追加了切换、并发、压缩、工具、skill、模型和状态恢复要求。上游施压解释了这套方案怎样进入现场，但不取消我按下按钮的责任；我承担按钮责任，也不意味着这是一项由我独立设计并具备发布闭包的维护计划。后来人工改状态、放宽重试和现场热补丁的风险，也属于我的运维决策。它们不该被倒算成开发队友写下的每一个 bug；反过来，初版架构错误、后续实现没有接入生产、以及自动提交与比赛目标脱节，也不该因为最后由我按下部署按钮，就被改写成我的开发责任。</p>
+<p>八小时和截止时间可以解释初版为什么仓促，却不能解释首轮证据已经回来以后，为什么 Git 仍然优先扩张而不是收口。真正让我遗憾和愤怒的正是这一段：正确边界不是赛后才知道，现场反馈也不是没有给；可另一位队友仍要在线上替开发线收拾增量，我仍要一个人在窗口里承担部署和回滚风险。五个一小时窗口，不可能把这种结构问题逐项补成另一套可靠系统。</p>
+<p>设计分析最后得到的那句话很短：</p>
+<blockquote>
+<p>能力可用，自治不可信。</p>
+</blockquote>
+<p>我愿意保留它，是因为它没有把问题推给“模型幻觉”，也没有因为 7250 分就宣布系统可靠。三十九道 accepted 说明 Agent 在条件合适时确实能做成题；“本轮 0 题”、三个主循环、五个无 Flag 的 completed 和最后那两个被人工改成 failed 的 run，又说明无人值守时的任务领取、完成判断和失败回收仍然靠人兜底。模型能力掩盖了架构落后，成绩又一度掩盖了维护代价；直到五个窗口全部走完，这两层才被迫分开。</p>
+<p>这也解释了为什么加技能不是主要修复。十五项 skills 可以提高方法召回、工具使用和题型覆盖，却不能定义状态机；黑板可以保留事实与推断，却不能自动成为任务账本；更强的模型可以减少某些解题错误，却不会凭空产生 lease、fencing 或 finally cleanup。</p>
+<p>如果一定要给这段经历写一篇“启示录”，我认为启示不在于“Agent 很危险”或“自动化不可靠”。更具体的说法是：</p>
+<blockquote>
+<p>当模型开始承担长时任务以后，最先成为瓶颈的往往不是推理能力，而是那些传统系统早已学会认真对待的东西：身份、所有权、状态迁移、取消、幂等、可观测性和发布闭包。</p>
+</blockquote>
+<p>回头看，这从来不只是一个聊天机器人，而是一套小型任务系统，只是其中一个 worker 会用自然语言规划和调用工具。一旦这样看，很多赛时怪象就不再神秘。</p>
+<h2 id="agent-cry-里我已经写过这些答案">Agent-Cry 里，我已经写过这些答案</h2>
+<p>最让我愤怒的部分，不是赛后才知道正确答案，而是这些答案在赛前就是我的 Agent-Cry 研究的一部分。</p>
+<p>我的 Agent-Cry 草案把任务输入写成 WorkOrder，把执行结果写成 ExecutionReceipt；回执不只有 completed 和 failed，还允许 timeout、cancelled 和 unknown。它要求 verifier 独立于执行者，并把确认结果绑定到目标版本和证据。它还区分“工作停止了”与“目标被证实完成了”。</p>
+<p>赛后再读到 unknown，我首先想到的不是一个状态机术语，而是 11 月 18 日 10:44 的那两个 run。wrapper 还在，worker 已经死了，run.json 仍然声称 running、starting 或 stalled。我当时把它们人工改成 failed，因为系统没有位置容纳“现在无法从内部确定”。如果有一张 ExecutionReceipt，把 attempt、产物、退出原因、token、时间和外部回执放在一起，这次改写至少不会散落在 run.json、tmux 和人的判断之间。</p>
+<p>再读到独立 verifier，想到的则是那五个 goal completed。模型结束一次工作没有问题，问题是 controller 把执行者声明直接升级成任务结论。verifier 应该拿当前题目版本、产物和平台回执再做一次判定；没有 Flag、平台拒绝或验证器不可用，都不能进入同一个 completed。cancel 与 stop 也不该是异常路径才有的补丁。no-flag、timeout、平台暂停和人工 cutover 都应该走过同一条回收边界。</p>
+<p>为什么我已经在 Agent-Cry 里写出这些契约，队友的八小时实现仍然走向了另一套架构？更难回答的是：首轮窗口把问题暴露出来、我又提出修改并交出完整轨迹以后，为什么第二天现场仍然走在旧路径上？</p>
+<p>我不能替队友解释动机，但可以把两个时间点分开。11 月 15 日的初版里，目录、JSON、subprocess、tmux、多题调度和并发车道已经进入实现；durable event log、lease、独立 verifier、取消和恢复没有进入。验证后再完成、写 Flag、不要过早退出等要求主要留在提示词里，controller 没有把它们强制成运行时不变量。</p>
+<p>首轮窗口之后，情况确实变化了。调度账本、时间窗 API、Advisor、unknown 事件和 cooldown 进入了代码；这说明我的设计建议不再只停留在文档里。但生产入口没有切过去，Advisor 有动作名却没有完整消费路径，验证范围又停在七项纯策略测试。于是研究原则进入了“仓库”，仍没有进入“赛场”。</p>
+<p>这比单纯漏写一个功能更值得警惕。一个 Agent 可以很擅长生成局部完整的模块，也可以为每个模块写出漂亮的说明；如果没有人把“被调用、被打包、被验证、被部署”设成同一条 release state machine，它就会把 implemented 当成 delivered。自动提交进一步放大了这种错觉：每个 commit 都像一次进展，实际上许多 commit 只是让分支状态发生变化。</p>
+<p>所以我现在会把开发状态至少拆成四层：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">proposed   设计被提出
+</span></span><span class="line"><span class="cl">implemented 代码对象存在
+</span></span><span class="line"><span class="cl">verified   关键路径在目标环境通过
+</span></span><span class="line"><span class="cl">deployed   冻结制品已进入现场且能回滚
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>没有从上一层走到下一层的证据，就不能因为 commit 已经落库而宣布完成。Agent 可以被允许准备 patch、开分支、运行隔离测试；它不应该仅凭自己写出的测试和文档，自动把提交推进成下一次比赛发布。</p>
+<p>下一次，我会把最关键的研究结论和发布边界一起变成交接时不可绕过的最小验收测试：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">无 Flag 的 goal complete 必须 stop 并进入可重试状态
+</span></span><span class="line"><span class="cl">同一时刻只能存在一个有效 leader
+</span></span><span class="line"><span class="cl">worker 死亡后 wrapper 必须在期限内退出
+</span></span><span class="line"><span class="cl">平台暂停与本地无任务必须给出不同 reason
+</span></span><span class="line"><span class="cl">现场控制面必须能从提交制品重新构造
+</span></span><span class="line"><span class="cl">生产入口必须实测走新调度路径
+</span></span><span class="line"><span class="cl">Agent 自动提交不得直接进入发布分支
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>设计只有在能够让错误构建失败、让错误状态无法迁移、让错误发布无法通过时，才真正进入了系统。</p>
+<h2 id="这些故障后来都有名字">这些故障后来都有名字</h2>
+<p>赛后再看公开的 Agent 工程实践，我没有找到一个可以原样搬回 11 月 15 日的万能框架。更有用的是，我可以把几段现场经历与这些公开实践逐一对照。</p>
+<p>第四次窗口里，五个会话把 goal completed 留给下一轮，却没有留下足以确认成功的证据。Anthropic 在长时 Agent harness 的实践中同样把跨上下文接续、进度文件和过早完成当成核心问题。<a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreffer ">Effective harnesses for long-running agents</a> 所谓 handoff 不是多写一份总结，而是让接手者分得清哪些事实已经验证、哪些路线已经失败、下一步为何仍然存在。</p>
+<p>第二次窗口只留下一行“本轮 0 题”，第五次窗口则让“session 存在”冒充健康。OpenAI 的 harness engineering 讨论让仓库、日志、指标和 trace 对 Agent 可读，<a href="https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/" target="_blank" rel="noopener noreffer ">OpenTelemetry 的 Agent harness 方案</a> 又进一步要求 task、attempt、model call 与 tool call 具有可校验的 telemetry 语义。<a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreffer ">OpenAI: Harness engineering</a> 对 fincry2 来说，关键从来不是再多写几行日志，而是让一次取题、一个 worker、一个 wrapper 和一条平台回执可以沿同一个 attempt ID 被重新找到。否则日志越多，只会留下更多互相无法对齐的局部真相。</p>
+<p>owner 缺失后来也可以被叫作 Agent identity 问题。NIST 的设计原则强调短期、任务绑定的身份与授权。<a href="https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems" target="_blank" rel="noopener noreffer ">Design tenets for agent identity management systems</a> 映射回第三次窗口，它问的是：哪个 leader 仍有权更新这个 run，旧 leader 恢复后为什么必须失去写权限，哪个 wrapper 又有权结束哪个 worker。lease 因而不只是一把锁，也是一份随任务开始、随任务结束的短期能力凭证。</p>
+<p>本地研究中的 Cairn 和 Muteki 给了另外两个后见坐标：前者用 Dispatcher 单写者收紧状态写入，后者用 append-only event、projection、fact lifecycle 和 target_epoch 处理事实与目标变化。它们与 fincry2 不是同任务 benchmark，不能拿来排名；它们共同提醒我的只有一件事：持久状态不是多保存几个 JSON 文件，而是让每次状态变化有唯一写入边界、可追溯事件和明确版本。</p>
+<p>这些做法都不替模型解题。它们做的是把模型的结果接住，让下一轮知道从哪里继续，让旧实例失去不再属于它的权限，让 completed 最终能够指向一条外部可核对的事实。</p>
+<h2 id="如果重来一次把-agent-cry-变成交付门槛">如果重来一次：把 Agent-Cry 变成交付门槛</h2>
+<p>我没有经历那八小时的开发过程，也不会替队友解释每个开发选择。八小时仍然不够写一套完整的 durable workflow engine，也没有必要在 CTF 前夜造一个。但我的 Agent-Cry 研究已经给出了完成、验证和取消的边界；如果重来，我会按一个很具体的先后顺序收紧交付。</p>
+<p>我不敢说每件事恰好占一小时；那一夜也不可能按计划表平整地过去。真正要改变的是队友初版的交付标准：下面这些控制面验收没有通过，就不该把它部署成无人值守 Agent。</p>
+<p>我会先让一次执行有结局。把 attempt finished、artifact found、verified、submitted 和 accepted 分开；goal complete 只结束模型回合，不直接完成任务。正常无 Flag、异常退出、超时、人工取消和平台暂停都走同一个 finally 与 stop。controller、__serve、wrapper 和 tmux session 要么一起退出，要么留下一个明确的未回收告警。没有外部证据时，状态宁可叫 unknown，也不叫 completed。</p>
+<p>一次执行有了结局，再让控制面知道谁有权行动。每次执行生成唯一 attempt ID，贯穿 run.json、进程参数、日志、outcome 和平台提交；主循环先取得带 epoch 的 leader lock，旧 leader 恢复后不能继续写。health 也不只返回 green 或 red，而要说明 platform_paused、queue_empty、worker_stalled、wrapper_orphaned 或 leader_conflict。这样“本轮 0 题”才不再同时表示三种世界。</p>
+<p>只有这两层闭合以后，我才会扩能力。先用真实配额、真实 gateway 和真实容器跑一轮 funded rehearsal，再主动 kill worker、kill 私有 tmux server、制造一次 no-flag，让错误路径至少走过一遍。随后冻结制品，现场补丁必须回写源码并重建。到这些边界能闭合以后，第二个 worker、更多 skills 和并发策略才值得加入。并发不是能力的起点，而是单任务生命周期已经闭合之后的放大器。</p>
+<p>最后，我会把 Coding Agent 也放进控制面，而不是让它站在控制面外面自动提交。它可以读 JSONL、提出候选修改、在隔离分支运行测试；每一笔候选必须说明它关闭了哪一个现场问题、触及哪条生产路径、验证了什么、还没有验证什么。只有当核心入口测试、目标环境 smoke test、增量包清单、回滚脚本和人工审批同时存在时，候选分支才能成为发布版本。否则 Git 只是在记录 Agent 的活动，不是在记录比赛系统的进展。</p>
+<p>这也会改变现场分工。v0.3 之后，不应该再由一个线上队友和一个孤身在现场的人，临时把主线变化翻译成两个巨大 overlay；开发者应当交付一个冻结、带 provenance、可复建的制品，运维者只需要判断是否部署和是否回滚。谁写代码、谁批准发布、谁在现场操作，可以是不同的人，但每一步必须留下能被下一步验证的回执。</p>
+<p>这样的系统第一天也许少做几道题，模型侧的功能看起来也没有原版丰富。但每一个 started 都更有机会得到一个明确结局，每一个 completed 都更接近平台可以验证的事实，每一次重启也不会立刻把任务所有权交还给人的记忆。</p>
+<h2 id="参赛感悟一句没有问题不是交付">参赛感悟：一句“没有问题”不是交付</h2>
+<p>写到这里，我发现，这场比赛最后留给我的不只是一套 Agent 的设计教训。文章一直在追问“一个 Agent 究竟怎样才算完成了一次工作”，这个问题也反过来落在团队协作上：一句“没有问题”不是回执，一笔 commit 不是交付，一个能启动的进程也不是一套可以被接管的系统。人当然不该被当成状态机；但只要一项工作跨过多人、跨过夜晚、跨到另一个人必须接手的现场，信任就必须有比口头确信更可靠的接口。</p>
+<p>比赛以前，我更愿意把分工理解成各自把自己的部分做好：队友说能够独立完成，我便把注意力放到其他工作上。这次以后，我会先问那些不太好听、却必须提前回答的问题：几点交付，交付的究竟是代码还是制品，谁验证过真实入口，失败以后怎样回滚，原定负责人不能到场时由谁接管。能及时说出“我做不到”“这一版没有验证”“这件事需要别人接手”，是最基本的风险管理，也是把风险交还给整个团队。把这些问题问清楚，也不是不信任队友；它只是让信任不必在最后一小时由某一个现场操作者独自兑现。</p>
+<p>五次窗口也让我放弃了对“现场救火”的浪漫化。我确实把操作机、部署、回滚判断和组委会沟通撑到了比赛结束，另一位队友也在线上把增量包和专项工程一份份送过来。但这不该被当成分工合理的证据。一个人能把系统从故障里反复拉回来，只能说明最后一道防线还在，不能说明前面的设计、交付和协作没有问题。真正可靠的团队，不应该把所有尚未说清的不确定性，最后都压到现场那个按按钮的人身上。</p>
+<p>赛场在这件事上残酷，也诚实。它不读取仓库里有多少 commit，不关心某个模块的说明写得多完整，也不会因为一个 Agent“已经很努力”就推迟计分。它只认窗口关闭以前有没有完成闭环，裁判有没有接受结果，系统出故障以后能不能恢复。平时可以被文档、分支和口头解释暂时遮住的问题，在三天里被压到了同一块屏幕上：模型能力、控制面、发布纪律和协作边界，缺掉任何一项，最后都会变成分数和现场时间。</p>
+<p>所以我不想把这次经历收束成“不要相信 Agent”，也不想把它写成“以后不要把工作交给别人”。真正需要改变的是信任的形态：模型的完成要有外部回执，代码的完成要经过目标环境，队友的交付要能够被下一位负责人接住，而现场操作必须有冻结点、回滚路径和明确的否决权。自动化可以继续增加，协作也可以继续扩大；只是从下一次开始，我不会再把一句“没有问题”当成系统已经准备好。</p>
+<p>三天以后，我们最终拿到了三十九道 Flag 题和 7250 分。这不是失败项目的墓志铭，也不是一次漂亮成功的宣传材料。它更像一个高能力原型在真实压力下留下的剖面：解题端已经能工作，控制端却还停留在“只要进程大体活着就继续向前”的阶段。</p>
+<p>我最大的遗憾和愤怒也停在这里。我们并不只是因为最后一道 Flag 题未解而少拿了分数；我还被迫把本可以用于解题的窗口、注意力和风险预算，花在修复初版留下的控制面错误、判断自动提交究竟哪些能用、把主线重新翻译成增量包，以及处理我自己的现场决策引发的次生事故上。另一位队友可以在线上打包、修补和复核，我可以把这些东西部署进去、再从故障里拉回来；我们却无法在比赛的一小时窗口里同时替开发线完成架构重写和发布收口。</p>
+<p>我无法证明换一套架构就一定会拿满 8000 分，也不能把最后一道未解题全部算在控制面头上；这场比赛不能重跑。记录能够证明的是，五次窗口里有相当一部分时间被花在部署差异、任务丢失、多主循环、僵尸进程和 wrapper 回收上。对我来说，这已经足够构成丢分的一部分原因，而不是赛后为了不甘心才找出的借口。</p>
+<p>我仍然会反复想到三个本来可以截断这条事故链的时间点。如果不能到现场这件事更早说清，我会更早重排分工，也会把 Agent-Cry 提前公开成赛用实现的验收线；如果平台接口和运行环境已经整理出来时，开发就真正开始，而不是等到 21:36 才出现第一笔赛用提交，我们至少会多出一段验证和冻结的时间；如果五次调试窗口之间的空档真正用来消化刚暴露的故障，而不是让自动提交继续扩张，下一次窗口也不必重新面对同一类控制面缺口。这些反事实不能证明我们必然夺冠，却都指向已经发生过、原本可以降低的风险。</p>
+<p>11 月 15 日那八小时，队友写出了一套能够开始工作的 Agent。首轮窗口以后，我提出了修改，队友也继续写了；这段事实我不想抹掉。</p>
+<p>可一套比赛系统最终不是按“写过多少”结算，而是按“什么真正到了现场、什么真正被验证、什么真正被裁判接受”结算。完整 JSONL 已经交过去，Git 仍然在与赛场无关的方向高速生长；两次增量包和五次现场维护，最后还是只有我和那位线上队友苦撑，而赛场里从始至终只有我一个人。这才是我对那三天最难释怀的记忆。</p>
+<p>仓库一直在动。比赛没有因此向前。
+�</p></div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-11-22</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"><span>
+                            <a class="link-to-markdown" href="/fincry2-agent-completion/index.md" target="_blank">阅读原始文档</a>
+                        </span></div>
+            <div class="post-info-share">
+                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="http://localhost:1313/fincry2-agent-completion/" data-title="仓库一直在动，比赛却没有向前：金密杯临时 Agent 的五次现场维修" data-hashtags="Agent,CTF,Engineering,Postmortem,Agentic System"><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="http://localhost:1313/fincry2-agent-completion/" data-hashtag="Agent"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Hacker News" data-sharer="hackernews" data-url="http://localhost:1313/fincry2-agent-completion/" data-title="仓库一直在动，比赛却没有向前：金密杯临时 Agent 的五次现场维修"><i class="fab fa-hacker-news fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Line" data-sharer="line" data-url="http://localhost:1313/fincry2-agent-completion/" data-title="仓库一直在动，比赛却没有向前：金密杯临时 Agent 的五次现场维修"><i data-svg-src="/lib/simple-icons/icons/line.min.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="http://localhost:1313/fincry2-agent-completion/" data-title="仓库一直在动，比赛却没有向前：金密杯临时 Agent 的五次现场维修"><i class="fab fa-weibo fa-fw" aria-hidden="true"></i></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags fa-fw" aria-hidden="true"></i>&nbsp;<a href="/tags/agent/">Agent</a>,&nbsp;<a href="/tags/ctf/">Ctf</a>,&nbsp;<a href="/tags/engineering/">Engineering</a>,&nbsp;<a href="/tags/postmortem/">Postmortem</a>,&nbsp;<a href="/tags/agentic-system/">Agentic System</a></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/agentic-cry-research-evidence/" class="prev" rel="prev" title="密码研究 Agent 凭什么宣布完成？"><i class="fas fa-angle-left fa-fw" aria-hidden="true"></i>密码研究 Agent 凭什么宣布完成？</a></div>
+</div>
+<div id="comments"><div id="giscus" class="comment"></div><noscript>
+                Please enable JavaScript to view the comments powered by <a href="https://giscus.app">Giscus</a>.
+            </noscript></div></article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.152.2">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 0.2.11"><i class="far fa-kiss-wink-heart fa-fw" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2023 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank">Halois</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up fa-fw" aria-hidden="true"></i>
+            </a><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment fa-fw" aria-hidden="true"></i>
+            </a>
+        </div><link rel="stylesheet" href="/lib/lightgallery/css/lightgallery-bundle.min.cb289e50cc9ac33906b9be77654f1340844150a9150a1b4be88cab7b044c4e95.css" integrity="sha256-yyieUMyawzkGub53ZU8TQIRBUKkVChtL6IyrewRMTpU="><script type="text/javascript" src="/lib/autocomplete/autocomplete.min.ae2da1bd62c6469ee27770ad1cddf2e8296d8a7f6d85b091463e5200c5e320af.js" integrity="sha256-ri2hvWLGRp7id3CtHN3y6Cltin9thbCRRj5SAMXjIK8="></script><script type="text/javascript" src="/lib/lunr/lunr.min.08a93c0120364b01159db3c287f39b2180bb740334472bda0675bd3f18981676.js" integrity="sha256-CKk8ASA2SwEVnbPCh/ObIYC7dAM0RyvaBnW9PxiYFnY="></script><script type="text/javascript" src="/lib/lunr/lunr.stemmer.support.min.8127f0ca4cabc7246f3620f3ef3bf9b1db02805dfe03d6d4c57bc74bc0bf6eea.js" integrity="sha256-gSfwykyrxyRvNiDz7zv5sdsCgF3+A9bUxXvHS8C/buo="></script><script type="text/javascript" src="/lib/lunr/lunr.zh.min.825fab54c26891370cbd3df4cdff5c9de31af8bb84474e6774573463d8708ae7.js" integrity="sha256-gl+rVMJokTcMvT30zf9cneMa+LuER05ndFc0Y9hwiuc="></script><script type="text/javascript" src="/lib/lazysizes/lazysizes.min.3d9120fa621da6d613c1698b7014ec6bdf4620366e8f2b7b547059f4b6f6272b.js" integrity="sha256-PZEg+mIdptYTwWmLcBTsa99GIDZujyt7VHBZ9Lb2Jys="></script><script type="text/javascript" src="/lib/lightgallery/lightgallery.min.e5bbc2bd6af379f5364d70b9056559385d8bb68526742b48db807bfb684863c7.js" integrity="sha256-5bvCvWrzefU2TXC5BWVZOF2LtoUmdCtI24B7+2hIY8c="></script><script type="text/javascript" src="/lib/lightgallery/plugins/thumbnail/lg-thumbnail.min.4c2c08058d5f9aae4340d57c7ea9ab541c03f941689335bc411d9c3c7f0d6bcd.js" integrity="sha256-TCwIBY1fmq5DQNV8fqmrVBwD+UFokzW8QR2cPH8Na80="></script><script type="text/javascript" src="/lib/lightgallery/plugins/zoom/lg-zoom.min.d746e47387fb55e63bcbc5742a62978949f74e1c5e814e75397cdee131b97cc1.js" integrity="sha256-10bkc4f7VeY7y8V0KmKXiUn3ThxegU51OXze4TG5fME="></script><script type="text/javascript" src="/lib/clipboard/clipboard.min.e17a1d816e13c0826e0ed7febfabc3277f45571234bde0bf9120829a7169edc9.js" integrity="sha256-4XodgW4TwIJuDtf+v6vDJ39FVxI0veC/kSCCmnFp7ck="></script><script type="text/javascript" src="/lib/sharer/sharer.min.cc31d902aa4f3fcc8bb8c81aa534a4e2103e9b11f65b9fbd5b7156e089889ceb.js" integrity="sha256-zDHZAqpPP8yLuMgapTSk4hA+mxH2W5+9W3FW4ImInOs="></script><script type="text/javascript">window.config={"code":{"copyTitle":"复制到剪贴板","maxShownLines":80},"comment":{"giscus":{"category":"Announcements","categoryId":"DIC_kwDOLrwAO84CekJn","darkTheme":"dark","emitMetadata":"0","inputPosition":"bottom","lang":"zh-CN","lazyLoading":false,"lightTheme":"light","mapping":"pathname","reactionsEnabled":"1","repo":"GaloisHLee/Giscus","repoId":"R_kgDOLrwAOw"}},"lightgallery":true,"search":{"highlightTag":"em","lunrIndexURL":"/index.json","lunrLanguageCode":"zh","lunrSegmentitURL":"/lib/lunr/lunr.segmentit.js","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":50,"type":"lunr"}};</script><script type="text/javascript" src="/js/theme.min.d7121d72cd85153ec9d35a888cee3eb28c2700ca763f649a538f6c772d750021.js" integrity="sha256-1xIdcs2FFT7J01qIjO4+sownAMp2P2SaU49sdy11ACE="></script></body>
+</html>

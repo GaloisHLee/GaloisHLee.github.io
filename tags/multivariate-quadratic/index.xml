@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Multivariate-Quadratic on As it was</title>
+    <link>https://galoishlee.github.io/tags/multivariate-quadratic/</link>
+    <description>Recent content in Multivariate-Quadratic on As it was</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>maocred@gmail.com (Halois)</managingEditor>
+    <webMaster>maocred@gmail.com (Halois)</webMaster>
+    <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
+    <lastBuildDate>Sat, 30 May 2026 20:37:52 +0800</lastBuildDate>
+    <atom:link href="https://galoishlee.github.io/tags/multivariate-quadratic/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AboutXL</title>
+      <link>https://galoishlee.github.io/aboutxl/</link>
+      <pubDate>Tue, 02 Dec 2025 16:33:26 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/aboutxl/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>HFE</title>
+      <link>https://galoishlee.github.io/hfe/</link>
+      <pubDate>Mon, 17 Nov 2025 18:21:51 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/hfe/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Way-To-MPKC From UOV</title>
+      <link>https://galoishlee.github.io/uov/</link>
+      <pubDate>Wed, 13 Nov 2024 19:39:56 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/uov/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

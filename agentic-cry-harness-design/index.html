@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=63662&amp;path=livereload" data-no-instant defer></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>长程研究 Agent 的设计，从一次错判开始 - As it was</title><meta name="Description" content="从 Agentic-Cry 对 Cairn 的逐轮研究出发，结合近期工程报告与论文，讨论研究 Agent 如何派发工作、恢复状态、交接证据和确认完成。"><meta property="og:title" content="长程研究 Agent 的设计，从一次错判开始">
+<meta property="og:description" content="从 Agentic-Cry 对 Cairn 的逐轮研究出发，结合近期工程报告与论文，讨论研究 Agent 如何派发工作、恢复状态、交接证据和确认完成。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="http://localhost:63662/agentic-cry-harness-design/"><meta property="og:image" content="http://localhost:63662/images/Apple-Devices-Preview.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="长程研究 Agent 的设计，从一次错判开始">
+<meta name="twitter:description" content="从 Agentic-Cry 对 Cairn 的逐轮研究出发，结合近期工程报告与论文，讨论研究 Agent 如何派发工作、恢复状态、交接证据和确认完成。"><meta name="twitter:image" content="http://localhost:63662/images/Apple-Devices-Preview.png"><meta name="application-name" content="As it was">
+<meta name="apple-mobile-web-app-title" content="As it was"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://localhost:63662/agentic-cry-harness-design/" /><link rel="prev" href="http://localhost:63662/bleichenbacher-padding-oracle-lattice/" /><link rel="next" href="http://localhost:63662/agentic-cry-research-evidence/" /><link rel="stylesheet" href="/css/style.min.41aa629226b667e93718b67226da5f6cde75dfe4d6d01bbba9ef78fc936596fa.css" integrity="sha256-Qapikia2Z+k3GLZyJtpfbN513+TW0Bu7qe94/JNllvo="><link rel="preload" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0=" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0="></noscript><link rel="preload" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8=" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8="></noscript><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "长程研究 Agent 的设计，从一次错判开始",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "http:\/\/localhost:63662\/agentic-cry-harness-design\/"
+        },"image": [{
+                            "@type": "ImageObject",
+                            "url": "http:\/\/localhost:63662\/images\/Apple-Devices-Preview.png",
+                            "width":  3200 ,
+                            "height":  2048 
+                        }],"genre": "posts","keywords": "Agent, Cairn, Harness Engineering, 可复现性","wordcount":  5180 ,
+        "url": "http:\/\/localhost:63662\/agentic-cry-harness-design\/","datePublished": "2026-11-06T00:00:00+08:00","dateModified": "2026-11-22T00:00:00+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
+            "@type": "Organization",
+            "name": "Halois","logo": "https:\/\/s2.loli.net\/2024\/03\/15\/3hzW1UX5dHkIKuL.png"},"author": {
+                "@type": "Person",
+                "name": "H4Lois"
+            },"description": "从 Agentic-Cry 对 Cairn 的逐轮研究出发，结合近期工程报告与论文，讨论研究 Agent 如何派发工作、恢复状态、交接证据和确认完成。"
+    }
+    </script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script type="text/javascript">(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="As it was"><span class="header-title-pre"><i class='fas fa-bacon' aria-hidden='true'></i></span>Think thickly</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/posts/"> 所有文章 </a><a class="menu-item" href="/tags/"> 标签 </a><a class="menu-item" href="/categories/"> 分类 </a><a class="menu-item" href="/categories/documentation/"> 文档 </a><a class="menu-item" href="/about/"> 关于 </a><a class="menu-item" href="/friends/" title="Freinds"> 友链 </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-desktop">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
+                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
+                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-desktop">
+                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </span><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                    <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+                </a><a href="javascript:void(0);" class="menu-item language" title="选择语言">
+                    <i class="fa fa-globe" aria-hidden="true"></i>                      
+                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;"><option value="/agentic-cry-harness-design/" selected>简体中文</option></select>
+                </a></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="As it was"><span class="header-title-pre"><i class='fas fa-bacon' aria-hidden='true'></i></span>Think thickly</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <div class="search mobile" id="search-mobile">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-mobile">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
+                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
+                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-mobile">
+                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
+                        取消
+                    </a>
+                </div><a class="menu-item" href="/posts/" title="">所有文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/categories/documentation/" title="">文档</a><a class="menu-item" href="/about/" title="">关于</a><a class="menu-item" href="/friends/" title="Freinds">友链</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+            </a><a href="javascript:void(0);" class="menu-item" title="选择语言">
+                    <i class="fa fa-globe fa-fw" aria-hidden="true"></i>
+                    <select class="language-select" onchange="location = this.value;"><option value="/agentic-cry-harness-design/" selected>简体中文</option></select>
+                </a></div>
+    </div>
+</header><div class="search-dropdown desktop">
+        <div id="search-dropdown-desktop"></div>
+    </div>
+    <div class="search-dropdown mobile">
+        <div id="search-dropdown-mobile"></div>
+    </div><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">长程研究 Agent 的设计，从一次错判开始</h1><h2 class="single-subtitle">Agentic-Cry 的运行时、证据与验收设计</h2><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>H4Lois</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>人工智能</a>&nbsp;<a href="/categories/%E5%B7%A5%E7%A8%8B%E7%AC%94%E8%AE%B0/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>工程笔记</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2026-11-06">2026-11-06</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 5180 字&nbsp;
+                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 11 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static"  data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#排在第一和领到工作">排在第一和领到工作</a></li>
+    <li><a href="#换一轮模型工作怎么接过来">换一轮模型，工作怎么接过来</a></li>
+    <li><a href="#哪条证据有权把任务关掉">哪条证据有权把任务关掉</a></li>
+    <li><a href="#什么时候该拒判">什么时候该拒判</a></li>
+    <li><a href="#怎样知道这层编排值得保留">怎样知道这层编排值得保留</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p>三个研究项目都排到过队首，实际领到工作的是其中两个。Agentic-Cry 对开源协作框架 Cairn 的第 4 轮报告已经同时记下这两列，却用队首记录得出了公平的结论。下一轮重放派发过程，才找到了第三个项目一直在等的原因。<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<p>研究 Agent 每天都会遇到这个错误的变体。进程重新上线，工作有没有接着做？模型保存了一份摘要，接手的人能不能找到原始结果？会话说任务完成，验收器依据哪条证据让它结束？这些问题各有一个能够回答它的系统组件。设计的难点在于让那些组件看到正确的量，还要在看不见时允许它们给出一个明确的答复。</p>
+<h2 id="排在第一和领到工作">排在第一和领到工作</h2>
+<p>第 5 轮在 Cairn 0.2.1 的锁定代码版本上重放调度分支。三个项目持续有任务可派发，项目并发上限为两个。实验给任务有限运行时间，释放的执行槽可以再次竞争。四百个调度节拍里共发生 268 次派发，接到任务的始终是先被纳入运行集合的两个项目。<sup id="fnref1:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<p>优先级首先发生在准入阶段。调度器优先尝试曾经获派的活跃项目。一旦其中的项目能继续领到新工作，循环就会回来再次尝试现有项目。空闲项目即使排到了轮转的前面，也需要调度器实际走到准入它的分支。已有项目暂时没有工作、或者离开活跃集合，等待者才有新的入口。这个结论依赖那一版代码和持续有工作的负载，不能从轮转顺序直接推到每种部署的等待时间。<sup id="fnref2:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<p>如果设计自己的运行时，我会要求它区分<strong>等待、领取、执行、结果待验收</strong>。某个项目第一次获得执行权的时刻，从领取事件记。任务由谁接走、当时对应哪个尝试、外部操作有没有发生，从执行回执查。要测项目有没有饿死，就显示每个项目的首次领取时间，以及观察窗口结束时仍在等的项目。窗口结束时还有人在等，这个时刻只能作为它已经等了多久的下界。</p>
+<p>这一区分也决定怎样处理重启。运行时可以根据持久记录恢复账面状态，同时向执行环境核对租约、回执和产物。举一个设计例：实验已经算完，进程在提交回执前崩溃。新执行者先按任务和尝试查找原回执。能确认产物属于相同输入时，可以继续验收。若一个有副作用的动作无法确认是否已发生，就留在待对账状态，直到查清或交由人工处理。若用租约换人，最终写入还得检查租约版本，避免迟到的旧执行者覆盖新的状态。租约给出写入权的边界，跨系统副作用能否安全重试还取决于对方是否支持幂等或查询。</p>
+<p>内部研究对 Cairn 的双重评价在这里很有用。第 91 轮看重 Dispatcher 集中写入共享协议状态，以及 Fact、Intent 和图快照提供的协作坐标。同时，它把领域分析能力列为选型里的独立要求。编排内核可以负责派发、预算、状态变更和恢复，求解策略可以由模型与工具迭代，论文复现或某项领域判断仍需要自己的验证接口。以任务和回执为边界，模块可以先同进程运行。什么时候拆服务，取决于隔离、故障和部署需求。<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
+<p>Anthropic 在 2026 年 4 月公布的 Managed Agents 工程报告也把持久会话、负责模型调用的 harness 和执行工具的 sandbox 分开。边界相似，着眼点各有侧重。它报告了容器部署与会话恢复解耦的工程价值。对研究 Agent 来说，下一步是把任务所有权和领域验收结果也留在可恢复的状态里。这样换模型、换执行环境或只重启其中一个组件，任务仍有同一套账可查。<a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreffer ">Anthropic，Scaling Managed Agents，2026-04-08</a></p>
+<h2 id="换一轮模型工作怎么接过来">换一轮模型，工作怎么接过来</h2>
+<p>第 27 轮用 Cairn 的提示词装配做了一次小检查。一边从调用处抽出实际供应的替换项，另一边从模板抽出实际消费的占位符。默认的探索模板读取项目图、工作标识和描述；对应的测试替身只读取工作标识。即使替身的调用跑完，这次执行对图和描述有没有真正进入消费者也没有测量能力。第 18 轮给出一个更一般的约束：替身的保真度要逐个接口、逐条行为说明。用替身验证调度的试验仍可成立，依赖真实消费者的端到端结论要另外做。<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup></p>
+<p>对跨会话交接也可以问同样的问题。交接摘要写了「复现完成，见日志」，接手方到底会读哪个工件？如果一次新尝试覆盖了目录里的日志，「见日志」的指向已经变了。一个可续接的工作单至少应交代任务和尝试的标识、待核对的主张、输入或工件的版本，以及接下来需要哪个检查。索引还要让执行者按引用回到当时的工件和事件。只有拿到这样的输入，交接测试才可能独立做出判断：用一个新会话，从保存的任务状态恢复，同时撤掉旧会话上下文，检查它是否接到正确的下一项任务。</p>
+<p>上下文压缩解决的是另一层的成本。Anthropic 的持久会话允许 harness 按位置切回原始事件，进入下一轮模型的上下文可以再组织。Microsoft Research 在 2026 年 11 月发布页上介绍的 CompactionBench 针对持续演进的编程会话做测量，提出在后台生成细粒度、有索引的摘要，以减轻前台等待并保留前缀缓存复用。它们可以在一个系统里同时成立：原始记录与工件决定能查回什么，压缩机制决定哪些信息便宜地进入下一次推理。微软的实验在编程会话中检验质量和成本。迁移到密码学论文复现时，仍要单测压缩后能否准确取回采样参数、反例和未决的适用条件。<a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreffer ">Anthropic，Scaling Managed Agents，2026-04-08</a> · <a href="https://www.microsoft.com/en-us/research/publication/benchmarking-long-horizon-agent-context-compaction-with-compactionbench/" target="_blank" rel="noopener noreffer ">Microsoft Research，CompactionBench，2026-11</a></p>
+<p>还有一个取舍是要不要每次都开一个全新的上下文。Anthropic 先在其长程应用开发实验中用重置和结构化交接缓解模型提前收工，随后在另一模型上报告发现先前针对该行为的重置开销已经失去价值。适合长期保留的是交接接口和原件回读能力。是否重置、何时压缩、检索哪段上下文，可以随模型和任务重新测量。<a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreffer ">Anthropic，Harness design for long-running application development，2026-03-24</a> · <a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener noreffer ">Anthropic，Scaling Managed Agents，2026-04-08</a></p>
+<h2 id="哪条证据有权把任务关掉">哪条证据有权把任务关掉</h2>
+<p>Cairn 在初始化时就有一个目标节点。研究第 3 轮发现，完成项目的读端检查指向目标节点的完成 Intent 是否恰有一条，协议也明确拒绝把目标自身用作来源。这条结束边让消费者有确定的读取位置。与此同时，边的合法性只约束协议形状。它引用的事实是否足以支持研究结论，取决于领域验收。将这两个责任分开后，模型可以提议结束、执行者可以提交候选工件，终态由能够消费独立验收回执的控制面提交。<sup id="fnref1:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
+<p>以一个刻意缩小的复现任务为例。执行者交来一个差值多项式 \(P(x)=x^{17}-x\)，以及它在 \(\mathbb F_{17}\) 上取遍 17 个输入的求值记录。输入为零时结果为零。其余输入满足 \(x^{16}=1\)，于是 \(x^{17}=x\)，差值仍为零。若任务约定检验的是这 17 个输入上的<strong>函数值一致</strong>，独立验收器可以按固定输入重算这 17 项。另一项主张是<strong>形式多项式恒等于零</strong>。这个主张要核对 \(\mathbb F_{17}[x]\) 中的系数。\(x^{17}\) 项的系数是 1，\(x\) 项的系数是 \(-1\equiv 16\pmod{17}\)，足以驳回这一主张。</p>
+<p>把这 17 行日志重跑一遍，能检查读数是否重复出现。要判定第二项主张，观测必须换成系数。在实际复现中，对应的区别可能是「成功重现论文表 2 在指定种子的读数」「误差在预先约定的容差内」「推导对声明的参数范围成立」。它们需要各自的检查。验收回执要写出究竟验了哪一句、用的输入范围、依据是什么。这样部分通过可以被继续使用，也能追查通过标记有没有被扩大解释。</p>
+<p>公开工作给出了两种组织验证的手法。Anthropic 的长程应用开发实验让规划、生成和评估分别承担职责，用预先明确的标准约束评估，主要服务于应用效果和可检查行为。2026 年 10 月公开的 VeriHarness 则用相同基础模型处理多个候选：一类检查针对互相冲突的主张查环境证据，另一类挑战候选共同接受的主张，寻找错误和遗漏。在其候选选择对照里，各方法拿到相同的十个候选，验证阶段的开销另行报告。对这里的研究任务，我会用多个候选查漏与寻找替代解释，把可重算的主张交给独立程序或外部工件核验。多候选复核的增量收益再跟同预算的简单重试比较。<a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreffer ">Anthropic，Harness design for long-running application development，2026-03-24</a> · <a href="https://arxiv.org/html/2610.00972v1" target="_blank" rel="noopener noreffer ">VeriHarness，arXiv v1，2026-10-01，§3、附录 D、K</a></p>
+<h2 id="什么时候该拒判">什么时候该拒判</h2>
+<p>到了第 61 轮，研究对象的一部分已经变成自己的测量仪器。那一轮试图把静态依赖图和运行期采集的差异拆开，其中一套判据把三个观测严重不足的包放行。第 62 轮改判为拒判，第 63 轮又发现不能把观测不足简化成「没录到一条边」。以没有提供冻结清单的那次测量为例，pydantic 的 105 个模块都发生导入失败，仪器仍记录到 5 条运行期真实边，算上合成边共 174 条。一次导入可以在失败前产生部分观测。检查需要问的是，为了判断所声明的性质，这些观测覆盖了什么。<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup></p>
+<p>环境清单也要真的有人用。第 64 轮逐格扰动冻结清单里的八个环境字段。旧仪器读出并打印它们，其他行为没有变化。新仪器在 Python 与标准库指纹的两格发生变化时硬性拦截，另外六格会告警。第 65 轮接着审查给仪器写的探针：有一条断言希望两次拒判的理由和返回码同时变化。理由确实变了，返回码都是 2，探针因此误报。测试应该分别断言状态与理由，再用一个故意破坏输入前提的负对照检查门禁会不会响。<sup id="fnref1:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup></p>
+<p>研究任务的完成判定可以据此做成三个结果：</p>
+<ul>
+<li><strong>通过</strong>。在任务契约给出的输入范围和容差内，必要条件可核对，检查支持这一项主张。完成回执记录检查和工件。</li>
+<li><strong>不通过</strong>。有可复核的反例，或者一次满足前提的测量落在容差外。回执保留反例，执行者据此修订或交回。</li>
+<li><strong>证据不足</strong>。环境不满足前提，关键调用没有产生所需观测，或可用材料不足以判断。回执写明缺失项，调度器可以在预算内补证，或者把未决问题交还研究者。</li>
+</ul>
+<p>第三种结果对排程也重要。把它算成失败，会让调度器重试一个其实只缺输入的过程。把它算成通过，下一项工作就会把未经验证的结论当成前提。设计上应让作出判定的一方交出理由，由能补证或终止的那一方读取。如果必要观测和回执只出现在日志里，至少还要有一次故障演练来确认谁会读取、读取后状态怎样变化。</p>
+<h2 id="怎样知道这层编排值得保留">怎样知道这层编排值得保留</h2>
+<p>第 5 轮把「看上去公平」改成了「数实际派发」。Agent 评测也需要挑对那一列。METR 在 2026 年 11 月 20 日的报告中发现，在他们的数据集里，研究者估计更难制成训练环境的任务，即使控制了人类完成时间，模型的表现仍然偏弱。在实证反馈不足的任务上，报告也观察到模型判断落后于专家的案例。把这些观察带回论文复现，除了容易即时判分的输入，还应测缺材料、依赖不兼容、数据确实反驳主张的任务，观察系统怎样处理这三种情况。<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener noreffer ">METR，2026-11-20 能力评测报告，§2、§3.B</a></p>
+<p>第一轮对照可以用同一个模型、相同工具和任务，在同样的费用和时间上限下比两套流程。基线用单个执行者及常规失败重试。另一组增加持久状态、可恢复的交接与独立验收，将这些操作和复核调用也计入预算。两组使用统一的外部判分，对每项任务都记录总预算、实际消耗和输出工件。在相同的预定位置注入同一种可恢复故障，例如计算结束后、回执写入前的退出。若整套方案有收益，再一次只移除一个设计变量，查清收益来自恢复、验收，还是不同的重试消费。</p>
+<p>报告至少要给出两个分母。以全部任务为分母，记经外部裁决的有效完成率和 Agent 给出的证据不足率。以 Agent 宣布完成的任务为分母，分别记录被外部验收驳回的比例和因证据不足无法确认的比例，同时列出宣布完成的总数。再记录故障注入后有多少任务接续了原工作或安全进入下一次尝试、重复了几次实验，以及补证与验收消耗了多少预算。若只降低错误确认而把难任务全部送去拒判，有效完成率会把代价显示出来。这套对照是根据内部研究提出的设计，实际收益还有待测量。</p>
+<p>对研究 Agent，交付对象可以是一组能独立验算的主张，或一份标明哪些前提仍缺证据的报告。模型更换后可以重新选工作策略。让下一位研究者接得上，是运行时、交接与验收这几层共同要兑现的承诺。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>Agentic-Cry 研究档案，第 04 轮《轮转公平性的运行期实证》§1.2 及卷首更正，第 05 轮《准入垄断》§1.1–1.4。Cairn 的研究版本为 0.2.1，见 00 号《元信息与研究方法》§1。<a href="https://github.com/oritera/Cairn/commit/8e7e0ea67552383851dfcabfba0c4e9c8d007878" target="_blank" rel="noopener noreffer ">对应的 Cairn 上游提交</a>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref2:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Agentic-Cry 研究档案，第 03 轮《完成语义、快照泄漏定级与调度公平性》§1，第 90 号《理论》§1，第 91 号《研究成果总览》§2.1、§2.3。领域验证和可替换策略的模块分工来自设计讨论，文中据此展开一套候选方案。&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>Agentic-Cry 研究档案，第 18 轮《保真度不是一个标量》§1.1–1.2，第 27 轮《散文与协议》§2.1–2.2。&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:4">
+<p>Agentic-Cry 研究档案，第 61 轮 §1–2、第 62 轮表 1、第 63 轮 §0、第 64 轮 §2 和表 6、第 65 轮 §2。研究原件见百度网盘目录 /workdir/cryptography/Agentic-Cry/research。网盘原件核查与公开资料检索截至 2026-11-22。&#160;<a href="#fnref:4" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:4" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div></div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-11-22</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"><span>
+                            <a class="link-to-markdown" href="/agentic-cry-harness-design/index.md" target="_blank">阅读原始文档</a>
+                        </span></div>
+            <div class="post-info-share">
+                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="http://localhost:63662/agentic-cry-harness-design/" data-title="长程研究 Agent 的设计，从一次错判开始" data-hashtags="Agent,Cairn,Harness Engineering,可复现性"><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="http://localhost:63662/agentic-cry-harness-design/" data-hashtag="Agent"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Hacker News" data-sharer="hackernews" data-url="http://localhost:63662/agentic-cry-harness-design/" data-title="长程研究 Agent 的设计，从一次错判开始"><i class="fab fa-hacker-news fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Line" data-sharer="line" data-url="http://localhost:63662/agentic-cry-harness-design/" data-title="长程研究 Agent 的设计，从一次错判开始"><i data-svg-src="/lib/simple-icons/icons/line.min.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="http://localhost:63662/agentic-cry-harness-design/" data-title="长程研究 Agent 的设计，从一次错判开始"><i class="fab fa-weibo fa-fw" aria-hidden="true"></i></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags fa-fw" aria-hidden="true"></i>&nbsp;<a href="/tags/agent/">Agent</a>,&nbsp;<a href="/tags/cairn/">Cairn</a>,&nbsp;<a href="/tags/harness-engineering/">Harness Engineering</a>,&nbsp;<a href="/tags/%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7/">可复现性</a></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/bleichenbacher-padding-oracle-lattice/" class="prev" rel="prev" title="Bleichenbacher 攻击的格视角：从 Padding Oracle 到有界模方程"><i class="fas fa-angle-left fa-fw" aria-hidden="true"></i>Bleichenbacher 攻击的格视角：从 Padding Oracle 到有界模方程</a>
+            <a href="/agentic-cry-research-evidence/" class="next" rel="next" title="密码研究 Agent 凭什么宣布完成？">密码研究 Agent 凭什么宣布完成？<i class="fas fa-angle-right fa-fw" aria-hidden="true"></i></a></div>
+</div>
+<div id="comments"><div id="giscus" class="comment"></div><noscript>
+                Please enable JavaScript to view the comments powered by <a href="https://giscus.app">Giscus</a>.
+            </noscript></div></article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.152.2">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 0.2.11"><i class="far fa-kiss-wink-heart fa-fw" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2023 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank">Halois</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up fa-fw" aria-hidden="true"></i>
+            </a><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment fa-fw" aria-hidden="true"></i>
+            </a>
+        </div><link rel="stylesheet" href="/lib/lightgallery/css/lightgallery-bundle.min.cb289e50cc9ac33906b9be77654f1340844150a9150a1b4be88cab7b044c4e95.css" integrity="sha256-yyieUMyawzkGub53ZU8TQIRBUKkVChtL6IyrewRMTpU="><link rel="stylesheet" href="/lib/katex/katex.min.76e39bd605d45b2d1944123c66608b0c8bb9baeb70720b212571531c7cf9bc2a.css" integrity="sha256-duOb1gXUWy0ZRBI8ZmCLDIu5uutwcgshJXFTHHz5vCo="><script type="text/javascript" src="/lib/autocomplete/autocomplete.min.ae2da1bd62c6469ee27770ad1cddf2e8296d8a7f6d85b091463e5200c5e320af.js" integrity="sha256-ri2hvWLGRp7id3CtHN3y6Cltin9thbCRRj5SAMXjIK8="></script><script type="text/javascript" src="/lib/lunr/lunr.min.08a93c0120364b01159db3c287f39b2180bb740334472bda0675bd3f18981676.js" integrity="sha256-CKk8ASA2SwEVnbPCh/ObIYC7dAM0RyvaBnW9PxiYFnY="></script><script type="text/javascript" src="/lib/lunr/lunr.stemmer.support.min.8127f0ca4cabc7246f3620f3ef3bf9b1db02805dfe03d6d4c57bc74bc0bf6eea.js" integrity="sha256-gSfwykyrxyRvNiDz7zv5sdsCgF3+A9bUxXvHS8C/buo="></script><script type="text/javascript" src="/lib/lunr/lunr.zh.min.825fab54c26891370cbd3df4cdff5c9de31af8bb84474e6774573463d8708ae7.js" integrity="sha256-gl+rVMJokTcMvT30zf9cneMa+LuER05ndFc0Y9hwiuc="></script><script type="text/javascript" src="/lib/lazysizes/lazysizes.min.3d9120fa621da6d613c1698b7014ec6bdf4620366e8f2b7b547059f4b6f6272b.js" integrity="sha256-PZEg+mIdptYTwWmLcBTsa99GIDZujyt7VHBZ9Lb2Jys="></script><script type="text/javascript" src="/lib/lightgallery/lightgallery.min.e5bbc2bd6af379f5364d70b9056559385d8bb68526742b48db807bfb684863c7.js" integrity="sha256-5bvCvWrzefU2TXC5BWVZOF2LtoUmdCtI24B7+2hIY8c="></script><script type="text/javascript" src="/lib/lightgallery/plugins/thumbnail/lg-thumbnail.min.4c2c08058d5f9aae4340d57c7ea9ab541c03f941689335bc411d9c3c7f0d6bcd.js" integrity="sha256-TCwIBY1fmq5DQNV8fqmrVBwD+UFokzW8QR2cPH8Na80="></script><script type="text/javascript" src="/lib/lightgallery/plugins/zoom/lg-zoom.min.d746e47387fb55e63bcbc5742a62978949f74e1c5e814e75397cdee131b97cc1.js" integrity="sha256-10bkc4f7VeY7y8V0KmKXiUn3ThxegU51OXze4TG5fME="></script><script type="text/javascript" src="/lib/clipboard/clipboard.min.e17a1d816e13c0826e0ed7febfabc3277f45571234bde0bf9120829a7169edc9.js" integrity="sha256-4XodgW4TwIJuDtf+v6vDJ39FVxI0veC/kSCCmnFp7ck="></script><script type="text/javascript" src="/lib/sharer/sharer.min.cc31d902aa4f3fcc8bb8c81aa534a4e2103e9b11f65b9fbd5b7156e089889ceb.js" integrity="sha256-zDHZAqpPP8yLuMgapTSk4hA+mxH2W5+9W3FW4ImInOs="></script><script type="text/javascript" src="/lib/katex/katex.min.eb18207487161674e717087c317db14ac1a62dadaecccb802499ce173bfeb739.js" integrity="sha256-6xggdIcWFnTnFwh8MX2xSsGmLa2uzMuAJJnOFzv+tzk="></script><script type="text/javascript" src="/lib/katex/contrib/auto-render.min.cb7f4ca60ed5dc3e258415f8c7a3b46d4a93578a52adf83011f18a7f190e7602.js" integrity="sha256-y39Mpg7V3D4lhBX4x6O0bUqTV4pSrfgwEfGKfxkOdgI="></script><script type="text/javascript" src="/lib/katex/contrib/copy-tex.min.52ce78fab4860d24ef22128a52ce24ca01368a9034457a565a1d3fccbab0ddbb.js" integrity="sha256-Us54+rSGDSTvIhKKUs4kygE2ipA0RXpWWh0/zLqw3bs="></script><script type="text/javascript" src="/lib/katex/contrib/mhchem.min.5c0a121a8b490afc85860a522347aeb34fb508c6b23044e5d29f6b2194227b51.js" integrity="sha256-XAoSGotJCvyFhgpSI0eus0+1CMayMETl0p9rIZQie1E="></script><script type="text/javascript">window.config={"code":{"copyTitle":"复制到剪贴板","maxShownLines":50},"comment":{"giscus":{"category":"Announcements","categoryId":"DIC_kwDOLrwAO84CekJn","darkTheme":"dark","emitMetadata":"0","inputPosition":"bottom","lang":"zh-CN","lazyLoading":false,"lightTheme":"light","mapping":"pathname","reactionsEnabled":"1","repo":"GaloisHLee/Giscus","repoId":"R_kgDOLrwAOw"}},"lightgallery":true,"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":true,"left":"$$","right":"$$"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"},{"display":false,"left":"$","right":"$"}],"strict":false},"search":{"highlightTag":"em","lunrIndexURL":"/index.json","lunrLanguageCode":"zh","lunrSegmentitURL":"/lib/lunr/lunr.segmentit.js","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":50,"type":"lunr"}};</script><script type="text/javascript" src="/js/theme.min.d7121d72cd85153ec9d35a888cee3eb28c2700ca763f649a538f6c772d750021.js" integrity="sha256-1xIdcs2FFT7J01qIjO4+sownAMp2P2SaU49sdy11ACE="></script></body>
+</html>

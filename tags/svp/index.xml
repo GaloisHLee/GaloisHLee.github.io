@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SVP on As it was</title>
+    <link>https://galoishlee.github.io/tags/svp/</link>
+    <description>Recent content in SVP on As it was</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>maocred@gmail.com (Halois)</managingEditor>
+    <webMaster>maocred@gmail.com (Halois)</webMaster>
+    <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
+    <lastBuildDate>Fri, 22 Aug 2025 10:35:05 +0800</lastBuildDate>
+    <atom:link href="https://galoishlee.github.io/tags/svp/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Lattice Part 2</title>
+      <link>https://galoishlee.github.io/lattice-part-2/</link>
+      <pubDate>Wed, 14 Jun 2023 16:10:25 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/lattice-part-2/</guid>
+      <description>&lt;p&gt;&lt;strong&gt;Describe an approximation algorithm to the Closest Vector Prolem.&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;While LLL for SVP.&lt;/strong&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Lattice Part 1</title>
+      <link>https://galoishlee.github.io/lattice-part-1/</link>
+      <pubDate>Fri, 26 May 2023 00:02:20 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/lattice-part-1/</guid>
+      <description>&lt;p&gt;&lt;img&#xA;        class=&#34;lazyload&#34;&#xA;        src=&#34;https://galoishlee.github.io/svg/loading.min.svg&#34;&#xA;        data-src=&#34;https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png&#34;&#xA;        data-srcset=&#34;https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png, https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png 1.5x, https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png 2x&#34;&#xA;        data-sizes=&#34;auto&#34;&#xA;        alt=&#34;https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png&#34;&#xA;        title=&#34;image-20240613204948885&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Regev讲义学习笔记&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Lattice Part 0</title>
+      <link>https://galoishlee.github.io/lattice-part-0/</link>
+      <pubDate>Tue, 04 Apr 2023 23:27:41 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/lattice-part-0/</guid>
+      <description>&lt;h1 id=&#34;1lattice格-基础&#34;&gt;1.Lattice(格) 基础&lt;/h1&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;基于数学与计算机，现代密码学诞生。&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+    </item>
+  </channel>
+</rss>

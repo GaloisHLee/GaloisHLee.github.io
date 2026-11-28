@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Planning on As it was</title>
+    <link>https://galoishlee.github.io/tags/planning/</link>
+    <description>Recent content in Planning on As it was</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>maocred@gmail.com (Halois)</managingEditor>
+    <webMaster>maocred@gmail.com (Halois)</webMaster>
+    <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
+    <lastBuildDate>Sat, 10 Oct 2026 11:07:21 +0800</lastBuildDate>
+    <atom:link href="https://galoishlee.github.io/tags/planning/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>午夜谈 Agent，科研里该把什么交给它？</title>
+      <link>https://galoishlee.github.io/midnight-agent-usage/</link>
+      <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://galoishlee.github.io/midnight-agent-usage/</guid>
+      <description>&lt;p&gt;有天午夜，有人问我怎么用 Agent。我想到的是科研里一个更难回答的问题。一段推导写得通，一个候选根能回代，或者评测分数涨了，这些结果让我们对原来的命题多知道了什么？我会因此改掉哪一步？&lt;/p&gt;&#xA;&lt;p&gt;我想用两个假设案例来回答。一个是审查一份关于受控 RSA 小根实例的报告，判断它是否值得跟进。另一个是设计一场评测，看 Agent 的得分变化能否归因于反思记忆。这里讨论的是研究设计与证据标准，两项案例都没有实际运行。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
