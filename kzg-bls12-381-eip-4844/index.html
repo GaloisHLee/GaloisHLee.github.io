@@ -7,10 +7,10 @@
         <title>KZG、BLS12-381 与 EIP-4844 Blob 工作流 - As it was</title><meta name="Description" content="逐步连接 EIP-4844 blob、evaluation-form polynomial、KZG commitment、versioned hash、sidecar proof 与 0x0a 验证接口。"><meta property="og:title" content="KZG、BLS12-381 与 EIP-4844 Blob 工作流">
 <meta property="og:description" content="逐步连接 EIP-4844 blob、evaluation-form polynomial、KZG commitment、versioned hash、sidecar proof 与 0x0a 验证接口。">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://galoishlee.github.io/kzg-bls12-381-eip-4844/"><meta property="og:image" content="https://galoishlee.github.io/images/Apple-Devices-Preview.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://galoishlee.github.io/kzg-bls12-381-eip-4844/"><meta property="og:image" content="https://galoishlee.github.io/images/covers/kzg-bls12-381-eip-4844.webp"><meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KZG、BLS12-381 与 EIP-4844 Blob 工作流">
-<meta name="twitter:description" content="逐步连接 EIP-4844 blob、evaluation-form polynomial、KZG commitment、versioned hash、sidecar proof 与 0x0a 验证接口。"><meta name="twitter:image" content="https://galoishlee.github.io/images/Apple-Devices-Preview.png"><meta name="application-name" content="As it was">
-<meta name="apple-mobile-web-app-title" content="As it was"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://galoishlee.github.io/kzg-bls12-381-eip-4844/" /><link rel="prev" href="https://galoishlee.github.io/ethereum-bn254-bls12-381-evolution/" /><link rel="next" href="https://galoishlee.github.io/hash-to-curve/" /><link rel="stylesheet" href="/css/style.min.41aa629226b667e93718b67226da5f6cde75dfe4d6d01bbba9ef78fc936596fa.css" integrity="sha256-Qapikia2Z+k3GLZyJtpfbN513+TW0Bu7qe94/JNllvo="><link rel="preload" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0=" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<meta name="twitter:description" content="逐步连接 EIP-4844 blob、evaluation-form polynomial、KZG commitment、versioned hash、sidecar proof 与 0x0a 验证接口。"><meta name="twitter:image" content="https://galoishlee.github.io/images/covers/kzg-bls12-381-eip-4844.webp"><meta name="application-name" content="As it was">
+<meta name="apple-mobile-web-app-title" content="As it was"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://galoishlee.github.io/kzg-bls12-381-eip-4844/" /><link rel="prev" href="https://galoishlee.github.io/ethereum-bn254-bls12-381-evolution/" /><link rel="next" href="https://galoishlee.github.io/hash-to-curve/" /><link rel="stylesheet" href="/css/style.min.aa43cb8ce8c8d1ffa9ddeb56e2e56f5993466a64b433f793d8b610f18d85079b.css" integrity="sha256-qkPLjOjI0f+p3etW4uVvWZNGamS0M/eT2LYQ8Y2FB5s="><link rel="preload" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0=" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0="></noscript><link rel="preload" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8=" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8="></noscript><script type="application/ld+json">
     {
@@ -27,7 +27,7 @@
                             "width":  3200 ,
                             "height":  2048 
                         }],"genre": "posts","keywords": "cryptography, kzg, bls12-381, ethereum, eip-4844, pairing, blob, polynomial-commitment","wordcount":  2152 ,
-        "url": "https:\/\/galoishlee.github.io\/kzg-bls12-381-eip-4844\/","datePublished": "2025-12-16T08:00:00+08:00","dateModified": "2026-05-30T20:37:52+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
+        "url": "https:\/\/galoishlee.github.io\/kzg-bls12-381-eip-4844\/","datePublished": "2025-12-16T08:00:00+08:00","dateModified": "2026-11-28T20:02:02+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
             "@type": "Organization",
             "name": "Halois","logo": "https:\/\/s2.loli.net\/2024\/03\/15\/3hzW1UX5dHkIKuL.png"},"author": {
                 "@type": "Person",
@@ -43,7 +43,7 @@
             <a href="/" title="As it was"><span class="header-title-pre"><i class='fas fa-bacon' aria-hidden='true'></i></span>Think thickly</a>
         </div>
         <div class="menu">
-            <div class="menu-inner"><a class="menu-item" href="/posts/"> 所有文章 </a><a class="menu-item" href="/tags/"> 标签 </a><a class="menu-item" href="/categories/"> 分类 </a><a class="menu-item" href="/categories/documentation/"> 文档 </a><a class="menu-item" href="/about/"> 关于 </a><a class="menu-item" href="/friends/" title="Freinds"> 友链 </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+            <div class="menu-inner"><a class="menu-item" href="/topics/" title="话题"> 话题 </a><a class="menu-item" href="/posts/"> 所有文章 </a><a class="menu-item" href="/tags/"> 标签 </a><a class="menu-item" href="/categories/"> 分类 </a><a class="menu-item" href="/categories/documentation/"> 文档 </a><a class="menu-item" href="/about/"> 关于 </a><a class="menu-item" href="/friends/" title="Freinds"> 友链 </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
                         <input type="text" placeholder="搜索文章标题或内容..." id="search-input-desktop">
                         <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
                             <i class="fas fa-search fa-fw" aria-hidden="true"></i>
@@ -88,7 +88,7 @@
                     <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
                         取消
                     </a>
-                </div><a class="menu-item" href="/posts/" title="">所有文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/categories/documentation/" title="">文档</a><a class="menu-item" href="/about/" title="">关于</a><a class="menu-item" href="/friends/" title="Freinds">友链</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                </div><a class="menu-item" href="/topics/" title="话题">话题</a><a class="menu-item" href="/posts/" title="">所有文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/categories/documentation/" title="">文档</a><a class="menu-item" href="/about/" title="">关于</a><a class="menu-item" href="/friends/" title="Freinds">友链</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
                 <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
             </a><a href="javascript:void(0);" class="menu-item" title="选择语言">
                     <i class="fa fa-globe fa-fw" aria-hidden="true"></i>
@@ -108,7 +108,14 @@
             <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Halois</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/cryptography/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Cryptography</a></span></div>
             <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2025-12-16">2025-12-16</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 2152 字&nbsp;
                 <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 5 分钟&nbsp;</div>
-        </div><div class="details toc" id="toc-static"  data-kept="">
+        </div><div class="featured-image"><img
+        class="lazyload"
+        src="/svg/loading.min.svg"
+        data-src="/images/covers/kzg-bls12-381-eip-4844.webp"
+        data-srcset="/images/covers/kzg-bls12-381-eip-4844.webp, /images/covers/kzg-bls12-381-eip-4844.webp 1.5x, /images/covers/kzg-bls12-381-eip-4844.webp 2x"
+        data-sizes="auto"
+        alt="/images/covers/kzg-bls12-381-eip-4844.webp"
+        title="逐步连接 EIP-4844 blob、evaluation-form polynomial、KZG commitment、versioned hash、sidecar proof 与 0x0a 验证接口。" /></div><div class="details toc" id="toc-static"  data-kept="">
                 <div class="details-summary toc-title">
                     <span>目录</span>
                     <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
@@ -329,15 +336,15 @@ z=H(\texttt{FSBLOBVERIFY\_V1\_}\,\|\,\mathsf{uint64be}(4096)\,\|\,\text{blob}\,\
     <div class="post-info">
         <div class="post-info-line">
             <div class="post-info-mod">
-                <span>更新于 2026-05-30&nbsp;<a class="git-hash" href="https://github.com/GaloisHLee/galoishlee.github.io/commit/207eeaf1ae4e436ac4099af7ce1510ca2a8faf81" target="_blank" title="commit by Halois(maocred@gmail.com) 207eeaf1ae4e436ac4099af7ce1510ca2a8faf81: BeforeSearch">
-                                    <i class="fas fa-hashtag fa-fw" aria-hidden="true"></i>207eeaf</a></span>
+                <span>更新于 2026-11-28&nbsp;<a class="git-hash" href="https://github.com/GaloisHLee/galoishlee.github.io/commit/ece82f0ac57b96c17d33adb0544d261b569462cb" target="_blank" title="commit by Halois(maocred@gmail.com) ece82f0ac57b96c17d33adb0544d261b569462cb: Blei">
+                                    <i class="fas fa-hashtag fa-fw" aria-hidden="true"></i>ece82f0</a></span>
             </div></div>
         <div class="post-info-line">
             <div class="post-info-md"><span>
                             <a class="link-to-markdown" href="/kzg-bls12-381-eip-4844/index.md" target="_blank">阅读原始文档</a>
                         </span></div>
             <div class="post-info-share">
-                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="https://galoishlee.github.io/kzg-bls12-381-eip-4844/" data-title="KZG、BLS12-381 与 EIP-4844 Blob 工作流" data-hashtags="cryptography,kzg,bls12-381,ethereum,eip-4844,pairing,blob,polynomial-commitment"><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="https://galoishlee.github.io/kzg-bls12-381-eip-4844/" data-hashtag="cryptography"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Hacker News" data-sharer="hackernews" data-url="https://galoishlee.github.io/kzg-bls12-381-eip-4844/" data-title="KZG、BLS12-381 与 EIP-4844 Blob 工作流"><i class="fab fa-hacker-news fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Line" data-sharer="line" data-url="https://galoishlee.github.io/kzg-bls12-381-eip-4844/" data-title="KZG、BLS12-381 与 EIP-4844 Blob 工作流"><i data-svg-src="/lib/simple-icons/icons/line.min.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="https://galoishlee.github.io/kzg-bls12-381-eip-4844/" data-title="KZG、BLS12-381 与 EIP-4844 Blob 工作流"><i class="fab fa-weibo fa-fw" aria-hidden="true"></i></a></span>
+                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="https://galoishlee.github.io/kzg-bls12-381-eip-4844/" data-title="KZG、BLS12-381 与 EIP-4844 Blob 工作流" data-hashtags="cryptography,kzg,bls12-381,ethereum,eip-4844,pairing,blob,polynomial-commitment"><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="https://galoishlee.github.io/kzg-bls12-381-eip-4844/" data-hashtag="cryptography"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Hacker News" data-sharer="hackernews" data-url="https://galoishlee.github.io/kzg-bls12-381-eip-4844/" data-title="KZG、BLS12-381 与 EIP-4844 Blob 工作流"><i class="fab fa-hacker-news fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Line" data-sharer="line" data-url="https://galoishlee.github.io/kzg-bls12-381-eip-4844/" data-title="KZG、BLS12-381 与 EIP-4844 Blob 工作流"><i data-svg-src="/lib/simple-icons/icons/line.min.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="https://galoishlee.github.io/kzg-bls12-381-eip-4844/" data-title="KZG、BLS12-381 与 EIP-4844 Blob 工作流" data-image="/images/covers/kzg-bls12-381-eip-4844.webp"><i class="fab fa-weibo fa-fw" aria-hidden="true"></i></a></span>
             </div>
         </div>
     </div>

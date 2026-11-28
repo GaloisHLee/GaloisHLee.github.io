@@ -9,7 +9,7 @@
     <managingEditor>maocred@gmail.com (Halois)</managingEditor>
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
-    <lastBuildDate>Fri, 14 Aug 2026 14:13:02 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
     <atom:link href="https://galoishlee.github.io/tags/cryptanalysis/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Automated Coppersmith 的渐近界：线性规划对偶与一个精确 SageMath 实现</title>

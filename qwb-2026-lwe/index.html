@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>强网杯 LWE 复盘：为什么解出了 1024 维的 C3，却卡在 224 维的 D3？ - As it was</title><meta name="Description" content="沿着 54、68、84 到 92 分的提交记录，复盘十五组 LWE 实例的秘密分布、候选恢复与双机实验。"><meta property="og:title" content="强网杯 LWE 复盘：为什么解出了 1024 维的 C3，却卡在 224 维的 D3？">
+<meta property="og:description" content="沿着 54、68、84 到 92 分的提交记录，复盘十五组 LWE 实例的秘密分布、候选恢复与双机实验。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="http://localhost:1313/qwb-2026-lwe/"><meta property="og:image" content="http://localhost:1313/images/Apple-Devices-Preview.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="强网杯 LWE 复盘：为什么解出了 1024 维的 C3，却卡在 224 维的 D3？">
+<meta name="twitter:description" content="沿着 54、68、84 到 92 分的提交记录，复盘十五组 LWE 实例的秘密分布、候选恢复与双机实验。"><meta name="twitter:image" content="http://localhost:1313/images/Apple-Devices-Preview.png"><meta name="application-name" content="As it was">
+<meta name="apple-mobile-web-app-title" content="As it was"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="http://localhost:1313/qwb-2026-lwe/" /><link rel="prev" href="http://localhost:1313/bleichenbacher-padding-oracle-lattice/" /><link rel="stylesheet" href="/css/style.min.bd77dd8780d862ba78e2b405cb882074c557d8b9d480bbfcf6d45f827034db43.css" integrity="sha256-vXfdh4DYYrp44rQFy4ggdMVX2LnUgLv89tRfgnA020M="><link rel="preload" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0=" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0="></noscript><link rel="preload" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8=" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8="></noscript><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "强网杯 LWE 复盘：为什么解出了 1024 维的 C3，却卡在 224 维的 D3？",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "http:\/\/localhost:1313\/qwb-2026-lwe\/"
+        },"image": [{
+                            "@type": "ImageObject",
+                            "url": "http:\/\/localhost:1313\/images\/Apple-Devices-Preview.png",
+                            "width":  3200 ,
+                            "height":  2048 
+                        }],"genre": "posts","keywords": "LWE, Lattice, CTF, BKZ","wordcount":  2297 ,
+        "url": "http:\/\/localhost:1313\/qwb-2026-lwe\/","datePublished": "2026-11-28T00:00:00+08:00","dateModified": "2026-11-28T00:00:00+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
+            "@type": "Organization",
+            "name": "Halois","logo": "https:\/\/s2.loli.net\/2024\/03\/15\/3hzW1UX5dHkIKuL.png"},"author": {
+                "@type": "Person",
+                "name": "Halois"
+            },"description": "沿着 54、68、84 到 92 分的提交记录，复盘十五组 LWE 实例的秘密分布、候选恢复与双机实验。"
+    }
+    </script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script type="text/javascript">(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="As it was"><span class="header-title-pre"><i class='fas fa-bacon' aria-hidden='true'></i></span>Think thickly</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/topics/" title="话题"> 话题 </a><a class="menu-item" href="/posts/"> 所有文章 </a><a class="menu-item" href="/tags/"> 标签 </a><a class="menu-item" href="/categories/"> 分类 </a><a class="menu-item" href="/categories/documentation/"> 文档 </a><a class="menu-item" href="/about/"> 关于 </a><a class="menu-item" href="/friends/" title="Freinds"> 友链 </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-desktop">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
+                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
+                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-desktop">
+                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </span><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                    <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+                </a><a href="javascript:void(0);" class="menu-item language" title="选择语言">
+                    <i class="fa fa-globe" aria-hidden="true"></i>                      
+                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;"><option value="/qwb-2026-lwe/" selected>简体中文</option></select>
+                </a></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="As it was"><span class="header-title-pre"><i class='fas fa-bacon' aria-hidden='true'></i></span>Think thickly</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <div class="search mobile" id="search-mobile">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-mobile">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
+                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
+                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-mobile">
+                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
+                        取消
+                    </a>
+                </div><a class="menu-item" href="/topics/" title="话题">话题</a><a class="menu-item" href="/posts/" title="">所有文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/categories/documentation/" title="">文档</a><a class="menu-item" href="/about/" title="">关于</a><a class="menu-item" href="/friends/" title="Freinds">友链</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+            </a><a href="javascript:void(0);" class="menu-item" title="选择语言">
+                    <i class="fa fa-globe fa-fw" aria-hidden="true"></i>
+                    <select class="language-select" onchange="location = this.value;"><option value="/qwb-2026-lwe/" selected>简体中文</option></select>
+                </a></div>
+    </div>
+</header><div class="search-dropdown desktop">
+        <div id="search-dropdown-desktop"></div>
+    </div>
+    <div class="search-dropdown mobile">
+        <div id="search-dropdown-mobile"></div>
+    </div><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">强网杯 LWE 复盘：为什么解出了 1024 维的 C3，却卡在 224 维的 D3？</h1><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Halois</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/cryptography/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>Cryptography</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2026-11-28">2026-11-28</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 2297 字&nbsp;
+                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 5 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static"  data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#十五道题共用一条验算式">十五道题共用一条验算式</a></li>
+    <li><a href="#54-分的九题三种缩小搜索的方法">54 分的九题，三种缩小搜索的方法</a></li>
+    <li><a href="#从-54-到-84-分候选在哪一步丢了">从 54 到 84 分，候选在哪一步丢了</a></li>
+    <li><a href="#c3-的八分怎样从十四项支持走到完整秘密">C3 的八分，怎样从十四项支持走到完整秘密</a></li>
+    <li><a href="#d3-剩下的八分a100-和-a6000-各测出了什么">D3 剩下的八分，A100 和 A6000 各测出了什么</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p>C3 有 1024 个秘密坐标，其中恰好 14 个非零。D3 只有 224 个坐标，平均却有 154 个非零。团队最后恢复了 C3 的全部秘密；在 D3 的一轮检查中，超过 95 万个完整候选没有一个同时满足秘密和误差的坐标界。为什么维数小了四倍多，最后八分反而留在了这里？</p>
+<h2 id="十五道题共用一条验算式">十五道题共用一条验算式</h2>
+<p>每题公开方阵 $A$、向量 $b$ 和模数 $q$，要求恢复满足 $b=As+e \pmod q$ 的秘密 $s$。给出一个候选 $s&rsquo;$，就能算出 $b-As&rsquo;$，把每项取成最靠近零的模 $q$ 代表，得到它所要求的误差。搜索时可以只看几行，验收时要回到全部方程。高斯误差看残差的大小与分布；有界误差则能逐坐标检查硬边界。</p>
+<table>
+  <thead>
+      <tr>
+          <th>秘密与误差</th>
+          <th>负循环矩阵</th>
+          <th>随机矩阵</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>固定重量的三元秘密、高斯误差</td>
+          <td>A1–A5</td>
+          <td>C1–C3</td>
+      </tr>
+      <tr>
+          <td>中心二项分布的秘密与误差</td>
+          <td>B1–B4，坐标绝对值至多 2</td>
+          <td>D1–D3，坐标绝对值至多 3</td>
+      </tr>
+  </tbody>
+</table>
+<p>这张表给了两条解题线索。固定重量 $h$ 意味着 $As$ 只是 $h$ 个带符号列的和，适合按支持位置拆分。负循环矩阵则对应模 $x^n+1$ 的多项式乘法，有些维数允许先投影到更小的环。A 系列两种结构都有，D 系列要从稠密的小系数里找答案。</p>
+<h2 id="54-分的九题三种缩小搜索的方法">54 分的九题，三种缩小搜索的方法</h2>
+<p><strong>拆开列和。</strong> A1 的秘密只有两个非零位置。枚举位置和四种符号，用全量残差平方和挑出答案就够了。C1 增至四项，团队先做两项加两项的配对：在前七行用周期 KD 树寻找近邻，随后核验全部 256 行。周期性在这里很实际，模 $q$ 意义下，落在 0 和 $q-1$ 附近的两个值只差一步。A2、C2 都有六项，团队随机平分坐标，在两边各枚举三项，用前四行的模分桶召回配对，最后核验全部 512 行。这解释了同一套方法为什么能跨过 A、C 两种矩阵。</p>
+<p><strong>先求投影。</strong> A3 的 $x^{768}+1$ 可被 $x^{256}+1$ 整除，因此把三个 256 维系数段交替相加，就得到一个低维实例。代价是误差标准差约放大到原来的 $\sqrt{3}$ 倍。幸运的是，这道题的十个非零项在投影中都保留下来。求出投影后，每项只需尝试三个原段，至多检查 $3^{10}$ 种提升。B3 也有类似因子，可以先从 320 维投影到 64 维。B3 的秘密更稠密，已知投影把原解限制在一个整数陪集中，团队再在秩为 513 的格里恢复完整向量。</p>
+<p><strong>把秘密和误差放进同一个短向量。</strong> B1、B2 用 Kannan 嵌入把误差、秘密和一个标记坐标放在一起。格基规约后，检查标记为 $\pm1$ 的短向量，统一符号，读出秘密并重算误差。两题分别在 BKZ-60 附近和 BKZ-62 阶段恢复。D1 则从 160 条方程中取 157 条构造 318 维嵌入。WSL GPU 与 Mac CPU 从各自的预处理基出发，最后的 pump 阶段分别用了 33.6 秒和 81.3 秒，得到同一秘密。回到全部 160 行，秘密和误差的最大绝对值均为 3。这两个耗时仅覆盖 pump，起始基也有差异。</p>
+<h2 id="从-54-到-84-分候选在哪一步丢了">从 54 到 84 分，候选在哪一步丢了</h2>
+<p>A4 和 D2 一起增加了 14 分。A4 的 1024 个位置中有九项非零，团队用对偶特征筛选候选，再利用负循环旋转复用计算。D2 的秘密服从 CBD(3)，逐项枚举代价很高。团队从已有的格基检查点继续，在尾部用 BGJ1 筛法提取局部候选，再利用 Babai 最近平面法沿基向量逐层舍入，补齐前缀。这样，筛库里一个只有尾部信息的候选也有机会接受全方程检验。</p>
+<p>A5 和 B4 又各贡献八分。A5 保持 A4 的维数和模数，秘密重量却从 9 升到了 14。在一次知道正确答案的合成测试里，团队追踪了五个漏解：四个正确候选没形成有效的哈希碰撞，一个在过滤时被丢弃。即使提高后续评分精度，这五个候选也到不了精排。团队将哈希从 17 位缩到 16 位，让更多候选进入下一轮，同时承担额外的精排成本。</p>
+<p>B4 的转折和 D2 相呼应。最终方案使用 657 维嵌入，从活动尾部提取投影候选，用前缀 Babai 补全，再按嵌入坐标统一符号。验算覆盖全部 328 条方程，秘密和误差的坐标都落在 $[-2,2]$。实验日志中还有一个 656 维版本，它只取了 327 条方程。把这项早期实验和最终恢复混在一起，就会给成功路线配上错误的参数。</p>
+<h2 id="c3-的八分怎样从十四项支持走到完整秘密">C3 的八分，怎样从十四项支持走到完整秘密</h2>
+<p>C3 与 A5 同为 1024 维，模数与秘密重量也相同，换成随机矩阵后，A5 的负循环旋转便失去了依据。若直接把 1024 列平分，假定每边恰有七个非零项，单侧就要列出 $2^7\binom{512}{7} \approx 2.25\times10^{17}$ 项。即使一次分区恰好平衡，两张表也已大到难以存放。</p>
+<p>后续团队复盘记录了最终的筛选次序。先用 512 个对偶频率为稀疏候选粗排，把更贵的 20,480 个频率留给入围者，再以 256 位精度做 Babai 解码。只有最后回到全部 1024 条原方程，才能把排名靠前的候选记成一次恢复。归档的提交记录确认到 84/100；随后团队复盘记载 C3 得分，成绩达到 92/100，十五题还剩 D3。</p>
+<h2 id="d3-剩下的八分a100-和-a6000-各测出了什么">D3 剩下的八分，A100 和 A6000 各测出了什么</h2>
+<p>D3 的秘密和误差都服从 CBD(3)。单个秘密坐标取零的概率为 $\binom{6}{3}/2^6=20/64$，所以 224 个坐标平均有 154 个非零。C3 的十四项支持可以拆开检索，D3 若逐项猜支持，光是位置选择就已十分昂贵。团队转而检查格筛到底保留了哪些方向。</p>
+<p>一次筛库快照精确还原了 4096 个向量，其中 495 个的嵌入坐标满足条件。团队进一步计算了这些向量生成的整数子模。证书表明，在目标陪集里，这批向量的任意整数组合都无法满足秘密坐标界。这个结论足以结束对<strong>这批快照</strong>的重复组合；新生成的格向量仍可能落在子模之外。</p>
+<table>
+  <thead>
+      <tr>
+          <th>实验</th>
+          <th>观察</th>
+          <th>能回答的问题</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>A100 主机，CPU 上的 v3 合成实验</td>
+          <td>切片生成过子模外方向，但候选误差未通过公开方程检查</td>
+          <td>改变方向后，候选生成和方程验算之间仍有缺口</td>
+      </tr>
+      <tr>
+          <td>A6000 的 GPU1，16 维 K4 合成实验</td>
+          <td>第一个种子找回植入解，配对负例零命中。第二个种子的负例仍为零，正例却漏掉了左侧代表</td>
+          <td>相同流程换一个种子就会漏解，可沿代表保留环节追查</td>
+      </tr>
+  </tbody>
+</table>
+<p>真实 D3 的一次阶段统计更能说明验收的作用。951,115 个不同的完整候选中，2,441 个的秘密坐标全部落入 $[-3,3]$；对这些候选从原式重算误差后，同时通过两侧坐标界的数量是 <strong>0</strong>。这也是 C3 和 D3 最值得放在一起看的地方：C3 的筛选最终把一个候选送到了全方程验算，D3 已经能产生成千上万个外形合格的秘密，却仍缺一个能解释公开观测 $b$ 的候选。</p></div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-11-28</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"><span>
+                            <a class="link-to-markdown" href="/qwb-2026-lwe/index.md" target="_blank">阅读原始文档</a>
+                        </span></div>
+            <div class="post-info-share">
+                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="http://localhost:1313/qwb-2026-lwe/" data-title="强网杯 LWE 复盘：为什么解出了 1024 维的 C3，却卡在 224 维的 D3？" data-hashtags="LWE,Lattice,CTF,BKZ"><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="http://localhost:1313/qwb-2026-lwe/" data-hashtag="LWE"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Hacker News" data-sharer="hackernews" data-url="http://localhost:1313/qwb-2026-lwe/" data-title="强网杯 LWE 复盘：为什么解出了 1024 维的 C3，却卡在 224 维的 D3？"><i class="fab fa-hacker-news fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Line" data-sharer="line" data-url="http://localhost:1313/qwb-2026-lwe/" data-title="强网杯 LWE 复盘：为什么解出了 1024 维的 C3，却卡在 224 维的 D3？"><i data-svg-src="/lib/simple-icons/icons/line.min.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="http://localhost:1313/qwb-2026-lwe/" data-title="强网杯 LWE 复盘：为什么解出了 1024 维的 C3，却卡在 224 维的 D3？"><i class="fab fa-weibo fa-fw" aria-hidden="true"></i></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags fa-fw" aria-hidden="true"></i>&nbsp;<a href="/tags/lwe/">LWE</a>,&nbsp;<a href="/tags/lattice/">Lattice</a>,&nbsp;<a href="/tags/ctf/">CTF</a>,&nbsp;<a href="/tags/bkz/">BKZ</a></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/bleichenbacher-padding-oracle-lattice/" class="prev" rel="prev" title="Bleichenbacher 攻击的格视角：从 Padding Oracle 到有界模方程"><i class="fas fa-angle-left fa-fw" aria-hidden="true"></i>Bleichenbacher 攻击的格视角：从 Padding Oracle 到有界模方程</a></div>
+</div>
+<div id="comments"><div id="giscus" class="comment"></div><noscript>
+                Please enable JavaScript to view the comments powered by <a href="https://giscus.app">Giscus</a>.
+            </noscript></div></article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.152.2">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 0.2.11"><i class="far fa-kiss-wink-heart fa-fw" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2023 - 2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank">Halois</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up fa-fw" aria-hidden="true"></i>
+            </a><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment fa-fw" aria-hidden="true"></i>
+            </a>
+        </div><link rel="stylesheet" href="/lib/lightgallery/css/lightgallery-bundle.min.cb289e50cc9ac33906b9be77654f1340844150a9150a1b4be88cab7b044c4e95.css" integrity="sha256-yyieUMyawzkGub53ZU8TQIRBUKkVChtL6IyrewRMTpU="><link rel="stylesheet" href="/lib/katex/katex.min.76e39bd605d45b2d1944123c66608b0c8bb9baeb70720b212571531c7cf9bc2a.css" integrity="sha256-duOb1gXUWy0ZRBI8ZmCLDIu5uutwcgshJXFTHHz5vCo="><script type="text/javascript" src="/lib/autocomplete/autocomplete.min.ae2da1bd62c6469ee27770ad1cddf2e8296d8a7f6d85b091463e5200c5e320af.js" integrity="sha256-ri2hvWLGRp7id3CtHN3y6Cltin9thbCRRj5SAMXjIK8="></script><script type="text/javascript" src="/lib/lunr/lunr.min.08a93c0120364b01159db3c287f39b2180bb740334472bda0675bd3f18981676.js" integrity="sha256-CKk8ASA2SwEVnbPCh/ObIYC7dAM0RyvaBnW9PxiYFnY="></script><script type="text/javascript" src="/lib/lunr/lunr.stemmer.support.min.8127f0ca4cabc7246f3620f3ef3bf9b1db02805dfe03d6d4c57bc74bc0bf6eea.js" integrity="sha256-gSfwykyrxyRvNiDz7zv5sdsCgF3+A9bUxXvHS8C/buo="></script><script type="text/javascript" src="/lib/lunr/lunr.zh.min.825fab54c26891370cbd3df4cdff5c9de31af8bb84474e6774573463d8708ae7.js" integrity="sha256-gl+rVMJokTcMvT30zf9cneMa+LuER05ndFc0Y9hwiuc="></script><script type="text/javascript" src="/lib/lazysizes/lazysizes.min.3d9120fa621da6d613c1698b7014ec6bdf4620366e8f2b7b547059f4b6f6272b.js" integrity="sha256-PZEg+mIdptYTwWmLcBTsa99GIDZujyt7VHBZ9Lb2Jys="></script><script type="text/javascript" src="/lib/lightgallery/lightgallery.min.e5bbc2bd6af379f5364d70b9056559385d8bb68526742b48db807bfb684863c7.js" integrity="sha256-5bvCvWrzefU2TXC5BWVZOF2LtoUmdCtI24B7+2hIY8c="></script><script type="text/javascript" src="/lib/lightgallery/plugins/thumbnail/lg-thumbnail.min.4c2c08058d5f9aae4340d57c7ea9ab541c03f941689335bc411d9c3c7f0d6bcd.js" integrity="sha256-TCwIBY1fmq5DQNV8fqmrVBwD+UFokzW8QR2cPH8Na80="></script><script type="text/javascript" src="/lib/lightgallery/plugins/zoom/lg-zoom.min.d746e47387fb55e63bcbc5742a62978949f74e1c5e814e75397cdee131b97cc1.js" integrity="sha256-10bkc4f7VeY7y8V0KmKXiUn3ThxegU51OXze4TG5fME="></script><script type="text/javascript" src="/lib/clipboard/clipboard.min.e17a1d816e13c0826e0ed7febfabc3277f45571234bde0bf9120829a7169edc9.js" integrity="sha256-4XodgW4TwIJuDtf+v6vDJ39FVxI0veC/kSCCmnFp7ck="></script><script type="text/javascript" src="/lib/sharer/sharer.min.cc31d902aa4f3fcc8bb8c81aa534a4e2103e9b11f65b9fbd5b7156e089889ceb.js" integrity="sha256-zDHZAqpPP8yLuMgapTSk4hA+mxH2W5+9W3FW4ImInOs="></script><script type="text/javascript" src="/lib/katex/katex.min.eb18207487161674e717087c317db14ac1a62dadaecccb802499ce173bfeb739.js" integrity="sha256-6xggdIcWFnTnFwh8MX2xSsGmLa2uzMuAJJnOFzv+tzk="></script><script type="text/javascript" src="/lib/katex/contrib/auto-render.min.cb7f4ca60ed5dc3e258415f8c7a3b46d4a93578a52adf83011f18a7f190e7602.js" integrity="sha256-y39Mpg7V3D4lhBX4x6O0bUqTV4pSrfgwEfGKfxkOdgI="></script><script type="text/javascript" src="/lib/katex/contrib/copy-tex.min.52ce78fab4860d24ef22128a52ce24ca01368a9034457a565a1d3fccbab0ddbb.js" integrity="sha256-Us54+rSGDSTvIhKKUs4kygE2ipA0RXpWWh0/zLqw3bs="></script><script type="text/javascript" src="/lib/katex/contrib/mhchem.min.5c0a121a8b490afc85860a522347aeb34fb508c6b23044e5d29f6b2194227b51.js" integrity="sha256-XAoSGotJCvyFhgpSI0eus0+1CMayMETl0p9rIZQie1E="></script><script type="text/javascript">window.config={"code":{"copyTitle":"复制到剪贴板","maxShownLines":50},"comment":{"giscus":{"category":"Announcements","categoryId":"DIC_kwDOLrwAO84CekJn","darkTheme":"dark","emitMetadata":"0","inputPosition":"bottom","lang":"zh-CN","lazyLoading":false,"lightTheme":"light","mapping":"pathname","reactionsEnabled":"1","repo":"GaloisHLee/Giscus","repoId":"R_kgDOLrwAOw"}},"lightgallery":true,"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":true,"left":"$$","right":"$$"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"},{"display":false,"left":"$","right":"$"}],"strict":false},"search":{"highlightTag":"em","lunrIndexURL":"/index.json","lunrLanguageCode":"zh","lunrSegmentitURL":"/lib/lunr/lunr.segmentit.js","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":50,"type":"lunr"}};</script><script type="text/javascript" src="/js/theme.min.d7121d72cd85153ec9d35a888cee3eb28c2700ca763f649a538f6c772d750021.js" integrity="sha256-1xIdcs2FFT7J01qIjO4+sownAMp2P2SaU49sdy11ACE="></script></body>
+</html>
