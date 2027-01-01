@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Bls12-381 on As it was</title>
-    <link>https://galoishlee.github.io/tags/bls12-381/</link>
+    <link>https://blog.halois.cn/tags/bls12-381/</link>
     <description>Recent content in Bls12-381 on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,26 +10,26 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/bls12-381/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/bls12-381/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>KZG、BLS12-381 与 EIP-4844 Blob 工作流</title>
-      <link>https://galoishlee.github.io/kzg-bls12-381-eip-4844/</link>
+      <link>https://blog.halois.cn/kzg-bls12-381-eip-4844/</link>
       <pubDate>Tue, 16 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/kzg-bls12-381-eip-4844/</guid>
+      <guid>https://blog.halois.cn/kzg-bls12-381-eip-4844/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文给出 KZG 到 EIP-4844 的精确对象链：blob bytes、evaluation-form polynomial、commitment、versioned hash、blob proof、sidecar validation 与 &lt;code&gt;0x0a&lt;/code&gt; point-evaluation precompile。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;EIP-4844 没有把 blob 直接交给 EVM。consensus layer 传播 blob sidecars，execution payload 保存 commitment 的 versioned hash；KZG 将两者绑定，并提供点值验证接口。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Ethereum 配对曲线接口史：BN254 与 Pectra 后的 BLS12-381</title>
-      <link>https://galoishlee.github.io/ethereum-bn254-bls12-381-evolution/</link>
+      <link>https://blog.halois.cn/ethereum-bn254-bls12-381-evolution/</link>
       <pubDate>Mon, 15 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/ethereum-bn254-bls12-381-evolution/</guid>
+      <guid>https://blog.halois.cn/ethereum-bn254-bls12-381-evolution/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Fact boundary, 2026-08-08. Pectra 已于 2025-05-07 10:05:11 UTC 在 Ethereum 主网激活，EIP-2537 已成为执行层能力。本文讨论上线后的 ABI、gas、subgroup checks 与采用边界。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Ethereum 的配对曲线历史由三次接口变化组成：Byzantium 加入 BN254 precompiles，Istanbul 通过 EIP-1108 repricing，Pectra 再加入七个 BLS12-381 precompiles。曲线安全性解释升级动机，precompile 地址和成本决定合约能否消费它。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Web3 语境下椭圆曲线密码学的系统分工</title>
-      <link>https://galoishlee.github.io/web3-ecc-system-division/</link>
+      <link>https://blog.halois.cn/web3-ecc-system-division/</link>
       <pubDate>Thu, 11 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/web3-ecc-system-division/</guid>
+      <guid>https://blog.halois.cn/web3-ecc-system-division/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 这是一张系统职责图。签名机制、pairing 安全边界、Ethereum precompile 历史和 KZG/blob 工作流分别由后续五篇展开。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Web3 同时使用 secp256k1、BN254 和 BLS12-381，原因来自验证接口和部署环境。账户签名消费普通椭圆曲线群；BLS、部分 SNARK verifier 与 KZG 消费双线性映射；链上协议还受 precompile ABI 和 gas 定价约束。&lt;/p&gt;&#xA;&lt;p&gt;截至 2026-08-08，Ethereum 的能力表已经包含 Pectra 后的 EIP-2537。BLS12-381 在执行层仍有采用和工具链成本；把“缺少主网 precompile”列为阻碍已经过时。&lt;/p&gt;</description>
     </item>
   </channel>

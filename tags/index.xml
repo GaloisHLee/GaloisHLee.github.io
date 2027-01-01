@@ -2,1154 +2,1189 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Tags on As it was</title>
-    <link>https://galoishlee.github.io/tags/</link>
+    <link>https://blog.halois.cn/tags/</link>
     <description>Recent content in Tags on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
     <managingEditor>maocred@gmail.com (Halois)</managingEditor>
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
-    <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <atom:link href="https://blog.halois.cn/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Agent</title>
+      <link>https://blog.halois.cn/tags/agent/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://blog.halois.cn/tags/agent/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Engineering</title>
+      <link>https://blog.halois.cn/tags/agent-engineering/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://blog.halois.cn/tags/agent-engineering/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent Security</title>
+      <link>https://blog.halois.cn/tags/agent-security/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://blog.halois.cn/tags/agent-security/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Authorization</title>
+      <link>https://blog.halois.cn/tags/authorization/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://blog.halois.cn/tags/authorization/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Security Agent</title>
+      <link>https://blog.halois.cn/tags/security-agent/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://blog.halois.cn/tags/security-agent/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Verification</title>
+      <link>https://blog.halois.cn/tags/verification/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://blog.halois.cn/tags/verification/</guid>
+      <description></description>
+    </item>
     <item>
       <title>BKZ</title>
-      <link>https://galoishlee.github.io/tags/bkz/</link>
+      <link>https://blog.halois.cn/tags/bkz/</link>
       <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/bkz/</guid>
+      <guid>https://blog.halois.cn/tags/bkz/</guid>
       <description></description>
     </item>
     <item>
       <title>Bleichenbacher</title>
-      <link>https://galoishlee.github.io/tags/bleichenbacher/</link>
+      <link>https://blog.halois.cn/tags/bleichenbacher/</link>
       <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/bleichenbacher/</guid>
+      <guid>https://blog.halois.cn/tags/bleichenbacher/</guid>
       <description></description>
     </item>
     <item>
       <title>CVP</title>
-      <link>https://galoishlee.github.io/tags/cvp/</link>
+      <link>https://blog.halois.cn/tags/cvp/</link>
       <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/cvp/</guid>
+      <guid>https://blog.halois.cn/tags/cvp/</guid>
       <description></description>
     </item>
     <item>
       <title>Hnp</title>
-      <link>https://galoishlee.github.io/tags/hnp/</link>
+      <link>https://blog.halois.cn/tags/hnp/</link>
       <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/hnp/</guid>
+      <guid>https://blog.halois.cn/tags/hnp/</guid>
       <description></description>
     </item>
     <item>
       <title>Lattice</title>
-      <link>https://galoishlee.github.io/tags/lattice/</link>
+      <link>https://blog.halois.cn/tags/lattice/</link>
       <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/lattice/</guid>
+      <guid>https://blog.halois.cn/tags/lattice/</guid>
       <description></description>
     </item>
     <item>
       <title>LLL</title>
-      <link>https://galoishlee.github.io/tags/lll/</link>
+      <link>https://blog.halois.cn/tags/lll/</link>
       <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/lll/</guid>
+      <guid>https://blog.halois.cn/tags/lll/</guid>
       <description></description>
     </item>
     <item>
       <title>Padding Oracle</title>
-      <link>https://galoishlee.github.io/tags/padding-oracle/</link>
+      <link>https://blog.halois.cn/tags/padding-oracle/</link>
       <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/padding-oracle/</guid>
+      <guid>https://blog.halois.cn/tags/padding-oracle/</guid>
       <description></description>
     </item>
     <item>
       <title>RSA</title>
-      <link>https://galoishlee.github.io/tags/rsa/</link>
+      <link>https://blog.halois.cn/tags/rsa/</link>
       <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/rsa/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Agent</title>
-      <link>https://galoishlee.github.io/tags/agent/</link>
-      <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/agent/</guid>
+      <guid>https://blog.halois.cn/tags/rsa/</guid>
       <description></description>
     </item>
     <item>
       <title>Cryptography</title>
-      <link>https://galoishlee.github.io/tags/cryptography/</link>
+      <link>https://blog.halois.cn/tags/cryptography/</link>
       <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/cryptography/</guid>
+      <guid>https://blog.halois.cn/tags/cryptography/</guid>
       <description></description>
     </item>
     <item>
       <title>Evaluation</title>
-      <link>https://galoishlee.github.io/tags/evaluation/</link>
+      <link>https://blog.halois.cn/tags/evaluation/</link>
       <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/evaluation/</guid>
+      <guid>https://blog.halois.cn/tags/evaluation/</guid>
       <description></description>
     </item>
     <item>
       <title>Metacognition</title>
-      <link>https://galoishlee.github.io/tags/metacognition/</link>
+      <link>https://blog.halois.cn/tags/metacognition/</link>
       <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/metacognition/</guid>
+      <guid>https://blog.halois.cn/tags/metacognition/</guid>
       <description></description>
     </item>
     <item>
       <title>Planning</title>
-      <link>https://galoishlee.github.io/tags/planning/</link>
+      <link>https://blog.halois.cn/tags/planning/</link>
       <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/planning/</guid>
+      <guid>https://blog.halois.cn/tags/planning/</guid>
       <description></description>
     </item>
     <item>
       <title>Coding Agent</title>
-      <link>https://galoishlee.github.io/tags/coding-agent/</link>
+      <link>https://blog.halois.cn/tags/coding-agent/</link>
       <pubDate>Tue, 18 Aug 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/coding-agent/</guid>
+      <guid>https://blog.halois.cn/tags/coding-agent/</guid>
       <description></description>
     </item>
     <item>
       <title>Cognitive Sovereignty</title>
-      <link>https://galoishlee.github.io/tags/cognitive-sovereignty/</link>
+      <link>https://blog.halois.cn/tags/cognitive-sovereignty/</link>
       <pubDate>Tue, 18 Aug 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/cognitive-sovereignty/</guid>
+      <guid>https://blog.halois.cn/tags/cognitive-sovereignty/</guid>
       <description></description>
     </item>
     <item>
       <title>Learning</title>
-      <link>https://galoishlee.github.io/tags/learning/</link>
+      <link>https://blog.halois.cn/tags/learning/</link>
       <pubDate>Tue, 18 Aug 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/learning/</guid>
+      <guid>https://blog.halois.cn/tags/learning/</guid>
       <description></description>
     </item>
     <item>
       <title>Mental Model</title>
-      <link>https://galoishlee.github.io/tags/mental-model/</link>
+      <link>https://blog.halois.cn/tags/mental-model/</link>
       <pubDate>Tue, 18 Aug 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/mental-model/</guid>
+      <guid>https://blog.halois.cn/tags/mental-model/</guid>
       <description></description>
     </item>
     <item>
       <title>Coppersmith</title>
-      <link>https://galoishlee.github.io/tags/coppersmith/</link>
+      <link>https://blog.halois.cn/tags/coppersmith/</link>
       <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/coppersmith/</guid>
+      <guid>https://blog.halois.cn/tags/coppersmith/</guid>
       <description></description>
     </item>
     <item>
       <title>Cryptanalysis</title>
-      <link>https://galoishlee.github.io/tags/cryptanalysis/</link>
+      <link>https://blog.halois.cn/tags/cryptanalysis/</link>
       <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/cryptanalysis/</guid>
+      <guid>https://blog.halois.cn/tags/cryptanalysis/</guid>
       <description></description>
     </item>
     <item>
       <title>Linear-Programming</title>
-      <link>https://galoishlee.github.io/tags/linear-programming/</link>
+      <link>https://blog.halois.cn/tags/linear-programming/</link>
       <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/linear-programming/</guid>
+      <guid>https://blog.halois.cn/tags/linear-programming/</guid>
       <description></description>
     </item>
     <item>
       <title>Sage</title>
-      <link>https://galoishlee.github.io/tags/sage/</link>
+      <link>https://blog.halois.cn/tags/sage/</link>
       <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/sage/</guid>
+      <guid>https://blog.halois.cn/tags/sage/</guid>
       <description></description>
     </item>
     <item>
       <title>Algebraic Number Theory</title>
-      <link>https://galoishlee.github.io/tags/algebraic-number-theory/</link>
+      <link>https://blog.halois.cn/tags/algebraic-number-theory/</link>
       <pubDate>Mon, 20 Jul 2026 21:35:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/algebraic-number-theory/</guid>
+      <guid>https://blog.halois.cn/tags/algebraic-number-theory/</guid>
       <description></description>
     </item>
     <item>
       <title>Class Group</title>
-      <link>https://galoishlee.github.io/tags/class-group/</link>
+      <link>https://blog.halois.cn/tags/class-group/</link>
       <pubDate>Mon, 20 Jul 2026 21:35:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/class-group/</guid>
+      <guid>https://blog.halois.cn/tags/class-group/</guid>
       <description></description>
     </item>
     <item>
       <title>Cyclotomic Field</title>
-      <link>https://galoishlee.github.io/tags/cyclotomic-field/</link>
+      <link>https://blog.halois.cn/tags/cyclotomic-field/</link>
       <pubDate>Mon, 20 Jul 2026 21:35:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/cyclotomic-field/</guid>
+      <guid>https://blog.halois.cn/tags/cyclotomic-field/</guid>
       <description></description>
     </item>
     <item>
       <title>MLWE</title>
-      <link>https://galoishlee.github.io/tags/mlwe/</link>
+      <link>https://blog.halois.cn/tags/mlwe/</link>
       <pubDate>Mon, 20 Jul 2026 21:35:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/mlwe/</guid>
+      <guid>https://blog.halois.cn/tags/mlwe/</guid>
       <description></description>
     </item>
     <item>
       <title>Module Lattice</title>
-      <link>https://galoishlee.github.io/tags/module-lattice/</link>
+      <link>https://blog.halois.cn/tags/module-lattice/</link>
       <pubDate>Mon, 20 Jul 2026 21:35:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/module-lattice/</guid>
+      <guid>https://blog.halois.cn/tags/module-lattice/</guid>
       <description></description>
     </item>
     <item>
       <title>Paper Reading</title>
-      <link>https://galoishlee.github.io/tags/paper-reading/</link>
+      <link>https://blog.halois.cn/tags/paper-reading/</link>
       <pubDate>Mon, 20 Jul 2026 21:35:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/paper-reading/</guid>
+      <guid>https://blog.halois.cn/tags/paper-reading/</guid>
       <description></description>
     </item>
     <item>
       <title>RLWE</title>
-      <link>https://galoishlee.github.io/tags/rlwe/</link>
+      <link>https://blog.halois.cn/tags/rlwe/</link>
       <pubDate>Mon, 20 Jul 2026 21:35:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/rlwe/</guid>
+      <guid>https://blog.halois.cn/tags/rlwe/</guid>
       <description></description>
     </item>
     <item>
       <title>Weber Conjecture</title>
-      <link>https://galoishlee.github.io/tags/weber-conjecture/</link>
+      <link>https://blog.halois.cn/tags/weber-conjecture/</link>
       <pubDate>Mon, 20 Jul 2026 21:35:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/weber-conjecture/</guid>
+      <guid>https://blog.halois.cn/tags/weber-conjecture/</guid>
       <description></description>
     </item>
     <item>
       <title>Block-Cipher</title>
-      <link>https://galoishlee.github.io/tags/block-cipher/</link>
+      <link>https://blog.halois.cn/tags/block-cipher/</link>
       <pubDate>Sun, 19 Jul 2026 10:14:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/block-cipher/</guid>
+      <guid>https://blog.halois.cn/tags/block-cipher/</guid>
       <description></description>
     </item>
     <item>
       <title>Disk-Encryption</title>
-      <link>https://galoishlee.github.io/tags/disk-encryption/</link>
+      <link>https://blog.halois.cn/tags/disk-encryption/</link>
       <pubDate>Sun, 19 Jul 2026 10:14:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/disk-encryption/</guid>
+      <guid>https://blog.halois.cn/tags/disk-encryption/</guid>
       <description></description>
     </item>
     <item>
       <title>Security-Analysis</title>
-      <link>https://galoishlee.github.io/tags/security-analysis/</link>
+      <link>https://blog.halois.cn/tags/security-analysis/</link>
       <pubDate>Sun, 19 Jul 2026 10:14:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/security-analysis/</guid>
+      <guid>https://blog.halois.cn/tags/security-analysis/</guid>
       <description></description>
     </item>
     <item>
       <title>Storage-Security</title>
-      <link>https://galoishlee.github.io/tags/storage-security/</link>
+      <link>https://blog.halois.cn/tags/storage-security/</link>
       <pubDate>Sun, 19 Jul 2026 10:14:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/storage-security/</guid>
+      <guid>https://blog.halois.cn/tags/storage-security/</guid>
       <description></description>
     </item>
     <item>
       <title>Tweakable-Blockcipher</title>
-      <link>https://galoishlee.github.io/tags/tweakable-blockcipher/</link>
+      <link>https://blog.halois.cn/tags/tweakable-blockcipher/</link>
       <pubDate>Sun, 19 Jul 2026 10:14:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/tweakable-blockcipher/</guid>
+      <guid>https://blog.halois.cn/tags/tweakable-blockcipher/</guid>
       <description></description>
     </item>
     <item>
       <title>Xts</title>
-      <link>https://galoishlee.github.io/tags/xts/</link>
+      <link>https://blog.halois.cn/tags/xts/</link>
       <pubDate>Sun, 19 Jul 2026 10:14:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/xts/</guid>
+      <guid>https://blog.halois.cn/tags/xts/</guid>
       <description></description>
     </item>
     <item>
       <title>Aead</title>
-      <link>https://galoishlee.github.io/tags/aead/</link>
+      <link>https://blog.halois.cn/tags/aead/</link>
       <pubDate>Sun, 19 Jul 2026 09:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/aead/</guid>
+      <guid>https://blog.halois.cn/tags/aead/</guid>
       <description></description>
     </item>
     <item>
       <title>Gcm-Siv</title>
-      <link>https://galoishlee.github.io/tags/gcm-siv/</link>
+      <link>https://blog.halois.cn/tags/gcm-siv/</link>
       <pubDate>Sun, 19 Jul 2026 09:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/gcm-siv/</guid>
+      <guid>https://blog.halois.cn/tags/gcm-siv/</guid>
       <description></description>
     </item>
     <item>
       <title>Misuse-Resistance</title>
-      <link>https://galoishlee.github.io/tags/misuse-resistance/</link>
+      <link>https://blog.halois.cn/tags/misuse-resistance/</link>
       <pubDate>Sun, 19 Jul 2026 09:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/misuse-resistance/</guid>
+      <guid>https://blog.halois.cn/tags/misuse-resistance/</guid>
       <description></description>
     </item>
     <item>
       <title>Siv</title>
-      <link>https://galoishlee.github.io/tags/siv/</link>
+      <link>https://blog.halois.cn/tags/siv/</link>
       <pubDate>Sun, 19 Jul 2026 09:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/siv/</guid>
+      <guid>https://blog.halois.cn/tags/siv/</guid>
       <description></description>
     </item>
     <item>
       <title>Ccm</title>
-      <link>https://galoishlee.github.io/tags/ccm/</link>
+      <link>https://blog.halois.cn/tags/ccm/</link>
       <pubDate>Sun, 19 Jul 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ccm/</guid>
+      <guid>https://blog.halois.cn/tags/ccm/</guid>
       <description></description>
     </item>
     <item>
       <title>Gcm</title>
-      <link>https://galoishlee.github.io/tags/gcm/</link>
+      <link>https://blog.halois.cn/tags/gcm/</link>
       <pubDate>Sun, 19 Jul 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/gcm/</guid>
+      <guid>https://blog.halois.cn/tags/gcm/</guid>
       <description></description>
     </item>
     <item>
       <title>Ocb</title>
-      <link>https://galoishlee.github.io/tags/ocb/</link>
+      <link>https://blog.halois.cn/tags/ocb/</link>
       <pubDate>Sun, 19 Jul 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ocb/</guid>
+      <guid>https://blog.halois.cn/tags/ocb/</guid>
       <description></description>
     </item>
     <item>
       <title>Aes</title>
-      <link>https://galoishlee.github.io/tags/aes/</link>
+      <link>https://blog.halois.cn/tags/aes/</link>
       <pubDate>Sat, 18 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/aes/</guid>
+      <guid>https://blog.halois.cn/tags/aes/</guid>
       <description></description>
     </item>
     <item>
       <title>Ctf</title>
-      <link>https://galoishlee.github.io/tags/ctf/</link>
+      <link>https://blog.halois.cn/tags/ctf/</link>
       <pubDate>Sat, 18 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ctf/</guid>
+      <guid>https://blog.halois.cn/tags/ctf/</guid>
       <description></description>
     </item>
     <item>
       <title>Sm4</title>
-      <link>https://galoishlee.github.io/tags/sm4/</link>
+      <link>https://blog.halois.cn/tags/sm4/</link>
       <pubDate>Sat, 18 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/sm4/</guid>
+      <guid>https://blog.halois.cn/tags/sm4/</guid>
       <description></description>
     </item>
     <item>
       <title>Coding-Theory</title>
-      <link>https://galoishlee.github.io/tags/coding-theory/</link>
+      <link>https://blog.halois.cn/tags/coding-theory/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/coding-theory/</guid>
+      <guid>https://blog.halois.cn/tags/coding-theory/</guid>
       <description></description>
     </item>
     <item>
       <title>Error-Correction</title>
-      <link>https://galoishlee.github.io/tags/error-correction/</link>
+      <link>https://blog.halois.cn/tags/error-correction/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/error-correction/</guid>
+      <guid>https://blog.halois.cn/tags/error-correction/</guid>
       <description></description>
     </item>
     <item>
       <title>Finite-Field</title>
-      <link>https://galoishlee.github.io/tags/finite-field/</link>
+      <link>https://blog.halois.cn/tags/finite-field/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/finite-field/</guid>
+      <guid>https://blog.halois.cn/tags/finite-field/</guid>
       <description></description>
     </item>
     <item>
       <title>Grs</title>
-      <link>https://galoishlee.github.io/tags/grs/</link>
+      <link>https://blog.halois.cn/tags/grs/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/grs/</guid>
+      <guid>https://blog.halois.cn/tags/grs/</guid>
       <description></description>
     </item>
     <item>
       <title>Mceliece</title>
-      <link>https://galoishlee.github.io/tags/mceliece/</link>
+      <link>https://blog.halois.cn/tags/mceliece/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/mceliece/</guid>
+      <guid>https://blog.halois.cn/tags/mceliece/</guid>
       <description></description>
     </item>
     <item>
       <title>Polynomial-Interpolation</title>
-      <link>https://galoishlee.github.io/tags/polynomial-interpolation/</link>
+      <link>https://blog.halois.cn/tags/polynomial-interpolation/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/polynomial-interpolation/</guid>
+      <guid>https://blog.halois.cn/tags/polynomial-interpolation/</guid>
       <description></description>
     </item>
     <item>
       <title>Python</title>
-      <link>https://galoishlee.github.io/tags/python/</link>
+      <link>https://blog.halois.cn/tags/python/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/python/</guid>
+      <guid>https://blog.halois.cn/tags/python/</guid>
       <description></description>
     </item>
     <item>
       <title>Reed-Solomon</title>
-      <link>https://galoishlee.github.io/tags/reed-solomon/</link>
+      <link>https://blog.halois.cn/tags/reed-solomon/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/reed-solomon/</guid>
+      <guid>https://blog.halois.cn/tags/reed-solomon/</guid>
       <description></description>
     </item>
     <item>
       <title>Rlce</title>
-      <link>https://galoishlee.github.io/tags/rlce/</link>
+      <link>https://blog.halois.cn/tags/rlce/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/rlce/</guid>
+      <guid>https://blog.halois.cn/tags/rlce/</guid>
       <description></description>
     </item>
     <item>
       <title>Square-Code</title>
-      <link>https://galoishlee.github.io/tags/square-code/</link>
+      <link>https://blog.halois.cn/tags/square-code/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/square-code/</guid>
+      <guid>https://blog.halois.cn/tags/square-code/</guid>
       <description></description>
     </item>
     <item>
       <title>Falcon</title>
-      <link>https://galoishlee.github.io/tags/falcon/</link>
+      <link>https://blog.halois.cn/tags/falcon/</link>
       <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/falcon/</guid>
+      <guid>https://blog.halois.cn/tags/falcon/</guid>
       <description></description>
     </item>
     <item>
       <title>Hint</title>
-      <link>https://galoishlee.github.io/tags/hint/</link>
+      <link>https://blog.halois.cn/tags/hint/</link>
       <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/hint/</guid>
+      <guid>https://blog.halois.cn/tags/hint/</guid>
       <description></description>
     </item>
     <item>
       <title>HNF</title>
-      <link>https://galoishlee.github.io/tags/hnf/</link>
+      <link>https://blog.halois.cn/tags/hnf/</link>
       <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/hnf/</guid>
+      <guid>https://blog.halois.cn/tags/hnf/</guid>
       <description></description>
     </item>
     <item>
       <title>Kyber</title>
-      <link>https://galoishlee.github.io/tags/kyber/</link>
+      <link>https://blog.halois.cn/tags/kyber/</link>
       <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/kyber/</guid>
+      <guid>https://blog.halois.cn/tags/kyber/</guid>
       <description></description>
     </item>
     <item>
       <title>LWE</title>
-      <link>https://galoishlee.github.io/tags/lwe/</link>
+      <link>https://blog.halois.cn/tags/lwe/</link>
       <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/lwe/</guid>
+      <guid>https://blog.halois.cn/tags/lwe/</guid>
       <description></description>
     </item>
     <item>
       <title>Primal Attack</title>
-      <link>https://galoishlee.github.io/tags/primal-attack/</link>
+      <link>https://blog.halois.cn/tags/primal-attack/</link>
       <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/primal-attack/</guid>
+      <guid>https://blog.halois.cn/tags/primal-attack/</guid>
       <description></description>
     </item>
     <item>
       <title>Side-Channel</title>
-      <link>https://galoishlee.github.io/tags/side-channel/</link>
+      <link>https://blog.halois.cn/tags/side-channel/</link>
       <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/side-channel/</guid>
+      <guid>https://blog.halois.cn/tags/side-channel/</guid>
       <description></description>
     </item>
     <item>
       <title>Agentic Coding</title>
-      <link>https://galoishlee.github.io/tags/agentic-coding/</link>
+      <link>https://blog.halois.cn/tags/agentic-coding/</link>
       <pubDate>Sat, 23 May 2026 21:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/agentic-coding/</guid>
+      <guid>https://blog.halois.cn/tags/agentic-coding/</guid>
       <description></description>
     </item>
     <item>
       <title>IRT</title>
-      <link>https://galoishlee.github.io/tags/irt/</link>
+      <link>https://blog.halois.cn/tags/irt/</link>
       <pubDate>Sat, 23 May 2026 21:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/irt/</guid>
+      <guid>https://blog.halois.cn/tags/irt/</guid>
       <description></description>
     </item>
     <item>
       <title>LLM</title>
-      <link>https://galoishlee.github.io/tags/llm/</link>
+      <link>https://blog.halois.cn/tags/llm/</link>
       <pubDate>Sat, 23 May 2026 21:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/llm/</guid>
+      <guid>https://blog.halois.cn/tags/llm/</guid>
       <description></description>
     </item>
     <item>
       <title>LLM-as-Judge</title>
-      <link>https://galoishlee.github.io/tags/llm-as-judge/</link>
+      <link>https://blog.halois.cn/tags/llm-as-judge/</link>
       <pubDate>Sat, 23 May 2026 21:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/llm-as-judge/</guid>
+      <guid>https://blog.halois.cn/tags/llm-as-judge/</guid>
       <description></description>
     </item>
     <item>
       <title>Planner</title>
-      <link>https://galoishlee.github.io/tags/planner/</link>
+      <link>https://blog.halois.cn/tags/planner/</link>
       <pubDate>Sat, 23 May 2026 21:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/planner/</guid>
+      <guid>https://blog.halois.cn/tags/planner/</guid>
       <description></description>
     </item>
     <item>
       <title>Bayesian-Network</title>
-      <link>https://galoishlee.github.io/tags/bayesian-network/</link>
+      <link>https://blog.halois.cn/tags/bayesian-network/</link>
       <pubDate>Sun, 17 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/bayesian-network/</guid>
+      <guid>https://blog.halois.cn/tags/bayesian-network/</guid>
       <description></description>
     </item>
     <item>
       <title>Belief-Propagation</title>
-      <link>https://galoishlee.github.io/tags/belief-propagation/</link>
+      <link>https://blog.halois.cn/tags/belief-propagation/</link>
       <pubDate>Sun, 17 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/belief-propagation/</guid>
+      <guid>https://blog.halois.cn/tags/belief-propagation/</guid>
       <description></description>
     </item>
     <item>
       <title>Factor-Graph</title>
-      <link>https://galoishlee.github.io/tags/factor-graph/</link>
+      <link>https://blog.halois.cn/tags/factor-graph/</link>
       <pubDate>Sun, 17 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/factor-graph/</guid>
+      <guid>https://blog.halois.cn/tags/factor-graph/</guid>
       <description></description>
     </item>
     <item>
       <title>Inference</title>
-      <link>https://galoishlee.github.io/tags/inference/</link>
+      <link>https://blog.halois.cn/tags/inference/</link>
       <pubDate>Sun, 17 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/inference/</guid>
+      <guid>https://blog.halois.cn/tags/inference/</guid>
       <description></description>
     </item>
     <item>
       <title>Probability</title>
-      <link>https://galoishlee.github.io/tags/probability/</link>
+      <link>https://blog.halois.cn/tags/probability/</link>
       <pubDate>Sun, 17 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/probability/</guid>
+      <guid>https://blog.halois.cn/tags/probability/</guid>
       <description></description>
     </item>
     <item>
       <title>Tutorial</title>
-      <link>https://galoishlee.github.io/tags/tutorial/</link>
+      <link>https://blog.halois.cn/tags/tutorial/</link>
       <pubDate>Sun, 17 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/tutorial/</guid>
+      <guid>https://blog.halois.cn/tags/tutorial/</guid>
       <description></description>
     </item>
     <item>
       <title>Coordinate-Descent</title>
-      <link>https://galoishlee.github.io/tags/coordinate-descent/</link>
+      <link>https://blog.halois.cn/tags/coordinate-descent/</link>
       <pubDate>Wed, 13 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/coordinate-descent/</guid>
+      <guid>https://blog.halois.cn/tags/coordinate-descent/</guid>
       <description></description>
     </item>
     <item>
       <title>Lasso</title>
-      <link>https://galoishlee.github.io/tags/lasso/</link>
+      <link>https://blog.halois.cn/tags/lasso/</link>
       <pubDate>Wed, 13 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/lasso/</guid>
+      <guid>https://blog.halois.cn/tags/lasso/</guid>
       <description></description>
     </item>
     <item>
       <title>Linear-Regression</title>
-      <link>https://galoishlee.github.io/tags/linear-regression/</link>
+      <link>https://blog.halois.cn/tags/linear-regression/</link>
       <pubDate>Wed, 13 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/linear-regression/</guid>
+      <guid>https://blog.halois.cn/tags/linear-regression/</guid>
       <description></description>
     </item>
     <item>
       <title>Maximum-Likelihood</title>
-      <link>https://galoishlee.github.io/tags/maximum-likelihood/</link>
+      <link>https://blog.halois.cn/tags/maximum-likelihood/</link>
       <pubDate>Wed, 13 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/maximum-likelihood/</guid>
+      <guid>https://blog.halois.cn/tags/maximum-likelihood/</guid>
       <description></description>
     </item>
     <item>
       <title>Optimization</title>
-      <link>https://galoishlee.github.io/tags/optimization/</link>
+      <link>https://blog.halois.cn/tags/optimization/</link>
       <pubDate>Wed, 13 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/optimization/</guid>
+      <guid>https://blog.halois.cn/tags/optimization/</guid>
       <description></description>
     </item>
     <item>
       <title>Bls</title>
-      <link>https://galoishlee.github.io/tags/bls/</link>
+      <link>https://blog.halois.cn/tags/bls/</link>
       <pubDate>Mon, 16 Mar 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/bls/</guid>
+      <guid>https://blog.halois.cn/tags/bls/</guid>
       <description></description>
     </item>
     <item>
       <title>Elliptic-Curve</title>
-      <link>https://galoishlee.github.io/tags/elliptic-curve/</link>
+      <link>https://blog.halois.cn/tags/elliptic-curve/</link>
       <pubDate>Mon, 16 Mar 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/elliptic-curve/</guid>
+      <guid>https://blog.halois.cn/tags/elliptic-curve/</guid>
       <description></description>
     </item>
     <item>
       <title>Rfc</title>
-      <link>https://galoishlee.github.io/tags/rfc/</link>
+      <link>https://blog.halois.cn/tags/rfc/</link>
       <pubDate>Mon, 16 Mar 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/rfc/</guid>
+      <guid>https://blog.halois.cn/tags/rfc/</guid>
       <description></description>
     </item>
     <item>
       <title>Blob</title>
-      <link>https://galoishlee.github.io/tags/blob/</link>
+      <link>https://blog.halois.cn/tags/blob/</link>
       <pubDate>Tue, 16 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/blob/</guid>
+      <guid>https://blog.halois.cn/tags/blob/</guid>
       <description></description>
     </item>
     <item>
       <title>Bls12-381</title>
-      <link>https://galoishlee.github.io/tags/bls12-381/</link>
+      <link>https://blog.halois.cn/tags/bls12-381/</link>
       <pubDate>Tue, 16 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/bls12-381/</guid>
+      <guid>https://blog.halois.cn/tags/bls12-381/</guid>
       <description></description>
     </item>
     <item>
       <title>Eip-4844</title>
-      <link>https://galoishlee.github.io/tags/eip-4844/</link>
+      <link>https://blog.halois.cn/tags/eip-4844/</link>
       <pubDate>Tue, 16 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/eip-4844/</guid>
+      <guid>https://blog.halois.cn/tags/eip-4844/</guid>
       <description></description>
     </item>
     <item>
       <title>Ethereum</title>
-      <link>https://galoishlee.github.io/tags/ethereum/</link>
+      <link>https://blog.halois.cn/tags/ethereum/</link>
       <pubDate>Tue, 16 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ethereum/</guid>
+      <guid>https://blog.halois.cn/tags/ethereum/</guid>
       <description></description>
     </item>
     <item>
       <title>Kzg</title>
-      <link>https://galoishlee.github.io/tags/kzg/</link>
+      <link>https://blog.halois.cn/tags/kzg/</link>
       <pubDate>Tue, 16 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/kzg/</guid>
+      <guid>https://blog.halois.cn/tags/kzg/</guid>
       <description></description>
     </item>
     <item>
       <title>Pairing</title>
-      <link>https://galoishlee.github.io/tags/pairing/</link>
+      <link>https://blog.halois.cn/tags/pairing/</link>
       <pubDate>Tue, 16 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/pairing/</guid>
+      <guid>https://blog.halois.cn/tags/pairing/</guid>
       <description></description>
     </item>
     <item>
       <title>Polynomial-Commitment</title>
-      <link>https://galoishlee.github.io/tags/polynomial-commitment/</link>
+      <link>https://blog.halois.cn/tags/polynomial-commitment/</link>
       <pubDate>Tue, 16 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/polynomial-commitment/</guid>
+      <guid>https://blog.halois.cn/tags/polynomial-commitment/</guid>
       <description></description>
     </item>
     <item>
       <title>Alt_bn128</title>
-      <link>https://galoishlee.github.io/tags/alt_bn128/</link>
+      <link>https://blog.halois.cn/tags/alt_bn128/</link>
       <pubDate>Mon, 15 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/alt_bn128/</guid>
+      <guid>https://blog.halois.cn/tags/alt_bn128/</guid>
       <description></description>
     </item>
     <item>
       <title>Bn254</title>
-      <link>https://galoishlee.github.io/tags/bn254/</link>
+      <link>https://blog.halois.cn/tags/bn254/</link>
       <pubDate>Mon, 15 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/bn254/</guid>
+      <guid>https://blog.halois.cn/tags/bn254/</guid>
       <description></description>
     </item>
     <item>
       <title>Precompile</title>
-      <link>https://galoishlee.github.io/tags/precompile/</link>
+      <link>https://blog.halois.cn/tags/precompile/</link>
       <pubDate>Mon, 15 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/precompile/</guid>
+      <guid>https://blog.halois.cn/tags/precompile/</guid>
       <description></description>
     </item>
     <item>
       <title>Ecc</title>
-      <link>https://galoishlee.github.io/tags/ecc/</link>
+      <link>https://blog.halois.cn/tags/ecc/</link>
       <pubDate>Sun, 14 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ecc/</guid>
+      <guid>https://blog.halois.cn/tags/ecc/</guid>
       <description></description>
     </item>
     <item>
       <title>Snark</title>
-      <link>https://galoishlee.github.io/tags/snark/</link>
+      <link>https://blog.halois.cn/tags/snark/</link>
       <pubDate>Sun, 14 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/snark/</guid>
+      <guid>https://blog.halois.cn/tags/snark/</guid>
       <description></description>
     </item>
     <item>
       <title>Web3</title>
-      <link>https://galoishlee.github.io/tags/web3/</link>
+      <link>https://blog.halois.cn/tags/web3/</link>
       <pubDate>Sun, 14 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/web3/</guid>
+      <guid>https://blog.halois.cn/tags/web3/</guid>
       <description></description>
     </item>
     <item>
       <title>Ecdsa</title>
-      <link>https://galoishlee.github.io/tags/ecdsa/</link>
+      <link>https://blog.halois.cn/tags/ecdsa/</link>
       <pubDate>Sat, 13 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ecdsa/</guid>
+      <guid>https://blog.halois.cn/tags/ecdsa/</guid>
       <description></description>
     </item>
     <item>
       <title>Ehnp</title>
-      <link>https://galoishlee.github.io/tags/ehnp/</link>
+      <link>https://blog.halois.cn/tags/ehnp/</link>
       <pubDate>Sat, 13 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ehnp/</guid>
+      <guid>https://blog.halois.cn/tags/ehnp/</guid>
       <description></description>
     </item>
     <item>
       <title>Bitcoin</title>
-      <link>https://galoishlee.github.io/tags/bitcoin/</link>
+      <link>https://blog.halois.cn/tags/bitcoin/</link>
       <pubDate>Fri, 12 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/bitcoin/</guid>
+      <guid>https://blog.halois.cn/tags/bitcoin/</guid>
       <description></description>
     </item>
     <item>
       <title>Schnorr</title>
-      <link>https://galoishlee.github.io/tags/schnorr/</link>
+      <link>https://blog.halois.cn/tags/schnorr/</link>
       <pubDate>Fri, 12 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/schnorr/</guid>
+      <guid>https://blog.halois.cn/tags/schnorr/</guid>
       <description></description>
     </item>
     <item>
       <title>Secp256k1</title>
-      <link>https://galoishlee.github.io/tags/secp256k1/</link>
+      <link>https://blog.halois.cn/tags/secp256k1/</link>
       <pubDate>Fri, 12 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/secp256k1/</guid>
+      <guid>https://blog.halois.cn/tags/secp256k1/</guid>
       <description></description>
     </item>
     <item>
       <title>Engineering</title>
-      <link>https://galoishlee.github.io/tags/engineering/</link>
+      <link>https://blog.halois.cn/tags/engineering/</link>
       <pubDate>Wed, 10 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/engineering/</guid>
+      <guid>https://blog.halois.cn/tags/engineering/</guid>
       <description></description>
     </item>
     <item>
       <title>Plonkish</title>
-      <link>https://galoishlee.github.io/tags/plonkish/</link>
+      <link>https://blog.halois.cn/tags/plonkish/</link>
       <pubDate>Wed, 10 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/plonkish/</guid>
+      <guid>https://blog.halois.cn/tags/plonkish/</guid>
       <description></description>
     </item>
     <item>
       <title>Proof-Systems</title>
-      <link>https://galoishlee.github.io/tags/proof-systems/</link>
+      <link>https://blog.halois.cn/tags/proof-systems/</link>
       <pubDate>Wed, 10 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/proof-systems/</guid>
+      <guid>https://blog.halois.cn/tags/proof-systems/</guid>
       <description></description>
     </item>
     <item>
       <title>Soundness</title>
-      <link>https://galoishlee.github.io/tags/soundness/</link>
+      <link>https://blog.halois.cn/tags/soundness/</link>
       <pubDate>Wed, 10 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/soundness/</guid>
+      <guid>https://blog.halois.cn/tags/soundness/</guid>
       <description></description>
     </item>
     <item>
       <title>Zero-Knowledge</title>
-      <link>https://galoishlee.github.io/tags/zero-knowledge/</link>
+      <link>https://blog.halois.cn/tags/zero-knowledge/</link>
       <pubDate>Wed, 10 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/zero-knowledge/</guid>
+      <guid>https://blog.halois.cn/tags/zero-knowledge/</guid>
       <description></description>
     </item>
     <item>
       <title>Zkevm</title>
-      <link>https://galoishlee.github.io/tags/zkevm/</link>
+      <link>https://blog.halois.cn/tags/zkevm/</link>
       <pubDate>Wed, 10 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/zkevm/</guid>
+      <guid>https://blog.halois.cn/tags/zkevm/</guid>
       <description></description>
     </item>
     <item>
       <title>Halo</title>
-      <link>https://galoishlee.github.io/tags/halo/</link>
+      <link>https://blog.halois.cn/tags/halo/</link>
       <pubDate>Tue, 09 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/halo/</guid>
+      <guid>https://blog.halois.cn/tags/halo/</guid>
       <description></description>
     </item>
     <item>
       <title>Ipa</title>
-      <link>https://galoishlee.github.io/tags/ipa/</link>
+      <link>https://blog.halois.cn/tags/ipa/</link>
       <pubDate>Tue, 09 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ipa/</guid>
+      <guid>https://blog.halois.cn/tags/ipa/</guid>
       <description></description>
     </item>
     <item>
       <title>Nova</title>
-      <link>https://galoishlee.github.io/tags/nova/</link>
+      <link>https://blog.halois.cn/tags/nova/</link>
       <pubDate>Tue, 09 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/nova/</guid>
+      <guid>https://blog.halois.cn/tags/nova/</guid>
       <description></description>
     </item>
     <item>
       <title>Recursion</title>
-      <link>https://galoishlee.github.io/tags/recursion/</link>
+      <link>https://blog.halois.cn/tags/recursion/</link>
       <pubDate>Tue, 09 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/recursion/</guid>
+      <guid>https://blog.halois.cn/tags/recursion/</guid>
       <description></description>
     </item>
     <item>
       <title>Custom-Gates</title>
-      <link>https://galoishlee.github.io/tags/custom-gates/</link>
+      <link>https://blog.halois.cn/tags/custom-gates/</link>
       <pubDate>Mon, 08 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/custom-gates/</guid>
+      <guid>https://blog.halois.cn/tags/custom-gates/</guid>
       <description></description>
     </item>
     <item>
       <title>Grand-Product</title>
-      <link>https://galoishlee.github.io/tags/grand-product/</link>
+      <link>https://blog.halois.cn/tags/grand-product/</link>
       <pubDate>Mon, 08 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/grand-product/</guid>
+      <guid>https://blog.halois.cn/tags/grand-product/</guid>
       <description></description>
     </item>
     <item>
       <title>Lookup</title>
-      <link>https://galoishlee.github.io/tags/lookup/</link>
+      <link>https://blog.halois.cn/tags/lookup/</link>
       <pubDate>Mon, 08 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/lookup/</guid>
+      <guid>https://blog.halois.cn/tags/lookup/</guid>
       <description></description>
     </item>
     <item>
       <title>Plonk</title>
-      <link>https://galoishlee.github.io/tags/plonk/</link>
+      <link>https://blog.halois.cn/tags/plonk/</link>
       <pubDate>Mon, 08 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/plonk/</guid>
+      <guid>https://blog.halois.cn/tags/plonk/</guid>
       <description></description>
     </item>
     <item>
       <title>Air</title>
-      <link>https://galoishlee.github.io/tags/air/</link>
+      <link>https://blog.halois.cn/tags/air/</link>
       <pubDate>Sun, 07 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/air/</guid>
+      <guid>https://blog.halois.cn/tags/air/</guid>
       <description></description>
     </item>
     <item>
       <title>Fri</title>
-      <link>https://galoishlee.github.io/tags/fri/</link>
+      <link>https://blog.halois.cn/tags/fri/</link>
       <pubDate>Sun, 07 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/fri/</guid>
+      <guid>https://blog.halois.cn/tags/fri/</guid>
       <description></description>
     </item>
     <item>
       <title>Low-Degree-Testing</title>
-      <link>https://galoishlee.github.io/tags/low-degree-testing/</link>
+      <link>https://blog.halois.cn/tags/low-degree-testing/</link>
       <pubDate>Sun, 07 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/low-degree-testing/</guid>
+      <guid>https://blog.halois.cn/tags/low-degree-testing/</guid>
       <description></description>
     </item>
     <item>
       <title>Stark</title>
-      <link>https://galoishlee.github.io/tags/stark/</link>
+      <link>https://blog.halois.cn/tags/stark/</link>
       <pubDate>Sun, 07 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/stark/</guid>
+      <guid>https://blog.halois.cn/tags/stark/</guid>
       <description></description>
     </item>
     <item>
       <title>Groth16</title>
-      <link>https://galoishlee.github.io/tags/groth16/</link>
+      <link>https://blog.halois.cn/tags/groth16/</link>
       <pubDate>Sat, 06 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/groth16/</guid>
+      <guid>https://blog.halois.cn/tags/groth16/</guid>
       <description></description>
     </item>
     <item>
       <title>Qap</title>
-      <link>https://galoishlee.github.io/tags/qap/</link>
+      <link>https://blog.halois.cn/tags/qap/</link>
       <pubDate>Sat, 06 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/qap/</guid>
+      <guid>https://blog.halois.cn/tags/qap/</guid>
       <description></description>
     </item>
     <item>
       <title>Arithmetization</title>
-      <link>https://galoishlee.github.io/tags/arithmetization/</link>
+      <link>https://blog.halois.cn/tags/arithmetization/</link>
       <pubDate>Thu, 04 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/arithmetization/</guid>
+      <guid>https://blog.halois.cn/tags/arithmetization/</guid>
       <description></description>
     </item>
     <item>
       <title>R1cs</title>
-      <link>https://galoishlee.github.io/tags/r1cs/</link>
+      <link>https://blog.halois.cn/tags/r1cs/</link>
       <pubDate>Thu, 04 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/r1cs/</guid>
+      <guid>https://blog.halois.cn/tags/r1cs/</guid>
       <description></description>
     </item>
     <item>
       <title>Fiat-Shamir</title>
-      <link>https://galoishlee.github.io/tags/fiat-shamir/</link>
+      <link>https://blog.halois.cn/tags/fiat-shamir/</link>
       <pubDate>Wed, 03 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/fiat-shamir/</guid>
+      <guid>https://blog.halois.cn/tags/fiat-shamir/</guid>
       <description></description>
     </item>
     <item>
       <title>Sigma-Protocol</title>
-      <link>https://galoishlee.github.io/tags/sigma-protocol/</link>
+      <link>https://blog.halois.cn/tags/sigma-protocol/</link>
       <pubDate>Wed, 03 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/sigma-protocol/</guid>
+      <guid>https://blog.halois.cn/tags/sigma-protocol/</guid>
       <description></description>
     </item>
     <item>
       <title>Mpkc</title>
-      <link>https://galoishlee.github.io/tags/mpkc/</link>
+      <link>https://blog.halois.cn/tags/mpkc/</link>
       <pubDate>Tue, 02 Dec 2025 16:33:26 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/mpkc/</guid>
+      <guid>https://blog.halois.cn/tags/mpkc/</guid>
       <description></description>
     </item>
     <item>
       <title>Multivariate-Quadratic</title>
-      <link>https://galoishlee.github.io/tags/multivariate-quadratic/</link>
+      <link>https://blog.halois.cn/tags/multivariate-quadratic/</link>
       <pubDate>Tue, 02 Dec 2025 16:33:26 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/multivariate-quadratic/</guid>
+      <guid>https://blog.halois.cn/tags/multivariate-quadratic/</guid>
       <description></description>
     </item>
     <item>
       <title>XL</title>
-      <link>https://galoishlee.github.io/tags/xl/</link>
+      <link>https://blog.halois.cn/tags/xl/</link>
       <pubDate>Tue, 02 Dec 2025 16:33:26 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/xl/</guid>
+      <guid>https://blog.halois.cn/tags/xl/</guid>
       <description></description>
     </item>
     <item>
       <title>Commitment</title>
-      <link>https://galoishlee.github.io/tags/commitment/</link>
+      <link>https://blog.halois.cn/tags/commitment/</link>
       <pubDate>Tue, 02 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/commitment/</guid>
+      <guid>https://blog.halois.cn/tags/commitment/</guid>
       <description></description>
     </item>
     <item>
       <title>Discrete-Log</title>
-      <link>https://galoishlee.github.io/tags/discrete-log/</link>
+      <link>https://blog.halois.cn/tags/discrete-log/</link>
       <pubDate>Tue, 02 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/discrete-log/</guid>
+      <guid>https://blog.halois.cn/tags/discrete-log/</guid>
       <description></description>
     </item>
     <item>
       <title>Pedersen</title>
-      <link>https://galoishlee.github.io/tags/pedersen/</link>
+      <link>https://blog.halois.cn/tags/pedersen/</link>
       <pubDate>Tue, 02 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/pedersen/</guid>
+      <guid>https://blog.halois.cn/tags/pedersen/</guid>
       <description></description>
     </item>
     <item>
       <title>Interactive-Proof</title>
-      <link>https://galoishlee.github.io/tags/interactive-proof/</link>
+      <link>https://blog.halois.cn/tags/interactive-proof/</link>
       <pubDate>Mon, 01 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/interactive-proof/</guid>
+      <guid>https://blog.halois.cn/tags/interactive-proof/</guid>
       <description></description>
     </item>
     <item>
       <title>Math</title>
-      <link>https://galoishlee.github.io/tags/math/</link>
+      <link>https://blog.halois.cn/tags/math/</link>
       <pubDate>Mon, 01 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/math/</guid>
+      <guid>https://blog.halois.cn/tags/math/</guid>
       <description></description>
     </item>
     <item>
       <title>NTT</title>
-      <link>https://galoishlee.github.io/tags/ntt/</link>
+      <link>https://blog.halois.cn/tags/ntt/</link>
       <pubDate>Sat, 09 Aug 2025 15:19:24 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ntt/</guid>
+      <guid>https://blog.halois.cn/tags/ntt/</guid>
       <description></description>
     </item>
     <item>
       <title>Polynomial-Arithmetic</title>
-      <link>https://galoishlee.github.io/tags/polynomial-arithmetic/</link>
+      <link>https://blog.halois.cn/tags/polynomial-arithmetic/</link>
       <pubDate>Sat, 09 Aug 2025 15:19:24 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/polynomial-arithmetic/</guid>
+      <guid>https://blog.halois.cn/tags/polynomial-arithmetic/</guid>
       <description></description>
     </item>
     <item>
       <title>FFT</title>
-      <link>https://galoishlee.github.io/tags/fft/</link>
+      <link>https://blog.halois.cn/tags/fft/</link>
       <pubDate>Fri, 08 Aug 2025 15:19:24 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/fft/</guid>
+      <guid>https://blog.halois.cn/tags/fft/</guid>
       <description></description>
     </item>
     <item>
       <title>Linear-Algebra</title>
-      <link>https://galoishlee.github.io/tags/linear-algebra/</link>
+      <link>https://blog.halois.cn/tags/linear-algebra/</link>
       <pubDate>Sun, 16 Mar 2025 19:37:17 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/linear-algebra/</guid>
+      <guid>https://blog.halois.cn/tags/linear-algebra/</guid>
       <description></description>
     </item>
     <item>
       <title>Uov</title>
-      <link>https://galoishlee.github.io/tags/uov/</link>
+      <link>https://blog.halois.cn/tags/uov/</link>
       <pubDate>Sun, 16 Mar 2025 19:37:17 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/uov/</guid>
+      <guid>https://blog.halois.cn/tags/uov/</guid>
       <description></description>
     </item>
     <item>
       <title>Fault-Attacks</title>
-      <link>https://galoishlee.github.io/tags/fault-attacks/</link>
+      <link>https://blog.halois.cn/tags/fault-attacks/</link>
       <pubDate>Fri, 25 Oct 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/fault-attacks/</guid>
+      <guid>https://blog.halois.cn/tags/fault-attacks/</guid>
       <description></description>
     </item>
     <item>
       <title>Implementation-Security</title>
-      <link>https://galoishlee.github.io/tags/implementation-security/</link>
+      <link>https://blog.halois.cn/tags/implementation-security/</link>
       <pubDate>Fri, 25 Oct 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/implementation-security/</guid>
+      <guid>https://blog.halois.cn/tags/implementation-security/</guid>
       <description></description>
     </item>
     <item>
       <title>Ml-Dsa</title>
-      <link>https://galoishlee.github.io/tags/ml-dsa/</link>
+      <link>https://blog.halois.cn/tags/ml-dsa/</link>
       <pubDate>Fri, 25 Oct 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ml-dsa/</guid>
+      <guid>https://blog.halois.cn/tags/ml-dsa/</guid>
       <description></description>
     </item>
     <item>
       <title>Ml-Kem</title>
-      <link>https://galoishlee.github.io/tags/ml-kem/</link>
+      <link>https://blog.halois.cn/tags/ml-kem/</link>
       <pubDate>Fri, 25 Oct 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ml-kem/</guid>
+      <guid>https://blog.halois.cn/tags/ml-kem/</guid>
       <description></description>
     </item>
     <item>
       <title>AI Security</title>
-      <link>https://galoishlee.github.io/tags/ai-security/</link>
+      <link>https://blog.halois.cn/tags/ai-security/</link>
       <pubDate>Sun, 13 Oct 2024 12:41:37 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ai-security/</guid>
+      <guid>https://blog.halois.cn/tags/ai-security/</guid>
       <description></description>
     </item>
     <item>
       <title>Concrete Security</title>
-      <link>https://galoishlee.github.io/tags/concrete-security/</link>
+      <link>https://blog.halois.cn/tags/concrete-security/</link>
       <pubDate>Wed, 25 Sep 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/concrete-security/</guid>
+      <guid>https://blog.halois.cn/tags/concrete-security/</guid>
       <description></description>
     </item>
     <item>
       <title>Dual Attack</title>
-      <link>https://galoishlee.github.io/tags/dual-attack/</link>
+      <link>https://blog.halois.cn/tags/dual-attack/</link>
       <pubDate>Wed, 25 Sep 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/dual-attack/</guid>
+      <guid>https://blog.halois.cn/tags/dual-attack/</guid>
       <description></description>
     </item>
     <item>
       <title>ABE</title>
-      <link>https://galoishlee.github.io/tags/abe/</link>
+      <link>https://blog.halois.cn/tags/abe/</link>
       <pubDate>Sun, 25 Aug 2024 21:00:08 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/abe/</guid>
+      <guid>https://blog.halois.cn/tags/abe/</guid>
       <description></description>
     </item>
     <item>
       <title>Functional Encryption</title>
-      <link>https://galoishlee.github.io/tags/functional-encryption/</link>
+      <link>https://blog.halois.cn/tags/functional-encryption/</link>
       <pubDate>Sun, 25 Aug 2024 21:00:08 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/functional-encryption/</guid>
+      <guid>https://blog.halois.cn/tags/functional-encryption/</guid>
       <description></description>
     </item>
     <item>
       <title>HIBE</title>
-      <link>https://galoishlee.github.io/tags/hibe/</link>
+      <link>https://blog.halois.cn/tags/hibe/</link>
       <pubDate>Sun, 25 Aug 2024 21:00:08 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/hibe/</guid>
+      <guid>https://blog.halois.cn/tags/hibe/</guid>
       <description></description>
     </item>
     <item>
       <title>IBE</title>
-      <link>https://galoishlee.github.io/tags/ibe/</link>
+      <link>https://blog.halois.cn/tags/ibe/</link>
       <pubDate>Sun, 25 Aug 2024 21:00:08 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/ibe/</guid>
+      <guid>https://blog.halois.cn/tags/ibe/</guid>
       <description></description>
     </item>
     <item>
       <title>Trapdoor Delegation</title>
-      <link>https://galoishlee.github.io/tags/trapdoor-delegation/</link>
+      <link>https://blog.halois.cn/tags/trapdoor-delegation/</link>
       <pubDate>Sun, 25 Aug 2024 21:00:08 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/trapdoor-delegation/</guid>
+      <guid>https://blog.halois.cn/tags/trapdoor-delegation/</guid>
       <description></description>
     </item>
     <item>
       <title>Adversarial-Examples</title>
-      <link>https://galoishlee.github.io/tags/adversarial-examples/</link>
+      <link>https://blog.halois.cn/tags/adversarial-examples/</link>
       <pubDate>Sat, 27 Jul 2024 19:07:08 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/adversarial-examples/</guid>
+      <guid>https://blog.halois.cn/tags/adversarial-examples/</guid>
       <description></description>
     </item>
     <item>
       <title>FHE</title>
-      <link>https://galoishlee.github.io/tags/fhe/</link>
+      <link>https://blog.halois.cn/tags/fhe/</link>
       <pubDate>Thu, 25 Jul 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/fhe/</guid>
+      <guid>https://blog.halois.cn/tags/fhe/</guid>
       <description></description>
     </item>
     <item>
       <title>Gadget Decomposition</title>
-      <link>https://galoishlee.github.io/tags/gadget-decomposition/</link>
+      <link>https://blog.halois.cn/tags/gadget-decomposition/</link>
       <pubDate>Thu, 25 Jul 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/gadget-decomposition/</guid>
+      <guid>https://blog.halois.cn/tags/gadget-decomposition/</guid>
       <description></description>
     </item>
     <item>
       <title>Key Switching</title>
-      <link>https://galoishlee.github.io/tags/key-switching/</link>
+      <link>https://blog.halois.cn/tags/key-switching/</link>
       <pubDate>Thu, 25 Jul 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/key-switching/</guid>
+      <guid>https://blog.halois.cn/tags/key-switching/</guid>
       <description></description>
     </item>
     <item>
       <title>Relinearization</title>
-      <link>https://galoishlee.github.io/tags/relinearization/</link>
+      <link>https://blog.halois.cn/tags/relinearization/</link>
       <pubDate>Thu, 25 Jul 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/relinearization/</guid>
+      <guid>https://blog.halois.cn/tags/relinearization/</guid>
       <description></description>
     </item>
     <item>
       <title>Dilithium</title>
-      <link>https://galoishlee.github.io/tags/dilithium/</link>
+      <link>https://blog.halois.cn/tags/dilithium/</link>
       <pubDate>Sat, 22 Jun 2024 13:37:52 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/dilithium/</guid>
+      <guid>https://blog.halois.cn/tags/dilithium/</guid>
       <description></description>
     </item>
     <item>
       <title>SIS</title>
-      <link>https://galoishlee.github.io/tags/sis/</link>
+      <link>https://blog.halois.cn/tags/sis/</link>
       <pubDate>Thu, 20 Jun 2024 18:54:57 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/sis/</guid>
+      <guid>https://blog.halois.cn/tags/sis/</guid>
       <description></description>
     </item>
     <item>
       <title>LCG</title>
-      <link>https://galoishlee.github.io/tags/lcg/</link>
+      <link>https://blog.halois.cn/tags/lcg/</link>
       <pubDate>Sat, 06 Apr 2024 20:43:19 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/lcg/</guid>
+      <guid>https://blog.halois.cn/tags/lcg/</guid>
       <description></description>
     </item>
     <item>
       <title>JWT</title>
-      <link>https://galoishlee.github.io/tags/jwt/</link>
+      <link>https://blog.halois.cn/tags/jwt/</link>
       <pubDate>Thu, 04 Apr 2024 23:26:22 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/jwt/</guid>
+      <guid>https://blog.halois.cn/tags/jwt/</guid>
       <description></description>
     </item>
     <item>
       <title>Symmetric-Polynomials</title>
-      <link>https://galoishlee.github.io/tags/symmetric-polynomials/</link>
+      <link>https://blog.halois.cn/tags/symmetric-polynomials/</link>
       <pubDate>Thu, 04 Apr 2024 15:41:57 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/symmetric-polynomials/</guid>
+      <guid>https://blog.halois.cn/tags/symmetric-polynomials/</guid>
       <description></description>
     </item>
     <item>
       <title>Git</title>
-      <link>https://galoishlee.github.io/tags/git/</link>
+      <link>https://blog.halois.cn/tags/git/</link>
       <pubDate>Thu, 04 Apr 2024 15:06:59 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/git/</guid>
+      <guid>https://blog.halois.cn/tags/git/</guid>
       <description></description>
     </item>
     <item>
       <title>SVP</title>
-      <link>https://galoishlee.github.io/tags/svp/</link>
+      <link>https://blog.halois.cn/tags/svp/</link>
       <pubDate>Wed, 14 Jun 2023 16:10:25 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/svp/</guid>
+      <guid>https://blog.halois.cn/tags/svp/</guid>
       <description></description>
     </item>
     <item>
       <title>安装</title>
-      <link>https://galoishlee.github.io/tags/installation/</link>
+      <link>https://blog.halois.cn/tags/installation/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/installation/</guid>
+      <guid>https://blog.halois.cn/tags/installation/</guid>
       <description></description>
     </item>
     <item>
       <title>内容</title>
-      <link>https://galoishlee.github.io/tags/content/</link>
+      <link>https://blog.halois.cn/tags/content/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/content/</guid>
+      <guid>https://blog.halois.cn/tags/content/</guid>
       <description></description>
     </item>
     <item>
       <title>配置</title>
-      <link>https://galoishlee.github.io/tags/configuration/</link>
+      <link>https://blog.halois.cn/tags/configuration/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/tags/configuration/</guid>
+      <guid>https://blog.halois.cn/tags/configuration/</guid>
       <description></description>
     </item>
   </channel>

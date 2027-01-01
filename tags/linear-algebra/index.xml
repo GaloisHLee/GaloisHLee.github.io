@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Linear-Algebra on As it was</title>
-    <link>https://galoishlee.github.io/tags/linear-algebra/</link>
+    <link>https://blog.halois.cn/tags/linear-algebra/</link>
     <description>Recent content in Linear-Algebra on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,13 +10,13 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/linear-algebra/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/linear-algebra/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Vectorspace Matters</title>
-      <link>https://galoishlee.github.io/vectorspace-matters/</link>
+      <link>https://blog.halois.cn/vectorspace-matters/</link>
       <pubDate>Sun, 16 Mar 2025 19:37:17 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/vectorspace-matters/</guid>
-      <description>&lt;h1 id=&#34;by-which-to-rule-them-all&#34;&gt;By which to Rule Them All&lt;/h1&gt;&#xA;&lt;p&gt;&lt;img&#xA;        class=&#34;lazyload&#34;&#xA;        src=&#34;https://galoishlee.github.io/svg/loading.min.svg&#34;&#xA;        data-src=&#34;https://s2.loli.net/2025/05/31/aQTjd6EszcOlPFS.png&#34;&#xA;        data-srcset=&#34;https://s2.loli.net/2025/05/31/aQTjd6EszcOlPFS.png, https://s2.loli.net/2025/05/31/aQTjd6EszcOlPFS.png 1.5x, https://s2.loli.net/2025/05/31/aQTjd6EszcOlPFS.png 2x&#34;&#xA;        data-sizes=&#34;auto&#34;&#xA;        alt=&#34;https://s2.loli.net/2025/05/31/aQTjd6EszcOlPFS.png&#34;&#xA;        title=&#34;image-20250531210616440&#34; /&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;上回书说到 UOV &amp;hellip;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+      <guid>https://blog.halois.cn/vectorspace-matters/</guid>
+      <description>&lt;h1 id=&#34;by-which-to-rule-them-all&#34;&gt;By which to Rule Them All&lt;/h1&gt;&#xA;&lt;p&gt;&lt;img&#xA;        class=&#34;lazyload&#34;&#xA;        src=&#34;https://blog.halois.cn/svg/loading.min.svg&#34;&#xA;        data-src=&#34;https://s2.loli.net/2025/05/31/aQTjd6EszcOlPFS.png&#34;&#xA;        data-srcset=&#34;https://s2.loli.net/2025/05/31/aQTjd6EszcOlPFS.png, https://s2.loli.net/2025/05/31/aQTjd6EszcOlPFS.png 1.5x, https://s2.loli.net/2025/05/31/aQTjd6EszcOlPFS.png 2x&#34;&#xA;        data-sizes=&#34;auto&#34;&#xA;        alt=&#34;https://s2.loli.net/2025/05/31/aQTjd6EszcOlPFS.png&#34;&#xA;        title=&#34;image-20250531210616440&#34; /&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;上回书说到 UOV &amp;hellip;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
     </item>
   </channel>
 </rss>

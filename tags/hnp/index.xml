@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Hnp on As it was</title>
-    <link>https://galoishlee.github.io/tags/hnp/</link>
+    <link>https://blog.halois.cn/tags/hnp/</link>
     <description>Recent content in Hnp on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,26 +10,26 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/hnp/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/hnp/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Bleichenbacher 攻击的格视角：从 Padding Oracle 到有界模方程</title>
-      <link>https://galoishlee.github.io/bleichenbacher-padding-oracle-lattice/</link>
+      <link>https://blog.halois.cn/bleichenbacher-padding-oracle-lattice/</link>
       <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/bleichenbacher-padding-oracle-lattice/</guid>
-      <description>&lt;p&gt;一个解密端只回答“格式对不对”，为什么足以恢复 RSA 明文？Bleichenbacher 攻击的关键是：对密文乘上一个公开可计算的因子，就能让解密端检查未知明文的一个已知倍数。正响应随后变成区间约束，也可以写成共享未知数的有界模方程。&lt;/p&gt;&#xA;&lt;p&gt;这篇笔记沿着这条方程链重建原始自适应攻击和格解释。编码给出的界是精确的；需要多少正响应样本，依赖采样模型；格算法是否恢复，还取决于基和误差方向。把这三件事分开，才能读懂文献里的 16 bit、40/80 个样本，以及 LLL 后为什么还需要 Babai。&lt;/p&gt;</description>
+      <guid>https://blog.halois.cn/bleichenbacher-padding-oracle-lattice/</guid>
+      <description>&lt;p&gt;解密端只回答“格式对不对”，为什么足以恢复 RSA 明文？Bleichenbacher 攻击的支点在于利用密文乘法探测明文。对密文乘上一个公开因子，就能让解密端检验未知明文的已知倍数，而每次正响应既能化作明文的区间约束，也可以写成共享未知数的有界模方程。&lt;/p&gt;&#xA;&lt;p&gt;本文沿着这条线索展开原始自适应攻击与格约简视角。编码范围给出精确的代数约束，正响应的查询开销取决于采样模型，而格算法能否恢复明文还要看约简基质量与误差方向。把这三层拆开，文献里反复出现的 16 bit 泄漏、40/80 个样本以及 LLL 之后为何仍需 Babai，各自的位置才会清晰。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Automated Coppersmith 的渐近界：线性规划对偶与一个精确 SageMath 实现</title>
-      <link>https://galoishlee.github.io/auto-coppersmith-lp-asymptotics/</link>
+      <link>https://blog.halois.cn/auto-coppersmith-lp-asymptotics/</link>
       <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/auto-coppersmith-lp-asymptotics/</guid>
-      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Reading: Ding et al., ePrint 2026/1027。本文只处理一个问题：Automated Coppersmith 的 shift 选择为什么在缩放后变成线性规划，以及 Theorem 4 中的渐近系数如何写成 \(P\) 上的积分。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;主链为：shift 可行性 → 逐点 ILP → 缩放 LP → 对偶分片 → Ehrhart 积分。实现部分检查 &lt;code&gt;auto-copper&lt;/code&gt; 如何用精确有理数计算对偶顶点、满维单元格与积分，并用有限参数例子核对 Algorithm 2。&lt;/p&gt;</description>
+      <guid>https://blog.halois.cn/auto-coppersmith-lp-asymptotics/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Reading: Ding et al., ePrint 2026/1027。本文拆解两个问题：Automated Coppersmith 的 shift 选择为何在缩放后退化为线性规划，以及 Theorem 4 的渐近系数如何写成 \(P\) 上的积分。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;推导主链是 shift 可行性 → 逐点 ILP → 缩放 LP → 对偶分片 → Ehrhart 积分。实现部分核对 &lt;code&gt;auto-copper&lt;/code&gt; 用精确有理数算对偶顶点、满维单元格与积分的过程，并用有限参数例子验证 Algorithm 2。&lt;/p&gt;</description>
     </item>
     <item>
       <title>椭圆曲线签名的安全性分析：从 ECDLP 到 HNP、EC-HNP 与 EHNP</title>
-      <link>https://galoishlee.github.io/ecc-security-hnp-ehnp/</link>
+      <link>https://blog.halois.cn/ecc-security-hnp-ehnp/</link>
       <pubDate>Sat, 13 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/ecc-security-hnp-ehnp/</guid>
+      <guid>https://blog.halois.cn/ecc-security-hnp-ehnp/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文从 ECDSA 方程构造 bounded-nonce-error 的 HNP/CVP instance，再说明 EC-HNP、EHNP 与真实 signer leakage 的适用边界。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;&lt;code&gt;ECDLP security assumption&lt;/code&gt; 是曲线层基线。wallet and signing implementations 若泄漏 nonce 的偏置、部分位或 side-channel trace，攻击目标会转化为多条共享私钥的近似模线性关系。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
   </channel>

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Lattice on As it was</title>
-    <link>https://galoishlee.github.io/tags/lattice/</link>
+    <link>https://blog.halois.cn/tags/lattice/</link>
     <description>Recent content in Lattice on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,131 +10,131 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/lattice/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/lattice/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Bleichenbacher 攻击的格视角：从 Padding Oracle 到有界模方程</title>
-      <link>https://galoishlee.github.io/bleichenbacher-padding-oracle-lattice/</link>
+      <link>https://blog.halois.cn/bleichenbacher-padding-oracle-lattice/</link>
       <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/bleichenbacher-padding-oracle-lattice/</guid>
-      <description>&lt;p&gt;一个解密端只回答“格式对不对”，为什么足以恢复 RSA 明文？Bleichenbacher 攻击的关键是：对密文乘上一个公开可计算的因子，就能让解密端检查未知明文的一个已知倍数。正响应随后变成区间约束，也可以写成共享未知数的有界模方程。&lt;/p&gt;&#xA;&lt;p&gt;这篇笔记沿着这条方程链重建原始自适应攻击和格解释。编码给出的界是精确的；需要多少正响应样本，依赖采样模型；格算法是否恢复，还取决于基和误差方向。把这三件事分开，才能读懂文献里的 16 bit、40/80 个样本，以及 LLL 后为什么还需要 Babai。&lt;/p&gt;</description>
+      <guid>https://blog.halois.cn/bleichenbacher-padding-oracle-lattice/</guid>
+      <description>&lt;p&gt;解密端只回答“格式对不对”，为什么足以恢复 RSA 明文？Bleichenbacher 攻击的支点在于利用密文乘法探测明文。对密文乘上一个公开因子，就能让解密端检验未知明文的已知倍数，而每次正响应既能化作明文的区间约束，也可以写成共享未知数的有界模方程。&lt;/p&gt;&#xA;&lt;p&gt;本文沿着这条线索展开原始自适应攻击与格约简视角。编码范围给出精确的代数约束，正响应的查询开销取决于采样模型，而格算法能否恢复明文还要看约简基质量与误差方向。把这三层拆开，文献里反复出现的 16 bit 泄漏、40/80 个样本以及 LLL 之后为何仍需 Babai，各自的位置才会清晰。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Automated Coppersmith 的渐近界：线性规划对偶与一个精确 SageMath 实现</title>
-      <link>https://galoishlee.github.io/auto-coppersmith-lp-asymptotics/</link>
+      <link>https://blog.halois.cn/auto-coppersmith-lp-asymptotics/</link>
       <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/auto-coppersmith-lp-asymptotics/</guid>
-      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Reading: Ding et al., ePrint 2026/1027。本文只处理一个问题：Automated Coppersmith 的 shift 选择为什么在缩放后变成线性规划，以及 Theorem 4 中的渐近系数如何写成 \(P\) 上的积分。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;主链为：shift 可行性 → 逐点 ILP → 缩放 LP → 对偶分片 → Ehrhart 积分。实现部分检查 &lt;code&gt;auto-copper&lt;/code&gt; 如何用精确有理数计算对偶顶点、满维单元格与积分，并用有限参数例子核对 Algorithm 2。&lt;/p&gt;</description>
+      <guid>https://blog.halois.cn/auto-coppersmith-lp-asymptotics/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Reading: Ding et al., ePrint 2026/1027。本文拆解两个问题：Automated Coppersmith 的 shift 选择为何在缩放后退化为线性规划，以及 Theorem 4 的渐近系数如何写成 \(P\) 上的积分。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;推导主链是 shift 可行性 → 逐点 ILP → 缩放 LP → 对偶分片 → Ehrhart 积分。实现部分核对 &lt;code&gt;auto-copper&lt;/code&gt; 用精确有理数算对偶顶点、满维单元格与积分的过程，并用有限参数例子验证 Algorithm 2。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Module Lattice Security (Part I) 论文讲义：从 Weber 猜想到 RLWE/MLWE 安全性</title>
-      <link>https://galoishlee.github.io/module-lattice-security-weber-k12/</link>
+      <link>https://blog.halois.cn/module-lattice-security-weber-k12/</link>
       <pubDate>Mon, 20 Jul 2026 21:35:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/module-lattice-security-weber-k12/</guid>
+      <guid>https://blog.halois.cn/module-lattice-security-weber-k12/</guid>
       <description>&lt;p&gt;Reading: &lt;em&gt;Module Lattice Security (Part I): Unconditional Verification of Weber&amp;rsquo;s Conjecture for k&amp;lt;=12&lt;/em&gt; (arXiv:2604.15858v2).&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;论文主结论：&lt;/strong&gt; 作者证明了对 \(k \le 12\)，与 \(2^{k+1}\)-次单位根相关的 maximal real cyclotomic subfield 的 class number 满足 \(h_k = 1\)。这给出了一个对当前密码学相关参数区间足够强的、无条件的 Weber conjecture 验证结果。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;这份讲义的重点：&lt;/strong&gt; 不是把论文从头翻成中文，而是回答四个更难的问题：为什么 class number one 会突然进入 RLWE / MLWE / module lattice 语境；Section 3 的证明链到底如何接起来；Algorithm 1 为什么足以给出 unconditional verification；以及一个代数基础一般的密码学读者究竟该补哪些知识，才可能独立读懂这篇论文。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;建议读法：&lt;/strong&gt; 先读本文的“导读、阅读路线、数学补丁、符号表”，再进入逐章精读。若直接冲进论文 Section 2，大概率会在 class group eigenspace、cyclotomic units、generalized Bernoulli numbers 和 Herbrand theorem 这些点上同时卡住。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Solving LWE with Independent Hints about Secret and Errors — Lu, Feng, Pan (2025)</title>
-      <link>https://galoishlee.github.io/lattice-hints-lu2025/</link>
+      <link>https://blog.halois.cn/lattice-hints-lu2025/</link>
       <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-hints-lu2025/</guid>
+      <guid>https://blog.halois.cn/lattice-hints-lu2025/</guid>
       <description>&lt;p&gt;Reading: Lu, Feng, Pan (2025). &lt;em&gt;Solving LWE with Independent Hints about Secret and Errors.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;问题设定：&lt;/strong&gt; 给定 LWE 实例 \((A, \mathbf{b} = \mathbf{s}A + \mathbf{e} \bmod q)\) 和一组精确的侧信道 hint（关于 \(\mathbf{s}\) 或 \(\mathbf{e}\) 的内积值），构造 primal attack 格基进行密钥恢复。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;本文的改进：&lt;/strong&gt; 将 Nowakowski-May (ASIACRYPT 2023) 嵌入 hint 时使用的 LLL 约简替换为 Hermite 标准型（HNF）——一个多项式次数更低的整数线性代数操作。Kyber512 上 234 个完美 hint 的基构造从 2.16 小时降至 0.35 小时。格基维度与行列式与 MN23 等价，对完美 hint 行列式略有增大。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;本笔记关注：&lt;/strong&gt; (1) 构造链——hint 转为 lattice hint 后如何通过矩阵乘法嵌入 primal attack 格基；(2) HNF 比 LLL 快在哪——多项式次数的差距及其工程含义；(3) 论文未说但值得追问的部分——带噪 hint、联合 hint、attack pipeline 完整评测的缺失。&lt;/p&gt;</description>
     </item>
     <item>
       <title>NPI</title>
-      <link>https://galoishlee.github.io/nip/</link>
+      <link>https://blog.halois.cn/nip/</link>
       <pubDate>Wed, 27 Aug 2025 16:51:16 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/nip/</guid>
+      <guid>https://blog.halois.cn/nip/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Note:Noisy Polynomial Interpolation Problem&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
     </item>
     <item>
       <title>Lattice Part 10: Implementation Fault Lines in Lattice Cryptography</title>
-      <link>https://galoishlee.github.io/lattice-part-10/</link>
+      <link>https://blog.halois.cn/lattice-part-10/</link>
       <pubDate>Fri, 25 Oct 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-10/</guid>
+      <guid>https://blog.halois.cn/lattice-part-10/</guid>
       <description>&lt;p&gt;Reading: Peikert&amp;rsquo;s survey as the wide-angle frame&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;, NTRU Prime&amp;rsquo;s attack-surface language&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;, NIST&amp;rsquo;s standardized ML-KEM / ML-DSA interfaces&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;, and the implementation-attack papers that target Kyber, BLISS, Falcon, and lattice decapsulation itself&lt;sup id=&#34;fnref:5&#34;&gt;&lt;a href=&#34;#fn:5&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;5&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:6&#34;&gt;&lt;a href=&#34;#fn:6&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;6&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:7&#34;&gt;&lt;a href=&#34;#fn:7&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;7&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:8&#34;&gt;&lt;a href=&#34;#fn:8&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;8&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:9&#34;&gt;&lt;a href=&#34;#fn:9&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;9&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:10&#34;&gt;&lt;a href=&#34;#fn:10&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;10&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:11&#34;&gt;&lt;a href=&#34;#fn:11&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;11&lt;/a&gt;&lt;/sup&gt;. Part 10 closes the lattice subseries at the only boundary that really matters in deployment: proof-level security is about an abstract construction, while deployed security is about the arithmetic, randomness, control flow, and fault behavior that actually reach silicon.&lt;/p&gt;&#xA;&lt;p&gt;From Parts 0-3, read every deployed scheme as a concrete implementation of modular lattice relations over short coefficient vectors. Structured rings and modules buy compactness because multiplication becomes regular and sampling stays cheap enough to ship. The same structure also narrows the implementation surface into a few hot loops: NTT butterflies, modular reductions, coefficient compression, rejection tests, hint generation, and decapsulation compares. Those loops are exactly where timing, power, cache behavior, and induced faults start to expose data that the proof never modeled.&lt;/p&gt;&#xA;&lt;p&gt;The useful split is therefore not &amp;ldquo;lattices have side channels too.&amp;rdquo; That is too generic to help. The useful split is KEM versus signature. A KEM exposes a decapsulation oracle whose correctness margins and implicit rejection logic can be probed adaptively. A signature scheme exposes a signing loop whose sampler and abort logic must maintain the right distribution across many signatures under one long-term key. Same hardness family, different failure physics.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 9: Concrete Security of Lattice Schemes — Primal, Dual, BKZ</title>
-      <link>https://galoishlee.github.io/lattice-part-9/</link>
+      <link>https://blog.halois.cn/lattice-part-9/</link>
       <pubDate>Wed, 25 Sep 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-9/</guid>
+      <guid>https://blog.halois.cn/lattice-part-9/</guid>
       <description>&lt;p&gt;Reading: Peikert&amp;rsquo;s survey as the wide-angle frame&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;, Albrecht-Player-Scott for concrete-LWE attack modeling&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;, Chen-Nguyen for BKZ quality heuristics&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;, the Homomorphic Encryption Standard for published parameter-table practice&lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;, and the LWE Estimator for the operational interface between these papers and actual numbers&lt;sup id=&#34;fnref:5&#34;&gt;&lt;a href=&#34;#fn:5&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;5&lt;/a&gt;&lt;/sup&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Parts 0-3 fixed the geometric vocabulary: bases, reduced bases, SVP/CVP, cosets, and short modular witnesses. A deployed lattice scheme then adds concrete parameters such as dimension, modulus, secret distribution, error distribution, and sample count. None of those symbols, by itself, proves that one parameter set costs an attacker $2^{128}$ steps. That last sentence is not a theorem output. It is an attacker model layered on top of the theorem.&lt;/p&gt;&#xA;&lt;p&gt;So this chapter stays on the attacker side of the interface. The real objects are primal attacks, dual attacks, BKZ block size, root-Hermite factor, and the estimator-style chain that turns $(n,q,\chi,k,m)$ into a work factor only after a long list of modeling decisions has been fixed.&lt;/p&gt;&#xA;&lt;p&gt;This chapter therefore separates asymptotic hardness claims from concrete parameter-setting practice. It defines primal and dual attack viewpoints clearly, then uses concrete security estimation and attack-cost modeling to map parameter choices to attack-cost estimates.&lt;/p&gt;&#xA;&lt;p&gt;In that exact sense, the goal is to connect BKZ quality assumptions to concrete lattice-scheme security reasoning rather than to repeat a security badge from the reduction side.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 8: Identity-Based and Functional Encryption From Lattices</title>
-      <link>https://galoishlee.github.io/lattice-part-8/</link>
+      <link>https://blog.halois.cn/lattice-part-8/</link>
       <pubDate>Sun, 25 Aug 2024 21:00:08 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-8/</guid>
+      <guid>https://blog.halois.cn/lattice-part-8/</guid>
       <description>&lt;p&gt;Reading: Peikert&amp;rsquo;s survey is the right wide-angle backbone here because it keeps advanced lattice constructions on one trapdoor-and-sampling axis instead of letting IBE, ABE, and FE turn into unrelated acronyms.&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; Boneh-Shoup is useful for a second reason: it separates public-key encryption, identity-based encryption, attribute-based encryption, and functional encryption at the interface level before we even choose lattices.&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;p&gt;The only extra primitive beyond Parts 0-3 is GPV-style trapdoor sampling: a hidden short basis is not merely evidence for a hard relation; it is a usable interface for sampling short preimages.&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt; Once that interface exists, the next question is forced: can decryption authority be derived, specialized, or delegated instead of being one monolithic secret key?&lt;/p&gt;&#xA;&lt;p&gt;That is the organizing mechanism of this chapter. IBE, HIBE, ABE, and FE are different answers to the same question: given a master trapdoor, what short secret material can we derive for a public label, a hierarchy path, an attribute policy, or a function key, and what exactly should that derived key be allowed to recover?&lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:5&#34;&gt;&lt;a href=&#34;#fn:5&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;5&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:6&#34;&gt;&lt;a href=&#34;#fn:6&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;6&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 7: Gadget Decomposition and Fully Homomorphic Encryption</title>
-      <link>https://galoishlee.github.io/lattice-part-7/</link>
+      <link>https://blog.halois.cn/lattice-part-7/</link>
       <pubDate>Thu, 25 Jul 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-7/</guid>
+      <guid>https://blog.halois.cn/lattice-part-7/</guid>
       <description>&lt;p&gt;Reading: Peikert&amp;rsquo;s wide-angle survey for the lattice backbone&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;, Brakerski&amp;rsquo;s FHE survey for the leveled-to-full control argument&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;, and the Gentry / BGV / BV / GSW / FV papers for the actual mechanism&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:5&#34;&gt;&lt;a href=&#34;#fn:5&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;5&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:6&#34;&gt;&lt;a href=&#34;#fn:6&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;6&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:7&#34;&gt;&lt;a href=&#34;#fn:7&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;7&lt;/a&gt;&lt;/sup&gt;. Beyond Parts 0-3, the only extra objects needed here are introduced locally: noisy LWE-style decryptions, structured ring or module arithmetic, gadget bases, and evaluation keys. Part 7 is where those objects become one controlled evaluation procedure.&lt;/p&gt;&#xA;&lt;p&gt;The procedure fails at a very specific point. Addition keeps decryption inside the same noisy linear relation. Multiplication does not. It lifts the decryption equation from a linear secret-key basis to a higher-degree basis, enlarges the ciphertext object, and spends decoding margin at the same time. If FHE is to support general evaluation, it needs a control layer exactly at that break.&lt;/p&gt;&#xA;&lt;p&gt;That control layer is gadget decomposition plus evaluation keys. Once that interface is explicit, key switching becomes a noisy basis change, relinearization becomes the special case that removes post-multiplication secret-key degree, and the leveled-versus-fully-homomorphic split becomes a question of whether the noise budget can be managed forever or only up to a fixed depth.&lt;sup id=&#34;fnref1:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 6: Lattice Trapdoors and Signatures — GPV, Falcon, Dilithium</title>
-      <link>https://galoishlee.github.io/lattice-part-6/</link>
+      <link>https://blog.halois.cn/lattice-part-6/</link>
       <pubDate>Sat, 22 Jun 2024 13:37:52 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-6/</guid>
+      <guid>https://blog.halois.cn/lattice-part-6/</guid>
       <description>&lt;p&gt;Reading path: Micciancio-Regev 的 survey / lecture-note 主线&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;，再接 GPV&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;、Lyubashevsky 的 trapdoor-free signature line&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;、Falcon&lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt; 与 Dilithium&lt;sup id=&#34;fnref:5&#34;&gt;&lt;a href=&#34;#fn:5&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;5&lt;/a&gt;&lt;/sup&gt;。这一篇只讨论结构，不写成 NIST 结果综述。&lt;/p&gt;&#xA;&lt;p&gt;Part 4 和 Part 5 讲的是 hardness 如何支撑 encryption 与 KEM：SIS / LWE 给出难解关系，RLWE / MLWE / NTRU 给出更适合实现的结构。Part 6 反过来问另一个问题。假设已经有困难问题了，signer 到底靠什么持续生成“可验证而且足够短”的 witness？&lt;/p&gt;&#xA;&lt;p&gt;这是签名线和加密线分叉的地方。加密只要求 honest party 能解码；签名要求 honest signer 主动制造一个受控分布的短向量，而且这个过程不能把 trapdoor 本身逐次泄露出去。于是短基、陪集、预像采样、Gaussian sampling、Fiat-Shamir with aborts 会在这一篇同时出现。&lt;/p&gt;&#xA;&lt;p&gt;Working thesis: lattice signatures need more than encryption hardness. They need a mechanism for distribution-controlled short witness generation.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 5: Structured Lattices in Practice — Ring-LWE, Module-LWE, NTRU, Kyber</title>
-      <link>https://galoishlee.github.io/lattice-part-5/</link>
+      <link>https://blog.halois.cn/lattice-part-5/</link>
       <pubDate>Fri, 21 Jun 2024 14:40:26 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-5/</guid>
+      <guid>https://blog.halois.cn/lattice-part-5/</guid>
       <description>&lt;p&gt;Reading: Peikert’s survey spine&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;, Regev’s lecture-note framing&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;, and the primary RLWE / Module-LWE / Kyber / NTRU papers&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:5&#34;&gt;&lt;a href=&#34;#fn:5&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;5&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:6&#34;&gt;&lt;a href=&#34;#fn:6&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;6&lt;/a&gt;&lt;/sup&gt; are enough to keep the taxonomy straight.&lt;/p&gt;&#xA;&lt;p&gt;Part 4 already fixed the baseline: LWE is noisy linear algebra, and the noise is what blocks elimination. Part 5 asks a different question. If the hard core is already there, what do we gain by forcing that core to live inside a quotient ring or a module?&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 4: From SIS/ISIS to LWE</title>
-      <link>https://galoishlee.github.io/lattice-part-4/</link>
+      <link>https://blog.halois.cn/lattice-part-4/</link>
       <pubDate>Thu, 20 Jun 2024 18:54:57 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-4/</guid>
+      <guid>https://blog.halois.cn/lattice-part-4/</guid>
       <description>&lt;p&gt;Micciancio-Regev’s lecture-note framing&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;, Regev’s 2005 reduction&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;, and Peikert’s 2009 encryption perspective&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt; are the three anchors for this bridge chapter.&lt;/p&gt;&#xA;&lt;p&gt;Part 0-3 already gave the lattice side: basis reduction, CVP/Babai intuition, SIS, and ISIS. Here we change only one ingredient, but it changes the entire cryptographic surface. The goal is to stabilize plain LWE first, not to preview structured lattices yet.&lt;/p&gt;</description>
     </item>
     <item>
       <title>WayToCoppersmith0x01</title>
-      <link>https://galoishlee.github.io/waytocoppersmith0x01/</link>
+      <link>https://blog.halois.cn/waytocoppersmith0x01/</link>
       <pubDate>Tue, 04 Jun 2024 19:48:51 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/waytocoppersmith0x01/</guid>
+      <guid>https://blog.halois.cn/waytocoppersmith0x01/</guid>
       <description>&lt;p&gt;&lt;strong&gt;Solving Small root for Modular Bivariate Polynomial&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Coron&amp;rsquo;s Technique&lt;/strong&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>WayToCoppersmith0x00</title>
-      <link>https://galoishlee.github.io/waytocoppersmith-0x00/</link>
+      <link>https://blog.halois.cn/waytocoppersmith-0x00/</link>
       <pubDate>Sun, 26 May 2024 15:10:32 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/waytocoppersmith-0x00/</guid>
+      <guid>https://blog.halois.cn/waytocoppersmith-0x00/</guid>
       <description>&lt;h1 id=&#34;re从零开始的crypto生活&#34;&gt;RE:从零开始的crypto生活&lt;/h1&gt;</description>
     </item>
     <item>
       <title>Lattice Part 3</title>
-      <link>https://galoishlee.github.io/lattice-part-3/</link>
+      <link>https://blog.halois.cn/lattice-part-3/</link>
       <pubDate>Sun, 18 Jun 2023 16:57:25 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-3/</guid>
-      <description>&lt;p&gt;&lt;img&#xA;        class=&#34;lazyload&#34;&#xA;        src=&#34;https://galoishlee.github.io/svg/loading.min.svg&#34;&#xA;        data-src=&#34;https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png&#34;&#xA;        data-srcset=&#34;https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png, https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png 1.5x, https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png 2x&#34;&#xA;        data-sizes=&#34;auto&#34;&#xA;        alt=&#34;https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png&#34;&#xA;        title=&#34;image-20240618170231600&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Begin with Knapsack.&lt;/p&gt;&#xA;&lt;p&gt;Note from CS355 &amp;amp; Regev.&lt;/p&gt;</description>
+      <guid>https://blog.halois.cn/lattice-part-3/</guid>
+      <description>&lt;p&gt;&lt;img&#xA;        class=&#34;lazyload&#34;&#xA;        src=&#34;https://blog.halois.cn/svg/loading.min.svg&#34;&#xA;        data-src=&#34;https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png&#34;&#xA;        data-srcset=&#34;https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png, https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png 1.5x, https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png 2x&#34;&#xA;        data-sizes=&#34;auto&#34;&#xA;        alt=&#34;https://s2.loli.net/2024/06/18/761wKDsinOXQSpk.png&#34;&#xA;        title=&#34;image-20240618170231600&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Begin with Knapsack.&lt;/p&gt;&#xA;&lt;p&gt;Note from CS355 &amp;amp; Regev.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 2</title>
-      <link>https://galoishlee.github.io/lattice-part-2/</link>
+      <link>https://blog.halois.cn/lattice-part-2/</link>
       <pubDate>Wed, 14 Jun 2023 16:10:25 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-2/</guid>
+      <guid>https://blog.halois.cn/lattice-part-2/</guid>
       <description>&lt;p&gt;&lt;strong&gt;Describe an approximation algorithm to the Closest Vector Prolem.&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;While LLL for SVP.&lt;/strong&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 1</title>
-      <link>https://galoishlee.github.io/lattice-part-1/</link>
+      <link>https://blog.halois.cn/lattice-part-1/</link>
       <pubDate>Fri, 26 May 2023 00:02:20 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-1/</guid>
-      <description>&lt;p&gt;&lt;img&#xA;        class=&#34;lazyload&#34;&#xA;        src=&#34;https://galoishlee.github.io/svg/loading.min.svg&#34;&#xA;        data-src=&#34;https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png&#34;&#xA;        data-srcset=&#34;https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png, https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png 1.5x, https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png 2x&#34;&#xA;        data-sizes=&#34;auto&#34;&#xA;        alt=&#34;https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png&#34;&#xA;        title=&#34;image-20240613204948885&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Regev讲义学习笔记&lt;/p&gt;</description>
+      <guid>https://blog.halois.cn/lattice-part-1/</guid>
+      <description>&lt;p&gt;&lt;img&#xA;        class=&#34;lazyload&#34;&#xA;        src=&#34;https://blog.halois.cn/svg/loading.min.svg&#34;&#xA;        data-src=&#34;https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png&#34;&#xA;        data-srcset=&#34;https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png, https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png 1.5x, https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png 2x&#34;&#xA;        data-sizes=&#34;auto&#34;&#xA;        alt=&#34;https://s2.loli.net/2024/06/13/MKPlBaCymj3rIA5.png&#34;&#xA;        title=&#34;image-20240613204948885&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;Regev讲义学习笔记&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 0</title>
-      <link>https://galoishlee.github.io/lattice-part-0/</link>
+      <link>https://blog.halois.cn/lattice-part-0/</link>
       <pubDate>Tue, 04 Apr 2023 23:27:41 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-0/</guid>
+      <guid>https://blog.halois.cn/lattice-part-0/</guid>
       <description>&lt;h1 id=&#34;1lattice格-基础&#34;&gt;1.Lattice(格) 基础&lt;/h1&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;基于数学与计算机，现代密码学诞生。&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
     </item>
   </channel>

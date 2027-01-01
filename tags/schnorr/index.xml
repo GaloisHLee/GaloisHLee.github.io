@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Schnorr on As it was</title>
-    <link>https://galoishlee.github.io/tags/schnorr/</link>
+    <link>https://blog.halois.cn/tags/schnorr/</link>
     <description>Recent content in Schnorr on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,19 +10,19 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/schnorr/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/schnorr/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>secp256k1 的协议定位与签名机制</title>
-      <link>https://galoishlee.github.io/secp256k1-signature-mechanisms/</link>
+      <link>https://blog.halois.cn/secp256k1-signature-mechanisms/</link>
       <pubDate>Fri, 12 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/secp256k1-signature-mechanisms/</guid>
+      <guid>https://blog.halois.cn/secp256k1-signature-mechanisms/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文比较 secp256k1 上的 ECDSA 与 BIP-340 Schnorr：验证关系、编码、nonce、malleability、domain separation，以及 Bitcoin/Ethereum 的消费方式。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;账户层消费普通离散对数群上的签名关系。secp256k1 的长期地位来自既有账户语义、成熟实现和硬件生态；签名机制再决定 nonce、编码与组合性质。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Sigma 协议的统一视角：Schnorr、表示证明与 Fiat-Shamir</title>
-      <link>https://galoishlee.github.io/sigma-schnorr-fiat-shamir/</link>
+      <link>https://blog.halois.cn/sigma-schnorr-fiat-shamir/</link>
       <pubDate>Wed, 03 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/sigma-schnorr-fiat-shamir/</guid>
+      <guid>https://blog.halois.cn/sigma-schnorr-fiat-shamir/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope: Sigma transcript、special soundness、special HVZK 与 Fiat-Shamir 边界。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;上一篇把 Pedersen 承诺写成了一个 relation：&lt;/p&gt;&#xA;\[&#xA;C = g^m h^r.&#xA;\]&lt;p&gt;这一篇围绕该 relation 构造一个可提取、可模拟的三步证明骨架：first message 承诺随机量，verifier 给出 public-coin challenge，prover 用线性 response 绑定 witness。&lt;/p&gt;&#xA;&lt;p&gt;同一份 Sigma transcript 同时承载三类对象：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;commitment / first message&lt;/li&gt;&#xA;&lt;li&gt;extractor 需要的两份 accepting transcripts&lt;/li&gt;&#xA;&lt;li&gt;simulator 需要重建的 transcript distribution&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;这也是它成为后续现代证明系统桥梁的原因。Schnorr 证明离散对数是最小例子，表示证明是直接推广，而 Fiat-Shamir 则显示这套骨架一旦被 hash 取代 challenge，交互虽然消失，模型边界却一起换掉了。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
   </channel>

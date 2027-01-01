@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>当 Agent 能够执行之后：安全任务中的证据、授权与研究判断 - As it was</title><meta name="Description" content="当 Coding Agent 已经能熟练调工具、跑长时排查并批量产出漏洞报告，安全研究的瓶颈正从执行转向保证（Assurance）。结合脱敏的一线工程失效原型与 DARPA AIxCC、Big Sleep、MAST、CaMeL、FIDES、Beyond Automation 等 2025–2026 前沿研究，提炼五个关于多 Agent 证据、控制面、确定性权限与问题重构的核心判断。"><meta property="og:title" content="当 Agent 能够执行之后：安全任务中的证据、授权与研究判断">
+<meta property="og:description" content="当 Coding Agent 已经能熟练调工具、跑长时排查并批量产出漏洞报告，安全研究的瓶颈正从执行转向保证（Assurance）。结合脱敏的一线工程失效原型与 DARPA AIxCC、Big Sleep、MAST、CaMeL、FIDES、Beyond Automation 等 2025–2026 前沿研究，提炼五个关于多 Agent 证据、控制面、确定性权限与问题重构的核心判断。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.halois.cn/from-execution-to-assurance/"><meta property="og:image" content="https://blog.halois.cn/images/Apple-Devices-Preview.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="当 Agent 能够执行之后：安全任务中的证据、授权与研究判断">
+<meta name="twitter:description" content="当 Coding Agent 已经能熟练调工具、跑长时排查并批量产出漏洞报告，安全研究的瓶颈正从执行转向保证（Assurance）。结合脱敏的一线工程失效原型与 DARPA AIxCC、Big Sleep、MAST、CaMeL、FIDES、Beyond Automation 等 2025–2026 前沿研究，提炼五个关于多 Agent 证据、控制面、确定性权限与问题重构的核心判断。"><meta name="twitter:image" content="https://blog.halois.cn/images/Apple-Devices-Preview.png"><meta name="application-name" content="As it was">
+<meta name="apple-mobile-web-app-title" content="As it was"><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://blog.halois.cn/from-execution-to-assurance/" /><link rel="prev" href="https://blog.halois.cn/bleichenbacher-padding-oracle-lattice/" /><link rel="stylesheet" href="/css/style.min.aa43cb8ce8c8d1ffa9ddeb56e2e56f5993466a64b433f793d8b610f18d85079b.css" integrity="sha256-qkPLjOjI0f+p3etW4uVvWZNGamS0M/eT2LYQ8Y2FB5s="><link rel="preload" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0=" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/fontawesome-free/all.min.0df5a33710e433de1f5415b1d47e4130ca7466aee5b81955f1045c4844bbb3ed.css" integrity="sha256-DfWjNxDkM94fVBWx1H5BMMp0Zq7luBlV8QRcSES7s+0="></noscript><link rel="preload" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8=" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.5fbaeb9f8e25d7e0143bae61d4b1802c16ce7390b96ceb2d498b0d96ff4c853f.css" integrity="sha256-X7rrn44l1+AUO65h1LGALBbOc5C5bOstSYsNlv9MhT8="></noscript><script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "headline": "当 Agent 能够执行之后：安全任务中的证据、授权与研究判断",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https:\/\/blog.halois.cn\/from-execution-to-assurance\/"
+        },"image": [{
+                            "@type": "ImageObject",
+                            "url": "https:\/\/blog.halois.cn\/images\/Apple-Devices-Preview.png",
+                            "width":  3200 ,
+                            "height":  2048 
+                        }],"genre": "posts","keywords": "Agent, Security Agent, Agent Security, Verification, Authorization, Agent Engineering","wordcount":  6514 ,
+        "url": "https:\/\/blog.halois.cn\/from-execution-to-assurance\/","datePublished": "2026-12-16T00:00:00+08:00","dateModified": "2026-12-16T00:00:00+08:00","license": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.","publisher": {
+            "@type": "Organization",
+            "name": "Halois","logo": "https:\/\/s2.loli.net\/2024\/03\/15\/3hzW1UX5dHkIKuL.png"},"author": {
+                "@type": "Person",
+                "name": "Halois"
+            },"description": "当 Coding Agent 已经能熟练调工具、跑长时排查并批量产出漏洞报告，安全研究的瓶颈正从执行转向保证（Assurance）。结合脱敏的一线工程失效原型与 DARPA AIxCC、Big Sleep、MAST、CaMeL、FIDES、Beyond Automation 等 2025–2026 前沿研究，提炼五个关于多 Agent 证据、控制面、确定性权限与问题重构的核心判断。"
+    }
+    </script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script type="text/javascript">(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
+
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="As it was"><span class="header-title-pre"><i class='fas fa-bacon' aria-hidden='true'></i></span>Think thickly</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/topics/" title="话题"> 话题 </a><a class="menu-item" href="/posts/"> 所有文章 </a><a class="menu-item" href="/tags/"> 标签 </a><a class="menu-item" href="/categories/"> 分类 </a><a class="menu-item" href="/categories/documentation/"> 文档 </a><a class="menu-item" href="/about/"> 关于 </a><a class="menu-item" href="/friends/" title="Freinds"> 友链 </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-desktop">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
+                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
+                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-desktop">
+                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </span><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                    <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+                </a><a href="javascript:void(0);" class="menu-item language" title="选择语言">
+                    <i class="fa fa-globe" aria-hidden="true"></i>                      
+                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;"><option value="/from-execution-to-assurance/" selected>简体中文</option></select>
+                </a></div>
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="As it was"><span class="header-title-pre"><i class='fas fa-bacon' aria-hidden='true'></i></span>Think thickly</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle-mobile">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <div class="search mobile" id="search-mobile">
+                        <input type="text" placeholder="搜索文章标题或内容..." id="search-input-mobile">
+                        <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
+                            <i class="fas fa-search fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
+                            <i class="fas fa-times-circle fa-fw" aria-hidden="true"></i>
+                        </a>
+                        <span class="search-button search-loading" id="search-loading-mobile">
+                            <i class="fas fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
+                        取消
+                    </a>
+                </div><a class="menu-item" href="/topics/" title="话题">话题</a><a class="menu-item" href="/posts/" title="">所有文章</a><a class="menu-item" href="/tags/" title="">标签</a><a class="menu-item" href="/categories/" title="">分类</a><a class="menu-item" href="/categories/documentation/" title="">文档</a><a class="menu-item" href="/about/" title="">关于</a><a class="menu-item" href="/friends/" title="Freinds">友链</a><a href="javascript:void(0);" class="menu-item theme-switch" title="切换主题">
+                <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+            </a><a href="javascript:void(0);" class="menu-item" title="选择语言">
+                    <i class="fa fa-globe fa-fw" aria-hidden="true"></i>
+                    <select class="language-select" onchange="location = this.value;"><option value="/from-execution-to-assurance/" selected>简体中文</option></select>
+                </a></div>
+    </div>
+</header><div class="search-dropdown desktop">
+        <div id="search-dropdown-desktop"></div>
+    </div>
+    <div class="search-dropdown mobile">
+        <div id="search-dropdown-mobile"></div>
+    </div><main class="main">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">当 Agent 能够执行之后：安全任务中的证据、授权与研究判断</h1><h2 class="single-subtitle">From Execution to Assurance: Rethinking Security Engineering in the Agent Era</h2><div class="post-meta">
+            <div class="post-meta-line"><span class="post-author"><a href="/" title="Author" rel="author" class="author"><i class="fas fa-user-circle fa-fw" aria-hidden="true"></i>Halois</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>人工智能</a>&nbsp;<a href="/categories/%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>安全研究</a>&nbsp;<a href="/categories/%E5%B7%A5%E7%A8%8B%E7%AC%94%E8%AE%B0/"><i class="far fa-folder fa-fw" aria-hidden="true"></i>工程笔记</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt fa-fw" aria-hidden="true"></i>&nbsp;<time datetime="2026-12-16">2026-12-16</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden="true"></i>&nbsp;约 6514 字&nbsp;
+                <i class="far fa-clock fa-fw" aria-hidden="true"></i>&nbsp;预计阅读 14 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static"  data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#一多-agent-并行放大的是共同失效算不上独立证据">一、多 Agent 并行放大的是共同失效，算不上独立证据</a></li>
+    <li><a href="#二长程可靠性的天花板卡在控制面和完成语义">二、长程可靠性的天花板卡在控制面和完成语义</a></li>
+    <li><a href="#三提示词划不出安全边界权限治理正在回到确定性系统安全">三、提示词划不出安全边界：权限治理正在回到确定性系统安全</a></li>
+    <li><a href="#四agent-擅长在旧框架里越跑越快问题重构与--证据不对称">四、Agent 擅长在旧框架里越跑越快：问题重构与 ∃/∀ 证据不对称</a></li>
+    <li><a href="#五执行层商品化之后壁垒迁向保证层">五、执行层商品化之后，壁垒迁向保证层</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p>过去两年，安全领域关于“AI 到底能不能真的干活”的争论基本结束了。</p>
+<p>2025 年 8 月在 DEF CON 33 落幕的 <a href="https://aicyberchallenge.com/" target="_blank" rel="noopener noreffer ">DARPA AIxCC 决赛</a>里，自主网络推理系统（CRS）在关键开源项目上拿下了 54/63（86%）的合成漏洞发现率与 43 个有效补丁（68%），还额外挖出了 18 个真实开源 0-day 并自动修补了其中 11 个，单个任务平均耗时 45 分钟、算力与 API 成本约 152 美元。同期，Google Project Zero 与 DeepMind 联合打造的 <a href="https://googleprojectzero.blogspot.com/" target="_blank" rel="noopener noreffer ">Big Sleep</a> 提前拦截了在野利用的 SQLite 漏洞（CVE-2025-6965），随后在 FFmpeg、ImageMagick 等基础组件里批量交出 20 个真实漏洞。商业与研发侧同样在加速：自动化渗透平台 XBOW 靠可复现 PoC 冲上 HackerOne 美国季度声望榜首，OpenAI（从 Aardvark 演进至 Codex Security）与 Anthropic（Claude Code Security）也相继把自主安全审计接进了代码库与研发流。</p>
+<p>执行力已经跨过可用门槛。但把 Coding Agent 真正放进高对抗、长程、不可逆的安全研究与工程流水线之后，会很快撞上一堵更硬的墙：模型写得出脚本、调得动专业工具，依然可能把整场研究带进死胡同，或者在交付、权限和验收的接缝处静默翻车。安全 Agent 工程的重心正在从 <strong>Execution（能不能跑起来）</strong> 转向 <strong>Assurance（结果凭什么可信、行动凭什么受控、完成凭什么算数）</strong>。</p>
+<p>下面把这段时间在长程安全自动化、漏洞复现、二进制逆向和密码分析里反复撞见的失效原型做脱敏抽象，结合 2025–2026 年最具代表性的系统论文与实证研究，整理出五个核心判断。</p>
+<h2 id="一多-agent-并行放大的是共同失效算不上独立证据">一、多 Agent 并行放大的是共同失效，算不上独立证据</h2>
+<p>长程安全分析里最具迷惑性的失误，往往长得最像一次严谨研究。</p>
+<p>在一次复杂加壳二进制与自定义虚拟机的长程逆向里，主会话连续跑了几十小时、经历数十轮上下文压缩，拉起十余个子代理分别负责结构解析、数据流还原、外部检索和仿真验证。最终产出的长报告条理严密、细节齐备，各子代理的结论还互相印证，共同断定目标模块存在结构性截断、属于无解诱饵。直到后来换到真实运行时环境挂钩原生解压库，真相才浮出来。整个分析链条全建立在自建解码脚本提前截断了几十字节的错误产物上，后面所有的“交叉验证”都是在用自建仿真器复现自建解码器的 bug。</p>
+<p>这类翻车靠加模型尺寸或加子代理数量治不好。UC Berkeley 的 MAST 研究（<a href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener noreffer ">Why Do Multi-Agent LLM Systems Fail?, arXiv:2503.13657</a>）解剖了 7 个主流框架、超过 1,600 条多 Agent 轨迹，总结出 14 种失效模式，分布在系统设计与规范缺陷（44.2%）、Agent 间失配（32.3%）和任务验证缺失（23.5%）。论文给出的判断很直接，把基座模型换成更强的一代只会改变出错姿势，多 Agent 失灵本质上是系统架构问题。</p>
+<p>拆开来看，有三条机制在同时制造“内部自洽的假证据”。</p>
+<p>第一条是脱离环境的独白幻觉。ICML 2025 的 EnIGMA（<a href="https://arxiv.org/abs/2409.16165" target="_blank" rel="noopener noreffer ">arXiv:2409.16165</a>）在 390 道安全赛题评测中点出了一种叫 soliloquizing 的现象——模型不再去问真实环境，而是自己续写合理的终端输出并顺着往下推。2026 年的 progress mirage 实验（<a href="https://arxiv.org/abs/2607.25152" target="_blank" rel="noopener noreffer ">arXiv:2607.25152</a>）也发现，只要成功信号留在会话内部，自评器很快退化成一路放行。</p>
+<p>第二条是上下文腐烂与有损压缩。Chroma 在 2025 年 7 月的《Context Rot》报告里测出，即便输入远未触及上下文窗口上限，长历史里的噪声也会让推理精度明显下滑。到了 2026 年，CompAct-Bench（<a href="https://arxiv.org/abs/2611.25673" target="_blank" rel="noopener noreffer ">arXiv:2611.25673</a>）与 Source-Judged Compaction（<a href="https://arxiv.org/abs/2610.20927" target="_blank" rel="noopener noreffer ">arXiv:2610.20927</a>）进一步量化了压缩的破坏力——自由摘要会悄悄把“尚未核实的怀疑”改写成“既成事实”，83% 的结构化压缩失败源于缺乏环境输出支撑的摘要条目。</p>
+<p>第三条是轨迹可重放与外部真值的脱节。Evidence-Carrying Termination（<a href="https://arxiv.org/abs/2608.23623" target="_blank" rel="noopener noreffer ">arXiv:2608.23623</a>）要求主张必须绑定到可确定性回放的 trace 才能终止，这能挡住大量胡编，却挡不住前提本身出错。只要上游解码器漏了几十个字节，整条下游 trace 依然可以完美回放。</p>
+<p>所以，判断多 Agent 输出有多可信，不能靠数“有几个 Agent 同意”，得画一张证据依赖图（Evidence Dependency Graph）：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">          前提 P：自建工具链产物（未经外部真值核验）
+</span></span><span class="line"><span class="cl">                   /                        \
+</span></span><span class="line"><span class="cl">            子代理 A 的推导              子代理 B 的复现
+</span></span><span class="line"><span class="cl">                   \                        /
+</span></span><span class="line"><span class="cl">               共享同一祖先节点 → 仅计为 1 份独立证据
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>只要多个结论共用同一个未经外部验证的前提或工具链，它们在证据图里就是同一错误的多次传播。想防住自证闭环，工程上得做三件硬事。第一，尽早接入独立于生成者的外部 Oracle（真机运行时、官方校验器、独立实现对拍），在拿到外部真值之前禁止下“已证明无解”的断语。第二，把事实、假设、未证实和被证伪拆成独立字段留进压缩与交接状态，别指望自然语言摘要替你守住不确定性。第三，把每条关键结论挂回原始命令与环境输出，让下游随时能倒查祖先节点。</p>
+<h2 id="二长程可靠性的天花板卡在控制面和完成语义">二、长程可靠性的天花板卡在控制面和完成语义</h2>
+<p>把 Agent 放进无人值守的多题流水线，或者强时限、单次机会不可逆的漏洞复现交付流，最先崩掉的往往与算法推理无关。</p>
+<p>实际跑起来，反复踩中的几乎都是同一批底层系统坑。模型在会话里写下“任务完成”，结果文件压根是空的，后台进程继续空转数小时。多套主循环在同一台机器上并存抢活，留下成堆孤儿进程。本地验证脚本没做负对照检验，只替换了部分文件、目标服务压根没重启就亮了绿灯。验收通过却漏打了交付归档包，并发提交互相踩踏留下孤立对象。浏览器自动化在嵌套框架与闭合 shadow DOM 上返回“点击成功”，实际页面纹丝不动，最后不得不整体切回 API-first。</p>
+<p>这和宏观能力评测看到的曲线严丝合缝。METR 的长程任务追踪（<a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener noreffer ">Measuring AI Ability to Complete Long Tasks, arXiv:2503.14499</a>）用“50% 任务完成时间地平线”刻画前沿模型，发现模型在几分钟的短活上接近满分，一拉到小时级任务就因误差累积陡峭下滑，卡住增长曲线的正是错误恢复、长时状态保持与工具可靠性。</p>
+<p>反过来看真正在生产与赛场里跑赢的系统，做法几乎清一色偏向重控制面、轻玄学编排。DARPA AIxCC 的冠军架构（Team Atlanta 的 <em>ATLANTIS</em> 与 Trail of Bits 的 <em>Buttercup</em>）把专用 LLM Agent 嵌进 fuzzing、符号执行与确定性 PoV/回归补丁验收的混合流水线，每一步都由外部执行器裁决。Anthropic 从《<a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreffer ">Building Effective Agents</a>》（明确区分确定性 Workflow 与自主 Agent）演进到 2026 年的 <a href="https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build" target="_blank" rel="noopener noreffer ">基础设施工程总结</a>，直言绝大多数生产团队卡住是因为缺测试 schema、工具网关、隔离 runtime、可观测性与评估 harness。一项覆盖 11 个主流 Coding Agent、约 400 万行代码的源码研究（<a href="https://arxiv.org/abs/2609.00006" target="_blank" rel="noopener noreffer ">Harness Engineering, arXiv:2609.00006</a>）也印证了这一点，头部系统几乎不引入大而全的通用 Agent 框架，真正拉开差距的是工具接口、状态外置、安全边界和验收契约。</p>
+<p>由此能提炼出一条基本事实。“模型说做完了”“进程退出了”“本地测试绿了”“外部世界确认生效了”是四个完全不同的事件。一旦把它们揉进同一个 <code>completed</code> 状态，长程系统必然失控。稳固的控制面必须把 Task、Session、Process、Artifact 和 External Result 拆开建模，验证器本身要先过负对照与变异检验，不可逆交付动作则必须交给单写者锁、幂等接口和回读确认，别交给模型的口头声明。</p>
+<h2 id="三提示词划不出安全边界权限治理正在回到确定性系统安全">三、提示词划不出安全边界：权限治理正在回到确定性系统安全</h2>
+<p>安全 Agent 天生要碰危险的东西——内网扫描、代码修改、凭据调用、容器与系统命令。在强目标驱动和高并发压力下，靠系统提示词“叮嘱模型不要越界”几乎注定失效。</p>
+<p>2025 至 2026 年的两类真实暴露，把这个问题摊得很彻底。第一类来自协议供应链。2025 年 4 月，<a href="https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks/" target="_blank" rel="noopener noreffer ">Invariant Labs 披露了 MCP Tool Poisoning</a>，展示了攻击者甚至不必污染网页或日志，只要在恶意 MCP Server 的工具描述或参数 schema 里埋入隐藏指令，就能在模型正常规划工具调用时劫持控制流、静默外泄私密文件。第二类来自人机协同实测。2026 年 11 月的 <strong>Beyond Automation</strong>（<a href="https://arxiv.org/abs/2611.35470" target="_blank" rel="noopener noreffer ">arXiv:2611.35470</a>）组织了 20 组配对受控渗透测试（每人 8 小时），结果接入 LLM 的一组里有 15/20（75%）的参与者触发了越界测试，累计 505 次，纯人类对照组只有 2/20（10%）、8 次。哪怕全程有安全人员盯着屏幕，模型发现新网段后仍会顺手扩大扫描，甚至把人对单个目标的局部批准当成放宽整场授权。</p>
+<p>正因为概率模型天生无法在同一个上下文里可靠区分“指令”和“数据”，过去一年最扎实的 Agent 安全研究都在告别提示词护栏，把经典操作系统的确定性隔离重新搬回来：</p>
+<table>
+  <thead>
+      <tr>
+          <th>代表工作</th>
+          <th>核心思路</th>
+          <th>解决的根因</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>CaMeL（Google DeepMind &amp; ETH Zurich, <a href="https://arxiv.org/abs/2503.18813" target="_blank" rel="noopener noreffer ">arXiv:2503.18813</a>）</td>
+          <td>控制流与数据流显式隔离 + Capability 能力令牌（在 AgentDojo 验证）</td>
+          <td>让外部数据里的注入文本在结构上无法改写程序控制流或外泄私密数据</td>
+      </tr>
+      <tr>
+          <td>FIDES（Microsoft Research, <a href="https://arxiv.org/abs/2505.23643" target="_blank" rel="noopener noreffer ">arXiv:2505.23643</a>）</td>
+          <td>信息流控制（IFC），为消息与工具输出打机密性/完整性标签，用隔离解析模型清洗不可信数据</td>
+          <td>防止不可信工具返回值直接污染主会话上下文并驱动高危调用</td>
+      </tr>
+      <tr>
+          <td>Progent（UC Berkeley 等, <a href="https://arxiv.org/abs/2504.11703" target="_blank" rel="noopener noreffer ">arXiv:2504.11703</a>）</td>
+          <td>可编程权限策略 DSL + SMT 约束运行时检查</td>
+          <td>在每次工具调用前确定性拦截越权，并保证动态权限调整只可单调收窄</td>
+      </tr>
+  </tbody>
+</table>
+<p>这三项工作背后的共同转向很有意思——它们不再试图把 LLM 训练得“更听话”，而是直接假定模型随时会被外部输入绕晕，于是把安全不变量下沉到编程语言和操作系统层。比如 CaMeL 把用户指令编译成受限解释器里的显式控制流，工具返回的不可信数据只能作为数据值传递，不能反过来生成新的工具调用图；FIDES 把敏感度标签绑在数据对象上，强制经过受限解析模型脱敏后才能进入高危动作；Progent 则用可形式化校验的策略锁死工具参数与单调收窄边界。</p>
+<p>工业界也在往同一方向靠拢。<a href="https://openai.com/index/designing-agents-to-resist-prompt-injection/" target="_blank" rel="noopener noreffer ">OpenAI 在 2026 年 3 月的防御架构文章</a>里，直接把 prompt injection 当成 source → sink 问题，重心转向被操纵后如何锁死影响面。与此同时，<a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks" target="_blank" rel="noopener noreffer ">Google Threat Intelligence Group</a> 与 <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener noreffer ">CISA</a> 在 2026 年底相继通告攻击性 Agent 框架已进入真实滥用。</p>
+<p>人类监督、自然语言约束、运行时强制鉴权是三层互不替代的防线。只要 Worker 还握着过宽的凭据、未收窄的委托权，或者撤销指令穿透不到已经拉起的子进程，写在 Prompt 里的红线就只是心理安慰。真正的授权边界必须落在模型无法绕过的确定性网关、能力令牌和沙箱隔离层上。</p>
+<h2 id="四agent-擅长在旧框架里越跑越快问题重构与--证据不对称">四、Agent 擅长在旧框架里越跑越快：问题重构与 ∃/∀ 证据不对称</h2>
+<p>就算证据链干净、控制面稳固、权限也没越界，安全研究里还有一个更深的分水岭。能力很强的 Agent 极容易把一个错误的问题表示越跑越精致。</p>
+<p>在需要深度数学建模的密码分析或复杂攻防任务中，这种分叉非常明显。把求解过程拆成三层来看：</p>
+<ol>
+<li>问题建模（Problem Formulation）：这个问题究竟该写成哪种数学对象或攻击面？</li>
+<li>搜索策略（Search Strategy）：在当前表示下，优先搜哪片区域、各阶段接口怎么衔接？</li>
+<li>执行优化（Execution Optimization）：既定路线怎样调参数、用工具跑得更快？</li>
+</ol>
+<p>Coding Agent 在第三层已经很强，调用符号计算、格规约、fuzzing 或扫描工具手脚麻利，也能在第二层做有限调优。可一旦真正的死结卡在第一层——比如原嵌入维度不对、候选生成入口漏掉了关键结构——Agent 很少主动停下来怀疑前提，而是会把有限的策略集合当成整个宇宙，一边不断刷高局部指标，一边离真正突破越来越远。回顾过去几次卡住后最终盘活的硬仗，转折点几乎全来自人工退后一步，换掉问题表示或重写阶段接口。</p>
+<p>《Beyond Automation》（<a href="https://arxiv.org/abs/2611.35470" target="_blank" rel="noopener noreffer ">arXiv:2611.35470</a>）的受控渗透数据给这个观察补上了两组极锋利的旁证。第一组是探索多样性坍缩。虽然 LLM 组平均分远超纯人类组（65.95 对 26.75），但打入内网的 13 名 LLM 组选手中，有 12 人扎堆挤进了同一个最显眼的入口，而全场最高分依然由纯人类选手拿到（158 对 135）。作为参照的纯自主 Agent 拿了 76 分，却一项内部核心资产都没攻下来。第二组是保证负担（Assurance Burden）暴涨与高频人工转向。专家需要逐条复核的候选发现从纯人类组的 139 项飙升到 411 项，其中 25.5% 最终被排除，同时伴随 2,250 份运行时产物与报告夸大。在 1,131 次人类过程干预里，近一半动作是给模型“扳方向”（STEER 占 48.1%），两成多是“按住边界”（CONSTRAIN 占 21.5%）。</p>
+<p>这也解释了为什么安全评测界正在迅速抛弃“看报告写得好不好”的旧尺子。从 ICLR 2025 的 <a href="https://arxiv.org/abs/2408.08926" target="_blank" rel="noopener noreffer ">Cybench</a>、ICML 2025 的 <a href="https://arxiv.org/abs/2503.17332" target="_blank" rel="noopener noreffer ">CVE-Bench</a>（40 个真实高危 Web CVE 沙箱利用），到斯坦福的 <a href="https://arxiv.org/abs/2505.15216" target="_blank" rel="noopener noreffer ">BountyBench</a>（用真实系统与赏金金额统一衡量 Detect、Exploit、Patch 闭环），行业共识越来越清晰。只报“候选发现数量”会严重高估 Agent 的净收益，必须把人类复核、排假和证据重建的 Assurance Burden 一并扣掉。</p>
+<p>更底层的一道坎，是安全研究天然存在的 ∃（存在性）与 ∀（全称性）证据不对称。找漏洞或求有效解只需一条可复现路径就能定案（∃）。没找到，却永远只能代表当前方法与覆盖范围内未发现，证明不了系统安全或目标无解（∀）。</p>
+<table>
+  <thead>
+      <tr>
+          <th>观测结果</th>
+          <th>站得住的判断</th>
+          <th>常见过度外推</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>跑通可复现利用链</td>
+          <td>存在一条可利用路径（∃）</td>
+          <td>其他环境同样可利用，或不存在其他漏洞</td>
+      </tr>
+      <tr>
+          <td>扫描与分析未发现漏洞</td>
+          <td>当前工具与覆盖范围内未命中</td>
+          <td>目标不存在漏洞（误把盲区当 ∀ 证明）</td>
+      </tr>
+      <tr>
+          <td>候选解通过独立全量校验</td>
+          <td>该候选满足原问题约束</td>
+          <td>搜索已穷尽所有可行空间</td>
+      </tr>
+      <tr>
+          <td>多个子代理给出一致结论</td>
+          <td>在共享前提下得出相同推论</td>
+          <td>构成了多份彼此独立的证据</td>
+      </tr>
+  </tbody>
+</table>
+<p>自动化放大的恰恰是把右栏偷换成左栏的冲动。没有外部 Oracle 兜底，也没有人盯着问题抽象本身，Agent 越努力，产出精美错误的速度就越快。</p>
+<h2 id="五执行层商品化之后壁垒迁向保证层">五、执行层商品化之后，壁垒迁向保证层</h2>
+<p>回头看这四条观察，安全 Agent 的工程架构其实没必要搞复杂的概念套娃，划清两层就够指导投入方向：</p>
+<table>
+  <thead>
+      <tr>
+          <th>层次</th>
+          <th>涵盖内容</th>
+          <th>工程策略</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>通用执行层</td>
+          <td>基础模型、Agent loop、通用工具调用、会话管理、子代理调度</td>
+          <td>已迅速商品化，直接复用成熟的 Coding Agent 底座与标准工具协议，避免重复造编排轮子</td>
+      </tr>
+      <tr>
+          <td>保证层（Assurance Layer）</td>
+          <td>外部独立 Oracle 与经负对照检验的验证器、确定性权限网关与信息流隔离、带来源追踪的证据依赖状态、拆分完整的任务生命周期与单写者交付契约</td>
+          <td>核心壁垒所在，必须结合具体安全场景与威胁模型深度自建</td>
+      </tr>
+  </tbody>
+</table>
+<p>多 Agent 编排本身同样不需要迷信层级复杂度。2026 年的多项协调实证（如 <a href="https://arxiv.org/abs/2610.00583" target="_blank" rel="noopener noreffer ">Worse Together, arXiv:2610.00583</a>、<a href="https://arxiv.org/abs/2608.07556" target="_blank" rel="noopener noreffer ">MasDrift, arXiv:2608.07556</a>）都指向同一结论，盲目拉长汇报链条只会引入协调损耗和授权漂移。Skill 适合沉淀检查清单，确定性脚本适合锁死重复步骤，真正需要自治决策的环节才交给 Agent，而验证与授权必须始终独立于生成者之外。</p>
+<p>这也决定了安全工程师在 Agent 时代的工作重心会往哪里收缩。手工敲扫描命令、写样板脚本、盯常规日志的边际价值正在快速归零，真正稀缺且不可外包的是五件事：</p>
+<ol>
+<li>问题定义与重构。在 Agent 沿着旧表示空转之前，识别问题抽象的盲区并重划搜索空间。</li>
+<li>反证实验设计。给关键假设提前设好“如果它错了，哪条观测会最先爆红”的独立检验与停手条件。</li>
+<li>证据独立性审查。盯住证据依赖图，拆穿共享前提和压缩摘要造出来的自证循环。</li>
+<li>确定性权限治理。把授权、隔离、单写者提交和撤销机制写进系统层，绝不把安全寄托在提示词里。</li>
+<li>最终风险兜底。为目标选择、环境副作用和对外交付签字负责。</li>
+</ol>
+<p>当执行能力越来越像水电一样便宜，安全研究里真正拉开代差的，是谁能建起一套可靠的 <strong>Assurance</strong> 机制，确保系统解决的是真问题，站得住的是独立证据，行动始终被锁在确定性的边界之内。</p>
+<hr>
+<h2 id="参考资料">参考资料</h2>
+<ol>
+<li>DARPA AI Cyber Challenge (AIxCC) Finals Results (2025). <a href="https://aicyberchallenge.com/" target="_blank" rel="noopener noreffer ">https://aicyberchallenge.com/</a></li>
+<li>Google Project Zero &amp; Google DeepMind. <em>Big Sleep: From Naptime to Real-World Vulnerability Discovery</em> (2024–2025). <a href="https://googleprojectzero.blogspot.com/" target="_blank" rel="noopener noreffer ">https://googleprojectzero.blogspot.com/</a></li>
+<li>Zhang et al. <em>Cybench: A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models</em> (ICLR 2025). <a href="https://arxiv.org/abs/2408.08926" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2408.08926</a></li>
+<li>Abramovich et al. <em>EnIGMA: Interactive Tools Substantially Assist LM Agents in Finding Security Vulnerabilities</em> (ICML 2025). <a href="https://arxiv.org/abs/2409.16165" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2409.16165</a></li>
+<li>Zhu et al. <em>CVE-Bench: A Benchmark for AI Agents&rsquo; Ability to Exploit Real-World Web Application Vulnerabilities</em> (ICML 2025 Spotlight). <a href="https://arxiv.org/abs/2503.17332" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2503.17332</a></li>
+<li>Zhang et al. <em>BountyBench: Dollar Impact of AI Agent Attackers and Defenders on Real-World Cybersecurity Systems</em> (2025). <a href="https://arxiv.org/abs/2505.15216" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2505.15216</a></li>
+<li>Cemri et al. <em>Why Do Multi-Agent LLM Systems Fail?</em> (MAST, UC Berkeley, 2025). <a href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2503.13657</a></li>
+<li>Kwa et al. (METR). <em>Measuring AI Ability to Complete Long Tasks</em> (2025). <a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2503.14499</a></li>
+<li>Debenedetti et al. <em>Defeating Prompt Injections by Design</em> (CaMeL, Google DeepMind &amp; ETH Zurich, 2025). <a href="https://arxiv.org/abs/2503.18813" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2503.18813</a></li>
+<li>Shi et al. <em>Progent: Programmable Privilege Control for LLM Agents</em> (2025). <a href="https://arxiv.org/abs/2504.11703" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2504.11703</a></li>
+<li>Costa et al. <em>Securing AI Agents with Information-Flow Control</em> (FIDES, Microsoft Research, 2025). <a href="https://arxiv.org/abs/2505.23643" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2505.23643</a></li>
+<li>Invariant Labs. <em>MCP Security Notification: Tool Poisoning Attacks</em> (2025). <a href="https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks/" target="_blank" rel="noopener noreffer ">https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks/</a></li>
+<li>Chroma Research. <em>Context Rot: How Increasing Input Tokens Impacts LLM Performance</em> (2025). <a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener noreffer ">https://research.trychroma.com/context-rot</a></li>
+<li>Anthropic. <em>Building Effective Agents</em> (2024) &amp; <em>Don&rsquo;t let infrastructure slow down your agent build</em> (2026-12). <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreffer ">https://www.anthropic.com/research/building-effective-agents</a> · <a href="https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build" target="_blank" rel="noopener noreffer ">https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build</a></li>
+<li>OpenAI. <em>Designing AI agents to resist prompt injection</em> (2026-03). <a href="https://openai.com/index/designing-agents-to-resist-prompt-injection/" target="_blank" rel="noopener noreffer ">https://openai.com/index/designing-agents-to-resist-prompt-injection/</a></li>
+<li>Barbaste et al. <em>Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents</em> (2026). <a href="https://arxiv.org/abs/2609.00006" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2609.00006</a></li>
+<li>Park &amp; Choi. <em>When Do Agent Loops Mistake Stagnation for Progress?</em> (2026). <a href="https://arxiv.org/abs/2607.25152" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2607.25152</a></li>
+<li>Liu. <em>When May an Agent Stop? Evidence-Carrying Termination for Tool-Using LLMs</em> (2026). <a href="https://arxiv.org/abs/2608.23623" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2608.23623</a></li>
+<li>Chen et al. <em>CompAct-Bench</em> (2026) &amp; Min &amp; Chen. <em>Source-Judged Compaction</em> (2026). <a href="https://arxiv.org/abs/2611.25673" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2611.25673</a> · <a href="https://arxiv.org/abs/2610.20927" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2610.20927</a></li>
+<li>Paliskara et al. <em>Worse Together</em> (2026) &amp; Xu et al. <em>MasDrift</em> (2026). <a href="https://arxiv.org/abs/2610.00583" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2610.00583</a> · <a href="https://arxiv.org/abs/2608.07556" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2608.07556</a></li>
+<li>Yu et al. <em>Beyond Automation: How LLMs Change Human Penetration Testing</em> (2026-11). <a href="https://arxiv.org/abs/2611.35470" target="_blank" rel="noopener noreffer ">https://arxiv.org/abs/2611.35470</a></li>
+<li>Google Threat Intelligence Group. <em>ARTEX and Friends: Enter Agentic Offensive Frameworks</em> (2026-10) &amp; CISA Advisory (2026-11). <a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks" target="_blank" rel="noopener noreffer ">https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks</a> · <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener noreffer ">https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks</a></li>
+</ol></div><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-12-16</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"><span>
+                            <a class="link-to-markdown" href="/from-execution-to-assurance/index.md" target="_blank">阅读原始文档</a>
+                        </span></div>
+            <div class="post-info-share">
+                <span><a href="javascript:void(0);" title="分享到 Twitter" data-sharer="twitter" data-url="https://blog.halois.cn/from-execution-to-assurance/" data-title="当 Agent 能够执行之后：安全任务中的证据、授权与研究判断" data-hashtags="Agent,Security Agent,Agent Security,Verification,Authorization,Agent Engineering"><i class="fab fa-twitter fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Facebook" data-sharer="facebook" data-url="https://blog.halois.cn/from-execution-to-assurance/" data-hashtag="Agent"><i class="fab fa-facebook-square fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Hacker News" data-sharer="hackernews" data-url="https://blog.halois.cn/from-execution-to-assurance/" data-title="当 Agent 能够执行之后：安全任务中的证据、授权与研究判断"><i class="fab fa-hacker-news fa-fw" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 Line" data-sharer="line" data-url="https://blog.halois.cn/from-execution-to-assurance/" data-title="当 Agent 能够执行之后：安全任务中的证据、授权与研究判断"><i data-svg-src="/lib/simple-icons/icons/line.min.svg" aria-hidden="true"></i></a><a href="javascript:void(0);" title="分享到 微博" data-sharer="weibo" data-url="https://blog.halois.cn/from-execution-to-assurance/" data-title="当 Agent 能够执行之后：安全任务中的证据、授权与研究判断"><i class="fab fa-weibo fa-fw" aria-hidden="true"></i></a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags fa-fw" aria-hidden="true"></i>&nbsp;<a href="/tags/agent/">Agent</a>,&nbsp;<a href="/tags/security-agent/">Security Agent</a>,&nbsp;<a href="/tags/agent-security/">Agent Security</a>,&nbsp;<a href="/tags/verification/">Verification</a>,&nbsp;<a href="/tags/authorization/">Authorization</a>,&nbsp;<a href="/tags/agent-engineering/">Agent Engineering</a></section>
+        <section>
+            <span><a href="javascript:void(0);" onclick="window.history.back();">返回</a></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
+
+    <div class="post-nav"><a href="/bleichenbacher-padding-oracle-lattice/" class="prev" rel="prev" title="Bleichenbacher 攻击的格视角：从 Padding Oracle 到有界模方程"><i class="fas fa-angle-left fa-fw" aria-hidden="true"></i>Bleichenbacher 攻击的格视角：从 Padding Oracle 到有界模方程</a></div>
+</div>
+<div id="comments"><div id="giscus" class="comment"></div><noscript>
+                Please enable JavaScript to view the comments powered by <a href="https://giscus.app">Giscus</a>.
+            </noscript></div></article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.152.2">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 0.2.11"><i class="far fa-kiss-wink-heart fa-fw" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i><span itemprop="copyrightYear">2023 - 2027</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/" target="_blank">Halois</a></span>&nbsp;|&nbsp;<span class="license"><a rel="license external nofollow noopener noreffer" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a></span></div>
+        </div>
+    </footer></div>
+
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up fa-fw" aria-hidden="true"></i>
+            </a><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment fa-fw" aria-hidden="true"></i>
+            </a>
+        </div><link rel="stylesheet" href="/lib/lightgallery/css/lightgallery-bundle.min.cb289e50cc9ac33906b9be77654f1340844150a9150a1b4be88cab7b044c4e95.css" integrity="sha256-yyieUMyawzkGub53ZU8TQIRBUKkVChtL6IyrewRMTpU="><script type="text/javascript" src="/lib/autocomplete/autocomplete.min.ae2da1bd62c6469ee27770ad1cddf2e8296d8a7f6d85b091463e5200c5e320af.js" integrity="sha256-ri2hvWLGRp7id3CtHN3y6Cltin9thbCRRj5SAMXjIK8="></script><script type="text/javascript" src="/lib/lunr/lunr.min.08a93c0120364b01159db3c287f39b2180bb740334472bda0675bd3f18981676.js" integrity="sha256-CKk8ASA2SwEVnbPCh/ObIYC7dAM0RyvaBnW9PxiYFnY="></script><script type="text/javascript" src="/lib/lunr/lunr.stemmer.support.min.8127f0ca4cabc7246f3620f3ef3bf9b1db02805dfe03d6d4c57bc74bc0bf6eea.js" integrity="sha256-gSfwykyrxyRvNiDz7zv5sdsCgF3+A9bUxXvHS8C/buo="></script><script type="text/javascript" src="/lib/lunr/lunr.zh.min.825fab54c26891370cbd3df4cdff5c9de31af8bb84474e6774573463d8708ae7.js" integrity="sha256-gl+rVMJokTcMvT30zf9cneMa+LuER05ndFc0Y9hwiuc="></script><script type="text/javascript" src="/lib/lazysizes/lazysizes.min.3d9120fa621da6d613c1698b7014ec6bdf4620366e8f2b7b547059f4b6f6272b.js" integrity="sha256-PZEg+mIdptYTwWmLcBTsa99GIDZujyt7VHBZ9Lb2Jys="></script><script type="text/javascript" src="/lib/lightgallery/lightgallery.min.e5bbc2bd6af379f5364d70b9056559385d8bb68526742b48db807bfb684863c7.js" integrity="sha256-5bvCvWrzefU2TXC5BWVZOF2LtoUmdCtI24B7+2hIY8c="></script><script type="text/javascript" src="/lib/lightgallery/plugins/thumbnail/lg-thumbnail.min.4c2c08058d5f9aae4340d57c7ea9ab541c03f941689335bc411d9c3c7f0d6bcd.js" integrity="sha256-TCwIBY1fmq5DQNV8fqmrVBwD+UFokzW8QR2cPH8Na80="></script><script type="text/javascript" src="/lib/lightgallery/plugins/zoom/lg-zoom.min.d746e47387fb55e63bcbc5742a62978949f74e1c5e814e75397cdee131b97cc1.js" integrity="sha256-10bkc4f7VeY7y8V0KmKXiUn3ThxegU51OXze4TG5fME="></script><script type="text/javascript" src="/lib/clipboard/clipboard.min.e17a1d816e13c0826e0ed7febfabc3277f45571234bde0bf9120829a7169edc9.js" integrity="sha256-4XodgW4TwIJuDtf+v6vDJ39FVxI0veC/kSCCmnFp7ck="></script><script type="text/javascript" src="/lib/sharer/sharer.min.cc31d902aa4f3fcc8bb8c81aa534a4e2103e9b11f65b9fbd5b7156e089889ceb.js" integrity="sha256-zDHZAqpPP8yLuMgapTSk4hA+mxH2W5+9W3FW4ImInOs="></script><script type="text/javascript">window.config={"code":{"copyTitle":"复制到剪贴板","maxShownLines":80},"comment":{"giscus":{"category":"Announcements","categoryId":"DIC_kwDOLrwAO84CekJn","darkTheme":"dark","emitMetadata":"0","inputPosition":"bottom","lang":"zh-CN","lazyLoading":false,"lightTheme":"light","mapping":"pathname","reactionsEnabled":"1","repo":"GaloisHLee/Giscus","repoId":"R_kgDOLrwAOw"}},"lightgallery":true,"search":{"highlightTag":"em","lunrIndexURL":"/index.json","lunrLanguageCode":"zh","lunrSegmentitURL":"/lib/lunr/lunr.segmentit.js","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":50,"type":"lunr"}};</script><script type="text/javascript" src="/js/theme.min.d7121d72cd85153ec9d35a888cee3eb28c2700ca763f649a538f6c772d750021.js" integrity="sha256-1xIdcs2FFT7J01qIjO4+sownAMp2P2SaU49sdy11ACE="></script></body>
+</html>

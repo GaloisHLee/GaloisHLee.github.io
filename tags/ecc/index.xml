@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Ecc on As it was</title>
-    <link>https://galoishlee.github.io/tags/ecc/</link>
+    <link>https://blog.halois.cn/tags/ecc/</link>
     <description>Recent content in Ecc on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,33 +10,33 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/ecc/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/ecc/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Pairing-Friendly Curves：双线性接口与 BLS 聚合边界</title>
-      <link>https://galoishlee.github.io/pairing-friendly-curves-motivation/</link>
+      <link>https://blog.halois.cn/pairing-friendly-curves-motivation/</link>
       <pubDate>Sun, 14 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/pairing-friendly-curves-motivation/</guid>
+      <guid>https://blog.halois.cn/pairing-friendly-curves-motivation/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文负责 pairing properties 与 BLS aggregate-signature security。Groth16 pairing equation 已由第 6 篇展开，KZG opening 与 blob workflow 留给第 16 篇。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;pairing-friendly curve 为协议提供两个源群和一个目标群。双线性可以压缩验证关系，也会把 point validation、subgroup、hash-to-curve 和 rogue-key 防护带进 verifier boundary。&lt;/p&gt;</description>
     </item>
     <item>
       <title>椭圆曲线签名的安全性分析：从 ECDLP 到 HNP、EC-HNP 与 EHNP</title>
-      <link>https://galoishlee.github.io/ecc-security-hnp-ehnp/</link>
+      <link>https://blog.halois.cn/ecc-security-hnp-ehnp/</link>
       <pubDate>Sat, 13 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/ecc-security-hnp-ehnp/</guid>
+      <guid>https://blog.halois.cn/ecc-security-hnp-ehnp/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文从 ECDSA 方程构造 bounded-nonce-error 的 HNP/CVP instance，再说明 EC-HNP、EHNP 与真实 signer leakage 的适用边界。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;&lt;code&gt;ECDLP security assumption&lt;/code&gt; 是曲线层基线。wallet and signing implementations 若泄漏 nonce 的偏置、部分位或 side-channel trace，攻击目标会转化为多条共享私钥的近似模线性关系。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>secp256k1 的协议定位与签名机制</title>
-      <link>https://galoishlee.github.io/secp256k1-signature-mechanisms/</link>
+      <link>https://blog.halois.cn/secp256k1-signature-mechanisms/</link>
       <pubDate>Fri, 12 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/secp256k1-signature-mechanisms/</guid>
+      <guid>https://blog.halois.cn/secp256k1-signature-mechanisms/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文比较 secp256k1 上的 ECDSA 与 BIP-340 Schnorr：验证关系、编码、nonce、malleability、domain separation，以及 Bitcoin/Ethereum 的消费方式。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;账户层消费普通离散对数群上的签名关系。secp256k1 的长期地位来自既有账户语义、成熟实现和硬件生态；签名机制再决定 nonce、编码与组合性质。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Web3 语境下椭圆曲线密码学的系统分工</title>
-      <link>https://galoishlee.github.io/web3-ecc-system-division/</link>
+      <link>https://blog.halois.cn/web3-ecc-system-division/</link>
       <pubDate>Thu, 11 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/web3-ecc-system-division/</guid>
+      <guid>https://blog.halois.cn/web3-ecc-system-division/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 这是一张系统职责图。签名机制、pairing 安全边界、Ethereum precompile 历史和 KZG/blob 工作流分别由后续五篇展开。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Web3 同时使用 secp256k1、BN254 和 BLS12-381，原因来自验证接口和部署环境。账户签名消费普通椭圆曲线群；BLS、部分 SNARK verifier 与 KZG 消费双线性映射；链上协议还受 precompile ABI 和 gas 定价约束。&lt;/p&gt;&#xA;&lt;p&gt;截至 2026-08-08，Ethereum 的能力表已经包含 Pectra 后的 EIP-2537。BLS12-381 在执行层仍有采用和工具链成本；把“缺少主网 precompile”列为阻碍已经过时。&lt;/p&gt;</description>
     </item>
   </channel>

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>AI Security on As it was</title>
-    <link>https://galoishlee.github.io/tags/ai-security/</link>
+    <link>https://blog.halois.cn/tags/ai-security/</link>
     <description>Recent content in AI Security on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,20 +10,20 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/ai-security/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/ai-security/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>BadAgent0x00 Intro</title>
-      <link>https://galoishlee.github.io/badagent0x00-intro/</link>
+      <link>https://blog.halois.cn/badagent0x00-intro/</link>
       <pubDate>Sun, 13 Oct 2024 12:41:37 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/badagent0x00-intro/</guid>
+      <guid>https://blog.halois.cn/badagent0x00-intro/</guid>
       <description>&lt;h1 id=&#34;reread-bad-agent&#34;&gt;Reread: Bad Agent:&lt;/h1&gt;&#xA;&lt;p&gt;&lt;strong&gt;Inserting and Activating Backdoor Attacks in LLM Agents&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;References: &lt;a href=&#34;https://github.com/DPamK/BadAgent&#34; target=&#34;_blank&#34; rel=&#34;noopener noreffer &#34;&gt;https://github.com/DPamK/BadAgent&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;keyword &amp;#x26f5; : Backdoor Attacks; LLM Agents; Data Poisoning; ASR; FSR; Mind2Web&lt;/p&gt;</description>
     </item>
     <item>
       <title>Pae Attack</title>
-      <link>https://galoishlee.github.io/pae-attack/</link>
+      <link>https://blog.halois.cn/pae-attack/</link>
       <pubDate>Sat, 27 Jul 2024 19:07:08 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/pae-attack/</guid>
-      <description>&lt;p&gt;Reading: PAE&lt;/p&gt;&#xA;&lt;p&gt;&lt;img&#xA;        class=&#34;lazyload&#34;&#xA;        src=&#34;https://galoishlee.github.io/svg/loading.min.svg&#34;&#xA;        data-src=&#34;https://s2.loli.net/2024/07/27/1aRE4xZzN3n7yK2.png&#34;&#xA;        data-srcset=&#34;https://s2.loli.net/2024/07/27/1aRE4xZzN3n7yK2.png, https://s2.loli.net/2024/07/27/1aRE4xZzN3n7yK2.png 1.5x, https://s2.loli.net/2024/07/27/1aRE4xZzN3n7yK2.png 2x&#34;&#xA;        data-sizes=&#34;auto&#34;&#xA;        alt=&#34;https://s2.loli.net/2024/07/27/1aRE4xZzN3n7yK2.png&#34;&#xA;        title=&#34;image-20240727210213433&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Trustworthy deep learning.&lt;/strong&gt;&lt;/p&gt;</description>
+      <guid>https://blog.halois.cn/pae-attack/</guid>
+      <description>&lt;p&gt;Reading: PAE&lt;/p&gt;&#xA;&lt;p&gt;&lt;img&#xA;        class=&#34;lazyload&#34;&#xA;        src=&#34;https://blog.halois.cn/svg/loading.min.svg&#34;&#xA;        data-src=&#34;https://s2.loli.net/2024/07/27/1aRE4xZzN3n7yK2.png&#34;&#xA;        data-srcset=&#34;https://s2.loli.net/2024/07/27/1aRE4xZzN3n7yK2.png, https://s2.loli.net/2024/07/27/1aRE4xZzN3n7yK2.png 1.5x, https://s2.loli.net/2024/07/27/1aRE4xZzN3n7yK2.png 2x&#34;&#xA;        data-sizes=&#34;auto&#34;&#xA;        alt=&#34;https://s2.loli.net/2024/07/27/1aRE4xZzN3n7yK2.png&#34;&#xA;        title=&#34;image-20240727210213433&#34; /&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Trustworthy deep learning.&lt;/strong&gt;&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

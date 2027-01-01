@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Cryptography on As it was</title>
-    <link>https://galoishlee.github.io/categories/cryptography/</link>
+    <link>https://blog.halois.cn/categories/cryptography/</link>
     <description>Recent content in Cryptography on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,236 +10,236 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/categories/cryptography/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/categories/cryptography/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Bleichenbacher 攻击的格视角：从 Padding Oracle 到有界模方程</title>
-      <link>https://galoishlee.github.io/bleichenbacher-padding-oracle-lattice/</link>
+      <link>https://blog.halois.cn/bleichenbacher-padding-oracle-lattice/</link>
       <pubDate>Tue, 13 Oct 2026 14:50:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/bleichenbacher-padding-oracle-lattice/</guid>
-      <description>&lt;p&gt;一个解密端只回答“格式对不对”，为什么足以恢复 RSA 明文？Bleichenbacher 攻击的关键是：对密文乘上一个公开可计算的因子，就能让解密端检查未知明文的一个已知倍数。正响应随后变成区间约束，也可以写成共享未知数的有界模方程。&lt;/p&gt;&#xA;&lt;p&gt;这篇笔记沿着这条方程链重建原始自适应攻击和格解释。编码给出的界是精确的；需要多少正响应样本，依赖采样模型；格算法是否恢复，还取决于基和误差方向。把这三件事分开，才能读懂文献里的 16 bit、40/80 个样本，以及 LLL 后为什么还需要 Babai。&lt;/p&gt;</description>
+      <guid>https://blog.halois.cn/bleichenbacher-padding-oracle-lattice/</guid>
+      <description>&lt;p&gt;解密端只回答“格式对不对”，为什么足以恢复 RSA 明文？Bleichenbacher 攻击的支点在于利用密文乘法探测明文。对密文乘上一个公开因子，就能让解密端检验未知明文的已知倍数，而每次正响应既能化作明文的区间约束，也可以写成共享未知数的有界模方程。&lt;/p&gt;&#xA;&lt;p&gt;本文沿着这条线索展开原始自适应攻击与格约简视角。编码范围给出精确的代数约束，正响应的查询开销取决于采样模型，而格算法能否恢复明文还要看约简基质量与误差方向。把这三层拆开，文献里反复出现的 16 bit 泄漏、40/80 个样本以及 LLL 之后为何仍需 Babai，各自的位置才会清晰。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Automated Coppersmith 的渐近界：线性规划对偶与一个精确 SageMath 实现</title>
-      <link>https://galoishlee.github.io/auto-coppersmith-lp-asymptotics/</link>
+      <link>https://blog.halois.cn/auto-coppersmith-lp-asymptotics/</link>
       <pubDate>Thu, 13 Aug 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/auto-coppersmith-lp-asymptotics/</guid>
-      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Reading: Ding et al., ePrint 2026/1027。本文只处理一个问题：Automated Coppersmith 的 shift 选择为什么在缩放后变成线性规划，以及 Theorem 4 中的渐近系数如何写成 \(P\) 上的积分。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;主链为：shift 可行性 → 逐点 ILP → 缩放 LP → 对偶分片 → Ehrhart 积分。实现部分检查 &lt;code&gt;auto-copper&lt;/code&gt; 如何用精确有理数计算对偶顶点、满维单元格与积分，并用有限参数例子核对 Algorithm 2。&lt;/p&gt;</description>
+      <guid>https://blog.halois.cn/auto-coppersmith-lp-asymptotics/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Reading: Ding et al., ePrint 2026/1027。本文拆解两个问题：Automated Coppersmith 的 shift 选择为何在缩放后退化为线性规划，以及 Theorem 4 的渐近系数如何写成 \(P\) 上的积分。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;推导主链是 shift 可行性 → 逐点 ILP → 缩放 LP → 对偶分片 → Ehrhart 积分。实现部分核对 &lt;code&gt;auto-copper&lt;/code&gt; 用精确有理数算对偶顶点、满维单元格与积分的过程，并用有限参数例子验证 Algorithm 2。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Module Lattice Security (Part I) 论文讲义：从 Weber 猜想到 RLWE/MLWE 安全性</title>
-      <link>https://galoishlee.github.io/module-lattice-security-weber-k12/</link>
+      <link>https://blog.halois.cn/module-lattice-security-weber-k12/</link>
       <pubDate>Mon, 20 Jul 2026 21:35:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/module-lattice-security-weber-k12/</guid>
+      <guid>https://blog.halois.cn/module-lattice-security-weber-k12/</guid>
       <description>&lt;p&gt;Reading: &lt;em&gt;Module Lattice Security (Part I): Unconditional Verification of Weber&amp;rsquo;s Conjecture for k&amp;lt;=12&lt;/em&gt; (arXiv:2604.15858v2).&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;论文主结论：&lt;/strong&gt; 作者证明了对 \(k \le 12\)，与 \(2^{k+1}\)-次单位根相关的 maximal real cyclotomic subfield 的 class number 满足 \(h_k = 1\)。这给出了一个对当前密码学相关参数区间足够强的、无条件的 Weber conjecture 验证结果。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;这份讲义的重点：&lt;/strong&gt; 不是把论文从头翻成中文，而是回答四个更难的问题：为什么 class number one 会突然进入 RLWE / MLWE / module lattice 语境；Section 3 的证明链到底如何接起来；Algorithm 1 为什么足以给出 unconditional verification；以及一个代数基础一般的密码学读者究竟该补哪些知识，才可能独立读懂这篇论文。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;建议读法：&lt;/strong&gt; 先读本文的“导读、阅读路线、数学补丁、符号表”，再进入逐章精读。若直接冲进论文 Section 2，大概率会在 class group eigenspace、cyclotomic units、generalized Bernoulli numbers 和 Herbrand theorem 这些点上同时卡住。&lt;/p&gt;</description>
     </item>
     <item>
       <title>分组密码工作模式攻击讲义 Part 4：XTS、Tweakable Enciphering 与存储机密性的边界</title>
-      <link>https://galoishlee.github.io/block-cipher-modes-offensive-crypto-vol4/</link>
+      <link>https://blog.halois.cn/block-cipher-modes-offensive-crypto-vol4/</link>
       <pubDate>Sun, 19 Jul 2026 10:14:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/block-cipher-modes-offensive-crypto-vol4/</guid>
+      <guid>https://blog.halois.cn/block-cipher-modes-offensive-crypto-vol4/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Note: 前三卷讨论的主角都是 message encryption。Vol.4 换了问题模型。攻击者不再主要围着 transcript、tag 与 decrypt-oracle 打转，而是围着 sector number、block offset、旧密文镜像与版本回滚做文章。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;XTS 的价值不在于把磁盘加密变成 AEAD，而在于给每个位置引入一个 tweak，使“同一明文块在不同逻辑位置直接映成同一密文块”这件事不再发生。它解决的是结构化存储上的 confidentiality 问题，而不是 data origin authentication、freshness 或 rollback detection。&lt;/p&gt;&#xA;&lt;p&gt;所以这一卷真正要回答的是：tweakable enciphering 到底改变了什么，没有改变什么；为什么 XTS 能修补 ECB 在磁盘上的轮廓泄漏，却仍然挡不住 replay、rollback 和旧状态回放；以及为什么 storage confidentiality 与 authenticated storage 根本不是同一层保证。&lt;/p&gt;</description>
     </item>
     <item>
       <title>分组密码工作模式攻击讲义 Part 3：Nonce Misuse Resistance 与 Synthetic IV</title>
-      <link>https://galoishlee.github.io/block-cipher-modes-offensive-crypto-vol3/</link>
+      <link>https://blog.halois.cn/block-cipher-modes-offensive-crypto-vol3/</link>
       <pubDate>Sun, 19 Jul 2026 09:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/block-cipher-modes-offensive-crypto-vol3/</guid>
+      <guid>https://blog.halois.cn/block-cipher-modes-offensive-crypto-vol3/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Note: Vol.2 已经把 AEAD 的认证方程和 nonce-based 边界讲清了。Vol.3 的问题不是再追加两个模式名词，而是继续追问：如果 “nonce never repeats” 这条前提自己坏了，安全定义应该怎样升级，失败模式又该怎样被重新组织。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;SIV 与 GCM-SIV 的价值，不在于它们让 misuse 没有代价，而在于它们改变了失败的几何形状。对 GCM 而言，repeated nonce 会直接复用 keystream 和 tag mask，把攻击者送进关于 \(H\) 的代数恢复问题。对 SIV / GCM-SIV 而言，外部 nonce 不再直接选中 keystream，而是先进入一个 synthetic IV 的计算，于是 repeated nonce 不再自动等于 two-time pad。&lt;/p&gt;&#xA;&lt;p&gt;这一卷真正要区分的，不是“谁更先进”，而是四种完全不同的退化：keystream reuse、tag collapse、equality leakage、deterministic repetition。把这些退化混成一句“nonce misuse 很危险”，反而会掩掉攻击者到底得到了什么。&lt;/p&gt;</description>
     </item>
     <item>
       <title>分组密码工作模式攻击讲义 Part 2：AEAD 的构造逻辑与认证边界</title>
-      <link>https://galoishlee.github.io/block-cipher-modes-offensive-crypto-vol2/</link>
+      <link>https://blog.halois.cn/block-cipher-modes-offensive-crypto-vol2/</link>
       <pubDate>Sun, 19 Jul 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/block-cipher-modes-offensive-crypto-vol2/</guid>
+      <guid>https://blog.halois.cn/block-cipher-modes-offensive-crypto-vol2/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Note: Vol.1 的核心结论是，保密性模式只要还保留一个“对任意篡改密文都返回某个明文”的解密接口，攻击者就仍然能沿着那条接口做线性利用。Vol.2 要补上的，不是又一个模式名词，而是这个接口何时会从总函数变成部分函数。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;AEAD 的关键不在于“密文后面多挂了一个 tag”，而在于系统把 nonce、associated data、payload、长度和顺序一起压进一个验证方程，并把解密语义改写成只允许输出 \(P\) 或 \(\bot\)。一旦这个改写成立，Vol.1 里最常见的 bit flip、reorder、splice、truncate 利用链就不再天然拥有一个可调用的明文 oracle。&lt;/p&gt;&#xA;&lt;p&gt;这一卷只讲原理和推导，不讲 API、不讲 PoC、不讲题目套路。主线只有三条: GCM 的 \(CTR+GHASH\)，CCM 的 \(CTR+CBC\text{-}MAC\)，以及 OCB 的 offset/checksum。它们都能做 AEAD，但它们的认证对象、状态对象和 nonce 进入系统的方式并不相同，因此 misuse 时的退化方式也并不相同。&lt;/p&gt;</description>
     </item>
     <item>
       <title>分组密码工作模式安全性分析 Part 1：攻击者视角</title>
-      <link>https://galoishlee.github.io/block-cipher-modes-offensive-crypto-vol1/</link>
+      <link>https://blog.halois.cn/block-cipher-modes-offensive-crypto-vol1/</link>
       <pubDate>Sat, 18 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/block-cipher-modes-offensive-crypto-vol1/</guid>
+      <guid>https://blog.halois.cn/block-cipher-modes-offensive-crypto-vol1/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Threat Model: 这里不介绍 AES/SM4 的轮函数，也不讨论如何实现加密 API。默认底层分组密码 \(E_K\) 是强伪随机置换，攻击面来自 mode of operation 本身。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;分组密码模式的安全性问题，本质是：如何把固定长度置换 \(E_K:\{0,1\}^n\to\{0,1\}^n\) 包装成多块消息加密、流式加密、磁盘加密或 AEAD，并且在攻击者能观察、选择、篡改、重放输入输出时仍保持边界清晰。&lt;/p&gt;&#xA;&lt;p&gt;攻击者关心的不是“CBC 是什么”，而是：CBC 的哪个 XOR 可以被控制，CTR 的哪个 nonce 一旦重复就使两条消息相消，GCM 的哪个认证多项式会在 nonce reuse 后暴露方程，XTS 为什么解决磁盘 ECB 轮廓但仍不认证。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Reed–Solomon 码：从零基础到原理、译码与工程实践</title>
-      <link>https://galoishlee.github.io/reed-solomon-code-from-zero-to-practice/</link>
+      <link>https://blog.halois.cn/reed-solomon-code-from-zero-to-practice/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/reed-solomon-code-from-zero-to-practice/</guid>
+      <guid>https://blog.halois.cn/reed-solomon-code-from-zero-to-practice/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Note: Reed–Solomon 码不是“把数据多复制几份”。它把有限域上的 \(k\) 个符号解释成低次多项式，再用多点求值或等价的生成多项式计算代数冗余。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;这篇笔记从本科生真正需要的最小起点展开：先区分 error 与 erasure，再建立 Hamming distance、有限域和 Vandermonde 生成矩阵，随后推导 RS 的 MDS 距离并进入 syndrome、错误定位多项式、Chien search 与 Forney algorithm。中间所有小参数数值都由独立脚本复算。&lt;/p&gt;&#xA;&lt;p&gt;工程部分固定 PyPI 稳定版 &lt;code&gt;reedsolo==1.7.0&lt;/code&gt;。我们会主动破坏字节，分别测试未知错误、已知擦除、联合纠错边界和越界失败；同时说明一个更重要的边界：纠错码不是哈希、认证码或加密算法。&lt;/p&gt;</description>
     </item>
     <item>
       <title>基于 Reed–Solomon 码的公钥密码系统的代数结构攻击</title>
-      <link>https://galoishlee.github.io/reed-solomon-structural-attacks/</link>
+      <link>https://blog.halois.cn/reed-solomon-structural-attacks/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/reed-solomon-structural-attacks/</guid>
+      <guid>https://blog.halois.cn/reed-solomon-structural-attacks/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Reading: 对编码密码来说，“存在高效译码算法”和“公开码看起来像随机码”是两件不同的事。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;广义 Reed–Solomon（Generalized Reed–Solomon, GRS）码把低次多项式求值写成线性码，因此同时拥有 MDS 参数、显式生成矩阵和高效译码算法。问题也出在这里：行扰乱矩阵只能更换公开码的基，置换矩阵只能重排坐标；它们没有消除“这是一个求值码”这一事实。&lt;/p&gt;&#xA;&lt;p&gt;这篇笔记沿一条结构泄漏链展开：先证明 GRS 码的 Schur square 只有 \(2k-1\) 维，再用系统形生成矩阵的 generalized-Cauchy 结构解释等价私钥恢复，最后分析随机列为何能抬高平方码维数、又为何会付出二次量级的密钥膨胀。原始 Sidelnikov–Shestakov 攻击、2014 年的 square-code 方法和 2016 年后的 RLCE 不会被混成同一个算法。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Solving LWE with Independent Hints about Secret and Errors — Lu, Feng, Pan (2025)</title>
-      <link>https://galoishlee.github.io/lattice-hints-lu2025/</link>
+      <link>https://blog.halois.cn/lattice-hints-lu2025/</link>
       <pubDate>Wed, 27 May 2026 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-hints-lu2025/</guid>
+      <guid>https://blog.halois.cn/lattice-hints-lu2025/</guid>
       <description>&lt;p&gt;Reading: Lu, Feng, Pan (2025). &lt;em&gt;Solving LWE with Independent Hints about Secret and Errors.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;问题设定：&lt;/strong&gt; 给定 LWE 实例 \((A, \mathbf{b} = \mathbf{s}A + \mathbf{e} \bmod q)\) 和一组精确的侧信道 hint（关于 \(\mathbf{s}\) 或 \(\mathbf{e}\) 的内积值），构造 primal attack 格基进行密钥恢复。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;本文的改进：&lt;/strong&gt; 将 Nowakowski-May (ASIACRYPT 2023) 嵌入 hint 时使用的 LLL 约简替换为 Hermite 标准型（HNF）——一个多项式次数更低的整数线性代数操作。Kyber512 上 234 个完美 hint 的基构造从 2.16 小时降至 0.35 小时。格基维度与行列式与 MN23 等价，对完美 hint 行列式略有增大。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;本笔记关注：&lt;/strong&gt; (1) 构造链——hint 转为 lattice hint 后如何通过矩阵乘法嵌入 primal attack 格基；(2) HNF 比 LLL 快在哪——多项式次数的差距及其工程含义；(3) 论文未说但值得追问的部分——带噪 hint、联合 hint、attack pipeline 完整评测的缺失。&lt;/p&gt;</description>
     </item>
     <item>
       <title>从零开始理解 Belief Propagation：贝叶斯网络上的消息传递</title>
-      <link>https://galoishlee.github.io/belief-propagation-from-scratch/</link>
+      <link>https://blog.halois.cn/belief-propagation-from-scratch/</link>
       <pubDate>Sun, 17 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/belief-propagation-from-scratch/</guid>
+      <guid>https://blog.halois.cn/belief-propagation-from-scratch/</guid>
       <description>&lt;p&gt;&lt;strong&gt;Reading:&lt;/strong&gt; 假设你有一个报警系统：入室盗窃（burglary）或地震（earthquake）都可能触发报警器（alarm）。听到 alarm 后，邻居 John 和 Mary 可能会打电话给你。现在你接到 John 的电话——到底发生了什么事？是 burglary 还是 earthquake？这个问题本质上是要计算 $\Pr(\text{burglary} \mid \text{John calls})$。本文从概率论第一原理出发，用这个经典例子引出 &lt;strong&gt;Belief Propagation（信念传播）&lt;/strong&gt;——一种在概率图模型上高效做推断的算法。&lt;/p&gt;</description>
     </item>
     <item>
       <title>从零开始理解坐标下降：一个参数一个参数地优化</title>
-      <link>https://galoishlee.github.io/mle-coordinate-descent-from-scratch/</link>
+      <link>https://blog.halois.cn/mle-coordinate-descent-from-scratch/</link>
       <pubDate>Wed, 13 May 2026 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/mle-coordinate-descent-from-scratch/</guid>
+      <guid>https://blog.halois.cn/mle-coordinate-descent-from-scratch/</guid>
       <description>&lt;p&gt;&lt;strong&gt;Reading:&lt;/strong&gt; 抛硬币 10 次得 7 次正面——正面概率的最可能估计是 0.7。但如果模型有几百个参数呢？MLE 可能没有闭式解。&lt;strong&gt;坐标下降&lt;/strong&gt;（coordinate descent）也许是解决这类问题最简单的思路：一次只优化一个参数，固定其他的，反复直到收敛。本文从抛硬币出发，经过线性回归，一直走到高维 Lasso——展示坐标下降从入门到核心应用的全景。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Hash To Curve</title>
-      <link>https://galoishlee.github.io/hash-to-curve/</link>
+      <link>https://blog.halois.cn/hash-to-curve/</link>
       <pubDate>Mon, 16 Mar 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/hash-to-curve/</guid>
+      <guid>https://blog.halois.cn/hash-to-curve/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Reading: RFC 9380, &lt;em&gt;Hashing to Elliptic Curves&lt;/em&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Core problem: given an arbitrary byte string, produce a point in the correct elliptic-curve subgroup, with the distribution and side-channel properties a protocol actually needs. This is not “hash to an $x$ and try to solve for $y$”.&lt;/p&gt;&#xA;&lt;p&gt;The RFC answer is a pipeline, not a trick:&lt;/p&gt;&#xA;$$&#xA;\text{bytes} \rightarrow \text{field elements} \rightarrow \text{curve points} \rightarrow \text{subgroup points}&#xA;$$&lt;p&gt;plus domain separation and constant-time constraints.&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;p&gt;This note only tracks that structure: what object the RFC is defining, why &lt;code&gt;encode_to_curve&lt;/code&gt; and &lt;code&gt;hash_to_curve&lt;/code&gt; differ, and why suites such as secp256k1 and BLS12-381 are built the way they are.&lt;/p&gt;</description>
     </item>
     <item>
       <title>KZG、BLS12-381 与 EIP-4844 Blob 工作流</title>
-      <link>https://galoishlee.github.io/kzg-bls12-381-eip-4844/</link>
+      <link>https://blog.halois.cn/kzg-bls12-381-eip-4844/</link>
       <pubDate>Tue, 16 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/kzg-bls12-381-eip-4844/</guid>
+      <guid>https://blog.halois.cn/kzg-bls12-381-eip-4844/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文给出 KZG 到 EIP-4844 的精确对象链：blob bytes、evaluation-form polynomial、commitment、versioned hash、blob proof、sidecar validation 与 &lt;code&gt;0x0a&lt;/code&gt; point-evaluation precompile。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;EIP-4844 没有把 blob 直接交给 EVM。consensus layer 传播 blob sidecars，execution payload 保存 commitment 的 versioned hash；KZG 将两者绑定，并提供点值验证接口。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Ethereum 配对曲线接口史：BN254 与 Pectra 后的 BLS12-381</title>
-      <link>https://galoishlee.github.io/ethereum-bn254-bls12-381-evolution/</link>
+      <link>https://blog.halois.cn/ethereum-bn254-bls12-381-evolution/</link>
       <pubDate>Mon, 15 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/ethereum-bn254-bls12-381-evolution/</guid>
+      <guid>https://blog.halois.cn/ethereum-bn254-bls12-381-evolution/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Fact boundary, 2026-08-08. Pectra 已于 2025-05-07 10:05:11 UTC 在 Ethereum 主网激活，EIP-2537 已成为执行层能力。本文讨论上线后的 ABI、gas、subgroup checks 与采用边界。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Ethereum 的配对曲线历史由三次接口变化组成：Byzantium 加入 BN254 precompiles，Istanbul 通过 EIP-1108 repricing，Pectra 再加入七个 BLS12-381 precompiles。曲线安全性解释升级动机，precompile 地址和成本决定合约能否消费它。&lt;/p&gt;</description>
     </item>
     <item>
       <title>Pairing-Friendly Curves：双线性接口与 BLS 聚合边界</title>
-      <link>https://galoishlee.github.io/pairing-friendly-curves-motivation/</link>
+      <link>https://blog.halois.cn/pairing-friendly-curves-motivation/</link>
       <pubDate>Sun, 14 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/pairing-friendly-curves-motivation/</guid>
+      <guid>https://blog.halois.cn/pairing-friendly-curves-motivation/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文负责 pairing properties 与 BLS aggregate-signature security。Groth16 pairing equation 已由第 6 篇展开，KZG opening 与 blob workflow 留给第 16 篇。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;pairing-friendly curve 为协议提供两个源群和一个目标群。双线性可以压缩验证关系，也会把 point validation、subgroup、hash-to-curve 和 rogue-key 防护带进 verifier boundary。&lt;/p&gt;</description>
     </item>
     <item>
       <title>椭圆曲线签名的安全性分析：从 ECDLP 到 HNP、EC-HNP 与 EHNP</title>
-      <link>https://galoishlee.github.io/ecc-security-hnp-ehnp/</link>
+      <link>https://blog.halois.cn/ecc-security-hnp-ehnp/</link>
       <pubDate>Sat, 13 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/ecc-security-hnp-ehnp/</guid>
+      <guid>https://blog.halois.cn/ecc-security-hnp-ehnp/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文从 ECDSA 方程构造 bounded-nonce-error 的 HNP/CVP instance，再说明 EC-HNP、EHNP 与真实 signer leakage 的适用边界。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;&lt;code&gt;ECDLP security assumption&lt;/code&gt; 是曲线层基线。wallet and signing implementations 若泄漏 nonce 的偏置、部分位或 side-channel trace，攻击目标会转化为多条共享私钥的近似模线性关系。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>secp256k1 的协议定位与签名机制</title>
-      <link>https://galoishlee.github.io/secp256k1-signature-mechanisms/</link>
+      <link>https://blog.halois.cn/secp256k1-signature-mechanisms/</link>
       <pubDate>Fri, 12 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/secp256k1-signature-mechanisms/</guid>
+      <guid>https://blog.halois.cn/secp256k1-signature-mechanisms/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文比较 secp256k1 上的 ECDSA 与 BIP-340 Schnorr：验证关系、编码、nonce、malleability、domain separation，以及 Bitcoin/Ethereum 的消费方式。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;账户层消费普通离散对数群上的签名关系。secp256k1 的长期地位来自既有账户语义、成熟实现和硬件生态；签名机制再决定 nonce、编码与组合性质。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Web3 语境下椭圆曲线密码学的系统分工</title>
-      <link>https://galoishlee.github.io/web3-ecc-system-division/</link>
+      <link>https://blog.halois.cn/web3-ecc-system-division/</link>
       <pubDate>Thu, 11 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/web3-ecc-system-division/</guid>
+      <guid>https://blog.halois.cn/web3-ecc-system-division/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 这是一张系统职责图。签名机制、pairing 安全边界、Ethereum precompile 历史和 KZG/blob 工作流分别由后续五篇展开。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Web3 同时使用 secp256k1、BN254 和 BLS12-381，原因来自验证接口和部署环境。账户签名消费普通椭圆曲线群；BLS、部分 SNARK verifier 与 KZG 消费双线性映射；链上协议还受 precompile ABI 和 gas 定价约束。&lt;/p&gt;&#xA;&lt;p&gt;截至 2026-08-08，Ethereum 的能力表已经包含 Pectra 后的 EIP-2537。BLS12-381 在执行层仍有采用和工具链成本；把“缺少主网 precompile”列为阻碍已经过时。&lt;/p&gt;</description>
     </item>
     <item>
       <title>zkEVM 与 ZK 系统安全性：约束设计、内存一致性与 soundness footguns</title>
-      <link>https://galoishlee.github.io/zkevm-constraint-soundness/</link>
+      <link>https://blog.halois.cn/zkevm-constraint-soundness/</link>
       <pubDate>Wed, 10 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/zkevm-constraint-soundness/</guid>
+      <guid>https://blog.halois.cn/zkevm-constraint-soundness/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文审计 zkEVM 的 constrained surface：opcode row、memory/storage queues、lookup、state commitments 与 recursive accumulator 之间是否形成闭环。产品吞吐量和功能覆盖不在讨论范围内。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;proof 只覆盖进入约束、commitment 和 transcript 的对象。zkEVM 会把 opcode 语义、memory read/write、storage queue、状态根更新、lookup 表和递归聚合拆成 constraint obligations；soundness 要求这些局部义务共同绑定同一条 execution trace。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;p&gt;常见 failure mode 是 linkage 丢失：selector 没有绑定正确路径，queue payload 没有等于前一层结果，limb lookup 缺少 recomposition，或 challenge 少吸收一个 commitment。此时 prover 可以提交局部合法而全局矛盾的 witness。&lt;/p&gt;</description>
     </item>
     <item>
       <title>递归证明里的三种压缩：Bulletproofs、Halo 与 Nova</title>
-      <link>https://galoishlee.github.io/ipa-recursion-bulletproofs-halo-nova/</link>
+      <link>https://blog.halois.cn/ipa-recursion-bulletproofs-halo-nova/</link>
       <pubDate>Tue, 09 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/ipa-recursion-bulletproofs-halo-nova/</guid>
+      <guid>https://blog.halois.cn/ipa-recursion-bulletproofs-halo-nova/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. Bulletproofs、原始 Halo 与 Nova 维护三种不同对象：inner-product relation、verification accumulator、relaxed R1CS instance。共同出现的 compression 和 folding 词汇不足以构成一条协议谱系。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;table&gt;&#xA;  &lt;thead&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;th&gt;路线&lt;/th&gt;&#xA;          &lt;th&gt;被压缩的对象&lt;/th&gt;&#xA;          &lt;th&gt;每轮保持的条件&lt;/th&gt;&#xA;          &lt;th&gt;典型终点&lt;/th&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/thead&gt;&#xA;  &lt;tbody&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;Bulletproofs / IPA&lt;/td&gt;&#xA;          &lt;td&gt;向量与内积关系&lt;/td&gt;&#xA;          &lt;td&gt;承诺和内积在折叠后仍一致&lt;/td&gt;&#xA;          &lt;td&gt;常数维内积检查&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;Halo&lt;/td&gt;&#xA;          &lt;td&gt;尚待完成的验证义务&lt;/td&gt;&#xA;          &lt;td&gt;新 accumulator 忠实代表旧义务与新 claim&lt;/td&gt;&#xA;          &lt;td&gt;accumulator decider&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;Nova&lt;/td&gt;&#xA;          &lt;td&gt;两个 relaxed R1CS instance/witness&lt;/td&gt;&#xA;          &lt;td&gt;折叠后的 relaxed equation 闭合&lt;/td&gt;&#xA;          &lt;td&gt;持续更新的 IVC state&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;IPA 是 Bulletproofs 和原始 Halo 的重要组件。Nova 的入口则是 relaxed R1CS 与加法同态承诺。理解三者需要分别写出各自 invariant，再讨论它们如何服务递归证明。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>PLONKish 体系：置换论证、lookup 与自定义门</title>
-      <link>https://galoishlee.github.io/plonkish-permutation-lookups/</link>
+      <link>https://blog.halois.cn/plonkish-permutation-lookups/</link>
       <pubDate>Mon, 08 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/plonkish-permutation-lookups/</guid>
+      <guid>https://blog.halois.cn/plonkish-permutation-lookups/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文只展开经典三线 PLONK 的 permutation argument 和原始 plookup 的 sorted-table argument。“PLONKish”在这里是行、列、selector 证明面的统称；Halo2 等后继系统采用不同的 lookup、commitment 与 transcript 细节，不能直接套用下文公式。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;这一证明面把 witness 排成 rows 和 columns，由 selectors 指定局部门语义，再用 permutation 与 lookup 处理跨位置关系。三类机制回答同一个问题：&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;当 witness 被排成列多项式之后，系统如何表达“这些列之间哪些值必须相等、哪些值必须属于某张表、以及每一行到底允许执行什么语义”？&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;下文分别写出 grand product 的边界、交叉相乘恒等式和 quotient 检查，再说明 custom gate 如何改变度数预算。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>STARK：AIR、低度测试与透明性</title>
-      <link>https://galoishlee.github.io/stark-air-fri/</link>
+      <link>https://blog.halois.cn/stark-air-fri/</link>
       <pubDate>Sun, 07 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/stark-air-fri/</guid>
+      <guid>https://blog.halois.cn/stark-air-fri/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文沿用上一篇算术化文章中的四行 Fibonacci trace，追踪它从 AIR 约束进入 composition oracle，再落到第一轮 FRI 查询。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;STARK 的证明对象是一张 execution trace。AIR 把 trace 的合法性写成多项式约束，composition polynomial 将多条约束合成一个受度数界约束的对象，FRI 再检查 prover 承诺的评值 oracle 是否接近相应的低度多项式。三部分通过承诺和 transcript 顺序连接：&lt;/p&gt;&#xA;\[&#xA;\text{trace} \longrightarrow \text{AIR constraints} \longrightarrow \text{composition polynomial} \longrightarrow \text{FRI low-degree test}.&#xA;\]</description>
     </item>
     <item>
       <title>Groth16：从 QAP 到配对检验方程</title>
-      <link>https://galoishlee.github.io/groth16-from-qap/</link>
+      <link>https://blog.halois.cn/groth16-from-qap/</link>
       <pubDate>Sat, 06 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/groth16-from-qap/</guid>
+      <guid>https://blog.halois.cn/groth16-from-qap/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope: 从 QAP 系数、CRS query 到 Groth16 pairing equation 的符号对应。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Groth16 proof 只有三个群元素。要解释这项压缩，需要写清三个元素的指数、public instance 的 verifier query，以及 pairing equation 如何展开回 QAP identity。&lt;/p&gt;&#xA;&lt;p&gt;前两篇已经把接口准备好了。第 4 篇给出&lt;/p&gt;&#xA;\[&#xA;A_{\mathbf{w}}(X)B_{\mathbf{w}}(X) - C_{\mathbf{w}}(X) = H(X)Z(X),&#xA;\]&lt;p&gt;第 5 篇已经说明多项式关系可以在秘密点 \(\tau\) 上编码并用 pairing 检查。Groth16 将该方法应用到 QAP satisfiability relation，并用额外 trapdoors 约束 witness 编码与随机化空间。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;p&gt;本文展开以下推导链：&lt;/p&gt;&#xA;\[&#xA;\text{QAP relation} \longrightarrow \text{CRS at secret point} \longrightarrow \text{proof tuple } (A,B,C) \longrightarrow \text{pairing product equation}.&#xA;\]</description>
     </item>
     <item>
       <title>多项式承诺的统一看法：KZG、IPA、FRI</title>
-      <link>https://galoishlee.github.io/polynomial-commitments-kzg-ipa-fri/</link>
+      <link>https://blog.halois.cn/polynomial-commitments-kzg-ipa-fri/</link>
       <pubDate>Fri, 05 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/polynomial-commitments-kzg-ipa-fri/</guid>
+      <guid>https://blog.halois.cn/polynomial-commitments-kzg-ipa-fri/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope: KZG、IPA 与 FRI 在 commitment、claim、proof、verify 四个接口上的差异。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;前一篇已经把 computation 变成了多项式对象：QAP 里有 \(A_{\mathbf{w}}, B_{\mathbf{w}}, C_{\mathbf{w}}, H, Z\)，AIR 里有 trace polynomials 与 composition polynomial。到了这里，问题不再是“如何把程序写成多项式”，而是“如何承诺这些多项式，并在不泄露全部系数的前提下证明某些点值或低度性声明”。&lt;/p&gt;&#xA;&lt;p&gt;三种方案都回答同一个问题，但使用不同 machinery。先固定最小形式：&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;我已经对一个多项式 \(f(X)\) 做了承诺。现在我要证明在点 \(z\) 上，它的取值确实是 \(y = f(z)\)，或者至少证明它来自某个低度多项式家族。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;在这个统一接口下：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;KZG 把 opening 变成 pairing verification equation&lt;/li&gt;&#xA;&lt;li&gt;IPA 把 opening 变成 coefficient vector 和 evaluation vector 的 inner-product proof&lt;/li&gt;&#xA;&lt;li&gt;FRI 把 low-degree claim 变成 repeated folding and query consistency checks&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;下面比较各自的 evaluation evidence，以及对应的 setup、proof size 和 verifier cost。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>从算术电路到 R1CS、QAP 与 AIR</title>
-      <link>https://galoishlee.github.io/arithmetization-r1cs-qap-air/</link>
+      <link>https://blog.halois.cn/arithmetization-r1cs-qap-air/</link>
       <pubDate>Thu, 04 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/arithmetization-r1cs-qap-air/</guid>
+      <guid>https://blog.halois.cn/arithmetization-r1cs-qap-air/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope: circuit 到 R1CS/QAP，以及 trace 到 AIR 的两条算术化路径。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;证明系统需要可承诺、可开点或可低度测试的 algebraic surface。本篇处理 computation 到代数约束的翻译。&lt;/p&gt;&#xA;&lt;p&gt;如果只用一句话概括算术化，它就是把“计算正确”改写成“某个 witness 满足一组 field 上的代数关系”。但这句话还不够，因为后面的证明系统并不直接吃“很多条关系”。它们更喜欢的是：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;向量上的 rank-1 constraints&lt;/li&gt;&#xA;&lt;li&gt;多项式上的恒等式或整除关系&lt;/li&gt;&#xA;&lt;li&gt;execution trace 上的 transition constraints&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;需要展开的对象是两条转换链：&lt;/p&gt;&#xA;\[&#xA;\text{circuit} \longrightarrow \text{R1CS} \longrightarrow \text{QAP}&#xA;\]&lt;p&gt;以及&lt;/p&gt;&#xA;\[&#xA;\text{trace} \longrightarrow \text{AIR}.&#xA;\]&lt;p&gt;两条链的共同目标都是同一个：把 computation 变成一个证明系统能消费的 polynomial object。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Sigma 协议的统一视角：Schnorr、表示证明与 Fiat-Shamir</title>
-      <link>https://galoishlee.github.io/sigma-schnorr-fiat-shamir/</link>
+      <link>https://blog.halois.cn/sigma-schnorr-fiat-shamir/</link>
       <pubDate>Wed, 03 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/sigma-schnorr-fiat-shamir/</guid>
+      <guid>https://blog.halois.cn/sigma-schnorr-fiat-shamir/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope: Sigma transcript、special soundness、special HVZK 与 Fiat-Shamir 边界。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;上一篇把 Pedersen 承诺写成了一个 relation：&lt;/p&gt;&#xA;\[&#xA;C = g^m h^r.&#xA;\]&lt;p&gt;这一篇围绕该 relation 构造一个可提取、可模拟的三步证明骨架：first message 承诺随机量，verifier 给出 public-coin challenge，prover 用线性 response 绑定 witness。&lt;/p&gt;&#xA;&lt;p&gt;同一份 Sigma transcript 同时承载三类对象：&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;commitment / first message&lt;/li&gt;&#xA;&lt;li&gt;extractor 需要的两份 accepting transcripts&lt;/li&gt;&#xA;&lt;li&gt;simulator 需要重建的 transcript distribution&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;这也是它成为后续现代证明系统桥梁的原因。Schnorr 证明离散对数是最小例子，表示证明是直接推广，而 Fiat-Shamir 则显示这套骨架一旦被 hash 取代 challenge，交互虽然消失，模型边界却一起换掉了。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>有限域、循环群、离散对数与 Pedersen 承诺</title>
-      <link>https://galoishlee.github.io/fields-groups-pedersen/</link>
+      <link>https://blog.halois.cn/fields-groups-pedersen/</link>
       <pubDate>Tue, 02 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/fields-groups-pedersen/</guid>
+      <guid>https://blog.halois.cn/fields-groups-pedersen/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope: Pedersen commitment 的代数对象、分布论证与 binding reduction。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;上一篇把 relation、instance、witness、soundness、zero knowledge、knowledge soundness 的接口钉住了。这一篇开始把这些抽象对象落到具体代数对象上，但只选最小够用的一组: 标量域 \(\mathbb{Z}_q\)、一个 prime-order 循环群 \(G\)、两个生成元 \(g,h\)，以及一个承诺式子&lt;/p&gt;&#xA;\[&#xA;C = g^m h^r.&#xA;\]&lt;p&gt;这个式子看起来很短，但后面几篇会不断回到它。消息 \(m\) 和随机数 \(r\) 都是标量；群元素 \(C\) 是公开 instance；opening 则是 witness \((m,r)\)。如果把这些对象先写清楚，后面再看表示证明、Schnorr、Fiat-Shamir 时，很多结构就不再像“新协议”，而只是同一个关系换了一个验证方式。&lt;/p&gt;&#xA;&lt;p&gt;Pedersen 承诺的两条核心推导分别对应 hiding 与 binding。对固定消息，随机 \(r\) 使 \(g^m h^r\) 在群上均匀分布，因此得到 perfect hiding；若有人给出两组不同的 opening，则从&lt;/p&gt;&#xA;\[&#xA;g^m h^r = g^{m&#39;} h^{r&#39;}&#xA;\]&lt;p&gt;直接解出 \(\log_g h\)，因此 binding 只能是 computational 的。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>零知识证明的最小理论框架</title>
-      <link>https://galoishlee.github.io/zk-minimal-framework/</link>
+      <link>https://blog.halois.cn/zk-minimal-framework/</link>
       <pubDate>Mon, 01 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/zk-minimal-framework/</guid>
+      <guid>https://blog.halois.cn/zk-minimal-framework/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope: relation、view、simulator 与 extractor 的最小定义链。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;后面整条 ZK 系列都会调用同一批对象：relation、language、instance、witness、prover、verifier、transcript、view、simulator、extractor。本篇先固定它们的类型、量词和相互关系。&lt;/p&gt;&#xA;&lt;p&gt;completeness、soundness、zero knowledge 与 knowledge soundness 分别约束不同事件。honest-verifier 结论也不能直接推广到任意 verifier；argument 的可靠性还带有计算有界条件。混用这些层次会直接破坏后续的安全性论证。&lt;/p&gt;&#xA;&lt;p&gt;下面从 \(R(x, w)\) 定义语言和接受事件，再定义 verifier view 与 simulator 的分布关系，最后给出 argument/proof 与 knowledge soundness 的边界。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 10: Implementation Fault Lines in Lattice Cryptography</title>
-      <link>https://galoishlee.github.io/lattice-part-10/</link>
+      <link>https://blog.halois.cn/lattice-part-10/</link>
       <pubDate>Fri, 25 Oct 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-10/</guid>
+      <guid>https://blog.halois.cn/lattice-part-10/</guid>
       <description>&lt;p&gt;Reading: Peikert&amp;rsquo;s survey as the wide-angle frame&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;, NTRU Prime&amp;rsquo;s attack-surface language&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;, NIST&amp;rsquo;s standardized ML-KEM / ML-DSA interfaces&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;, and the implementation-attack papers that target Kyber, BLISS, Falcon, and lattice decapsulation itself&lt;sup id=&#34;fnref:5&#34;&gt;&lt;a href=&#34;#fn:5&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;5&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:6&#34;&gt;&lt;a href=&#34;#fn:6&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;6&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:7&#34;&gt;&lt;a href=&#34;#fn:7&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;7&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:8&#34;&gt;&lt;a href=&#34;#fn:8&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;8&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:9&#34;&gt;&lt;a href=&#34;#fn:9&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;9&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:10&#34;&gt;&lt;a href=&#34;#fn:10&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;10&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:11&#34;&gt;&lt;a href=&#34;#fn:11&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;11&lt;/a&gt;&lt;/sup&gt;. Part 10 closes the lattice subseries at the only boundary that really matters in deployment: proof-level security is about an abstract construction, while deployed security is about the arithmetic, randomness, control flow, and fault behavior that actually reach silicon.&lt;/p&gt;&#xA;&lt;p&gt;From Parts 0-3, read every deployed scheme as a concrete implementation of modular lattice relations over short coefficient vectors. Structured rings and modules buy compactness because multiplication becomes regular and sampling stays cheap enough to ship. The same structure also narrows the implementation surface into a few hot loops: NTT butterflies, modular reductions, coefficient compression, rejection tests, hint generation, and decapsulation compares. Those loops are exactly where timing, power, cache behavior, and induced faults start to expose data that the proof never modeled.&lt;/p&gt;&#xA;&lt;p&gt;The useful split is therefore not &amp;ldquo;lattices have side channels too.&amp;rdquo; That is too generic to help. The useful split is KEM versus signature. A KEM exposes a decapsulation oracle whose correctness margins and implicit rejection logic can be probed adaptively. A signature scheme exposes a signing loop whose sampler and abort logic must maintain the right distribution across many signatures under one long-term key. Same hardness family, different failure physics.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 9: Concrete Security of Lattice Schemes — Primal, Dual, BKZ</title>
-      <link>https://galoishlee.github.io/lattice-part-9/</link>
+      <link>https://blog.halois.cn/lattice-part-9/</link>
       <pubDate>Wed, 25 Sep 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-9/</guid>
+      <guid>https://blog.halois.cn/lattice-part-9/</guid>
       <description>&lt;p&gt;Reading: Peikert&amp;rsquo;s survey as the wide-angle frame&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;, Albrecht-Player-Scott for concrete-LWE attack modeling&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;, Chen-Nguyen for BKZ quality heuristics&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;, the Homomorphic Encryption Standard for published parameter-table practice&lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;, and the LWE Estimator for the operational interface between these papers and actual numbers&lt;sup id=&#34;fnref:5&#34;&gt;&lt;a href=&#34;#fn:5&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;5&lt;/a&gt;&lt;/sup&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Parts 0-3 fixed the geometric vocabulary: bases, reduced bases, SVP/CVP, cosets, and short modular witnesses. A deployed lattice scheme then adds concrete parameters such as dimension, modulus, secret distribution, error distribution, and sample count. None of those symbols, by itself, proves that one parameter set costs an attacker $2^{128}$ steps. That last sentence is not a theorem output. It is an attacker model layered on top of the theorem.&lt;/p&gt;&#xA;&lt;p&gt;So this chapter stays on the attacker side of the interface. The real objects are primal attacks, dual attacks, BKZ block size, root-Hermite factor, and the estimator-style chain that turns $(n,q,\chi,k,m)$ into a work factor only after a long list of modeling decisions has been fixed.&lt;/p&gt;&#xA;&lt;p&gt;This chapter therefore separates asymptotic hardness claims from concrete parameter-setting practice. It defines primal and dual attack viewpoints clearly, then uses concrete security estimation and attack-cost modeling to map parameter choices to attack-cost estimates.&lt;/p&gt;&#xA;&lt;p&gt;In that exact sense, the goal is to connect BKZ quality assumptions to concrete lattice-scheme security reasoning rather than to repeat a security badge from the reduction side.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 8: Identity-Based and Functional Encryption From Lattices</title>
-      <link>https://galoishlee.github.io/lattice-part-8/</link>
+      <link>https://blog.halois.cn/lattice-part-8/</link>
       <pubDate>Sun, 25 Aug 2024 21:00:08 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-8/</guid>
+      <guid>https://blog.halois.cn/lattice-part-8/</guid>
       <description>&lt;p&gt;Reading: Peikert&amp;rsquo;s survey is the right wide-angle backbone here because it keeps advanced lattice constructions on one trapdoor-and-sampling axis instead of letting IBE, ABE, and FE turn into unrelated acronyms.&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; Boneh-Shoup is useful for a second reason: it separates public-key encryption, identity-based encryption, attribute-based encryption, and functional encryption at the interface level before we even choose lattices.&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;p&gt;The only extra primitive beyond Parts 0-3 is GPV-style trapdoor sampling: a hidden short basis is not merely evidence for a hard relation; it is a usable interface for sampling short preimages.&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt; Once that interface exists, the next question is forced: can decryption authority be derived, specialized, or delegated instead of being one monolithic secret key?&lt;/p&gt;&#xA;&lt;p&gt;That is the organizing mechanism of this chapter. IBE, HIBE, ABE, and FE are different answers to the same question: given a master trapdoor, what short secret material can we derive for a public label, a hierarchy path, an attribute policy, or a function key, and what exactly should that derived key be allowed to recover?&lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:5&#34;&gt;&lt;a href=&#34;#fn:5&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;5&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:6&#34;&gt;&lt;a href=&#34;#fn:6&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;6&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lattice Part 7: Gadget Decomposition and Fully Homomorphic Encryption</title>
-      <link>https://galoishlee.github.io/lattice-part-7/</link>
+      <link>https://blog.halois.cn/lattice-part-7/</link>
       <pubDate>Thu, 25 Jul 2024 12:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/lattice-part-7/</guid>
+      <guid>https://blog.halois.cn/lattice-part-7/</guid>
       <description>&lt;p&gt;Reading: Peikert&amp;rsquo;s wide-angle survey for the lattice backbone&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;, Brakerski&amp;rsquo;s FHE survey for the leveled-to-full control argument&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;, and the Gentry / BGV / BV / GSW / FV papers for the actual mechanism&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:4&#34;&gt;&lt;a href=&#34;#fn:4&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:5&#34;&gt;&lt;a href=&#34;#fn:5&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;5&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:6&#34;&gt;&lt;a href=&#34;#fn:6&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;6&lt;/a&gt;&lt;/sup&gt;&lt;sup id=&#34;fnref:7&#34;&gt;&lt;a href=&#34;#fn:7&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;7&lt;/a&gt;&lt;/sup&gt;. Beyond Parts 0-3, the only extra objects needed here are introduced locally: noisy LWE-style decryptions, structured ring or module arithmetic, gadget bases, and evaluation keys. Part 7 is where those objects become one controlled evaluation procedure.&lt;/p&gt;&#xA;&lt;p&gt;The procedure fails at a very specific point. Addition keeps decryption inside the same noisy linear relation. Multiplication does not. It lifts the decryption equation from a linear secret-key basis to a higher-degree basis, enlarges the ciphertext object, and spends decoding margin at the same time. If FHE is to support general evaluation, it needs a control layer exactly at that break.&lt;/p&gt;&#xA;&lt;p&gt;That control layer is gadget decomposition plus evaluation keys. Once that interface is explicit, key switching becomes a noisy basis change, relinearization becomes the special case that removes post-multiplication secret-key degree, and the leveled-versus-fully-homomorphic split becomes a question of whether the noise budget can be managed forever or only up to a fixed depth.&lt;sup id=&#34;fnref1:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
   </channel>

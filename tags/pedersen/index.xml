@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Pedersen on As it was</title>
-    <link>https://galoishlee.github.io/tags/pedersen/</link>
+    <link>https://blog.halois.cn/tags/pedersen/</link>
     <description>Recent content in Pedersen on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,12 +10,12 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/pedersen/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/pedersen/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>有限域、循环群、离散对数与 Pedersen 承诺</title>
-      <link>https://galoishlee.github.io/fields-groups-pedersen/</link>
+      <link>https://blog.halois.cn/fields-groups-pedersen/</link>
       <pubDate>Tue, 02 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/fields-groups-pedersen/</guid>
+      <guid>https://blog.halois.cn/fields-groups-pedersen/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope: Pedersen commitment 的代数对象、分布论证与 binding reduction。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;上一篇把 relation、instance、witness、soundness、zero knowledge、knowledge soundness 的接口钉住了。这一篇开始把这些抽象对象落到具体代数对象上，但只选最小够用的一组: 标量域 \(\mathbb{Z}_q\)、一个 prime-order 循环群 \(G\)、两个生成元 \(g,h\)，以及一个承诺式子&lt;/p&gt;&#xA;\[&#xA;C = g^m h^r.&#xA;\]&lt;p&gt;这个式子看起来很短，但后面几篇会不断回到它。消息 \(m\) 和随机数 \(r\) 都是标量；群元素 \(C\) 是公开 instance；opening 则是 witness \((m,r)\)。如果把这些对象先写清楚，后面再看表示证明、Schnorr、Fiat-Shamir 时，很多结构就不再像“新协议”，而只是同一个关系换了一个验证方式。&lt;/p&gt;&#xA;&lt;p&gt;Pedersen 承诺的两条核心推导分别对应 hiding 与 binding。对固定消息，随机 \(r\) 使 \(g^m h^r\) 在群上均匀分布，因此得到 perfect hiding；若有人给出两组不同的 opening，则从&lt;/p&gt;&#xA;\[&#xA;g^m h^r = g^{m&#39;} h^{r&#39;}&#xA;\]&lt;p&gt;直接解出 \(\log_g h\)，因此 binding 只能是 computational 的。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
   </channel>

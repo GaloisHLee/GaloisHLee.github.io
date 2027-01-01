@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Agent Security on As it was</title>
+    <link>https://blog.halois.cn/tags/agent-security/</link>
+    <description>Recent content in Agent Security on As it was</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>maocred@gmail.com (Halois)</managingEditor>
+    <webMaster>maocred@gmail.com (Halois)</webMaster>
+    <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <atom:link href="https://blog.halois.cn/tags/agent-security/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>当 Agent 能够执行之后：安全任务中的证据、授权与研究判断</title>
+      <link>https://blog.halois.cn/from-execution-to-assurance/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://blog.halois.cn/from-execution-to-assurance/</guid>
+      <description>&lt;p&gt;过去两年，安全领域关于“AI 到底能不能真的干活”的争论基本结束了。&lt;/p&gt;&#xA;&lt;p&gt;2025 年 8 月在 DEF CON 33 落幕的 &lt;a href=&#34;https://aicyberchallenge.com/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreffer &#34;&gt;DARPA AIxCC 决赛&lt;/a&gt;里，自主网络推理系统（CRS）在关键开源项目上拿下了 54/63（86%）的合成漏洞发现率与 43 个有效补丁（68%），还额外挖出了 18 个真实开源 0-day 并自动修补了其中 11 个，单个任务平均耗时 45 分钟、算力与 API 成本约 152 美元。同期，Google Project Zero 与 DeepMind 联合打造的 &lt;a href=&#34;https://googleprojectzero.blogspot.com/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreffer &#34;&gt;Big Sleep&lt;/a&gt; 提前拦截了在野利用的 SQLite 漏洞（CVE-2025-6965），随后在 FFmpeg、ImageMagick 等基础组件里批量交出 20 个真实漏洞。商业与研发侧同样在加速：自动化渗透平台 XBOW 靠可复现 PoC 冲上 HackerOne 美国季度声望榜首，OpenAI（从 Aardvark 演进至 Codex Security）与 Anthropic（Claude Code Security）也相继把自主安全审计接进了代码库与研发流。&lt;/p&gt;&#xA;&lt;p&gt;执行力已经跨过可用门槛。但把 Coding Agent 真正放进高对抗、长程、不可逆的安全研究与工程流水线之后，会很快撞上一堵更硬的墙：模型写得出脚本、调得动专业工具，依然可能把整场研究带进死胡同，或者在交付、权限和验收的接缝处静默翻车。安全 Agent 工程的重心正在从 &lt;strong&gt;Execution（能不能跑起来）&lt;/strong&gt; 转向 &lt;strong&gt;Assurance（结果凭什么可信、行动凭什么受控、完成凭什么算数）&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;下面把这段时间在长程安全自动化、漏洞复现、二进制逆向和密码分析里反复撞见的失效原型做脱敏抽象，结合 2025–2026 年最具代表性的系统论文与实证研究，整理出五个核心判断。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>密码学 on As it was</title>
-    <link>https://galoishlee.github.io/categories/%E5%AF%86%E7%A0%81%E5%AD%A6/</link>
+    <link>https://blog.halois.cn/categories/%E5%AF%86%E7%A0%81%E5%AD%A6/</link>
     <description>Recent content in 密码学 on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,13 +10,13 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/categories/%E5%AF%86%E7%A0%81%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/categories/%E5%AF%86%E7%A0%81%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>午夜谈 Agent，科研里该把什么交给它？</title>
-      <link>https://galoishlee.github.io/midnight-agent-usage/</link>
+      <link>https://blog.halois.cn/midnight-agent-usage/</link>
       <pubDate>Sat, 10 Oct 2026 02:05:30 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/midnight-agent-usage/</guid>
-      <description>&lt;p&gt;有天午夜，有人问我怎么用 Agent。我想到的是科研里一个更难回答的问题。一段推导写得通，一个候选根能回代，或者评测分数涨了，这些结果让我们对原来的命题多知道了什么？我会因此改掉哪一步？&lt;/p&gt;&#xA;&lt;p&gt;我想用两个假设案例来回答。一个是审查一份关于受控 RSA 小根实例的报告，判断它是否值得跟进。另一个是设计一场评测，看 Agent 的得分变化能否归因于反思记忆。这里讨论的是研究设计与证据标准，两项案例都没有实际运行。&lt;/p&gt;</description>
+      <guid>https://blog.halois.cn/midnight-agent-usage/</guid>
+      <description>&lt;p&gt;有天半夜有人问我平时怎么用 Agent。聊到最后，绕不开一个很实际的问题。一段推导写通了，一个候选根回代对了，或者评测分涨了，这些结果到底让我对原命题多知道了什么？下一步又会因为哪条结果改掉原来的做法？&lt;/p&gt;&#xA;&lt;p&gt;拿两个常见的研究场景来说。一个是审查一份受控 RSA 小根实例的报告，判断值不值得继续跟。另一个是搭一套评测，看 Agent 涨分到底是不是反思记忆带来的。两个例子都是按研究设计和证据标准推演的，没有实际跑实验。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

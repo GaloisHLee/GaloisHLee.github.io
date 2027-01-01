@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Mpkc on As it was</title>
-    <link>https://galoishlee.github.io/tags/mpkc/</link>
+    <link>https://blog.halois.cn/tags/mpkc/</link>
     <description>Recent content in Mpkc on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,26 +10,26 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/mpkc/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/mpkc/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AboutXL</title>
-      <link>https://galoishlee.github.io/aboutxl/</link>
+      <link>https://blog.halois.cn/aboutxl/</link>
       <pubDate>Tue, 02 Dec 2025 16:33:26 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/aboutxl/</guid>
+      <guid>https://blog.halois.cn/aboutxl/</guid>
       <description></description>
     </item>
     <item>
       <title>HFE</title>
-      <link>https://galoishlee.github.io/hfe/</link>
+      <link>https://blog.halois.cn/hfe/</link>
       <pubDate>Mon, 17 Nov 2025 18:21:51 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/hfe/</guid>
+      <guid>https://blog.halois.cn/hfe/</guid>
       <description></description>
     </item>
     <item>
       <title>Way-To-MPKC From UOV</title>
-      <link>https://galoishlee.github.io/uov/</link>
+      <link>https://blog.halois.cn/uov/</link>
       <pubDate>Wed, 13 Nov 2024 19:39:56 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/uov/</guid>
+      <guid>https://blog.halois.cn/uov/</guid>
       <description></description>
     </item>
   </channel>

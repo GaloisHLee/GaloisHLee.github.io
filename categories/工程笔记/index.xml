@@ -2,28 +2,21 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>工程笔记 on As it was</title>
-    <link>http://localhost:63662/categories/%E5%B7%A5%E7%A8%8B%E7%AC%94%E8%AE%B0/</link>
+    <link>https://blog.halois.cn/categories/%E5%B7%A5%E7%A8%8B%E7%AC%94%E8%AE%B0/</link>
     <description>Recent content in 工程笔记 on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
     <managingEditor>maocred@gmail.com (Halois)</managingEditor>
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
-    <lastBuildDate>Sun, 22 Nov 2026 00:00:00 +0800</lastBuildDate>
-    <atom:link href="http://localhost:63662/categories/%E5%B7%A5%E7%A8%8B%E7%AC%94%E8%AE%B0/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <atom:link href="https://blog.halois.cn/categories/%E5%B7%A5%E7%A8%8B%E7%AC%94%E8%AE%B0/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>仓库一直在动，比赛却没有向前：金密杯临时 Agent 的五次现场维修</title>
-      <link>http://localhost:63662/fincry2-agent-completion/</link>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>http://localhost:63662/fincry2-agent-completion/</guid>
-      <description>&lt;p&gt;比赛报名到开赛前，负责开发的队友一直告诉我，比赛 Agent 可以由他那边独立完成，不会有问题。我因此没有及时把 Agent-Cry 的研究、完成契约和控制面设计完整摊开，也没有把它们变成赛前验收门槛。&lt;/p&gt;&#xA;&lt;p&gt;11 月 15 日凌晨四点，他突然告诉我，自己不能来参加线下比赛。另一位队友很早就说清楚了只能在线协助；现场现在没有第二个人。我在凌晨五点买了票，九点半上车，下午两点到达赛场，开始摸平台、抓接口、确认操作机。真正属于赛用 Agent 的第一笔 Git 提交，却要到当晚 21:36 才出现。&lt;/p&gt;&#xA;&lt;p&gt;第二天，金融密码杯开始，这套临时赶出的 Agent 以 v0.3 的名字进了现场。此后的三天里，仓库一直很热闹：代码还在写，Agent 还在自动提交，commit 一笔接一笔。可赛场里始终只有我一个人。操作机、网络、组委会协调、部署按钮和每一次故障后的取舍，都只能由我当场处理；另一位队友在远程帮我支撑两次增量包和专项任务。&lt;/p&gt;&#xA;&lt;p&gt;五次窗口里出现的问题并不一样：有的是部署时仍然亮着的红灯，有的是重启之后不断刷新的“本轮 0 题”，有的是三个主循环同时派题，有的是会话已经写下 goal completed，进程却还在后台跑。它们当时像五件互不相干的急事；赛后把运维 JSONL、Git 和现场审计按时间叠在一起，才看出它们都在追问同一个问题：&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;一个 Agent 究竟怎样才算完成了一次工作？&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;现在回看，我最大的遗憾，甚至愤怒，不只是临时系统出了几个 bug。现场人选如果更早说清，Agent-Cry 如果更早进入交接，开发如果在接口准备好后就启动，调试窗口之间如果真正围绕刚暴露的问题收口，后面的许多事情本不必发展到这样。可首轮窗口结束、问题和完整操作轨迹都已经交回开发侧以后，代码仍然增长得很快，赛场上最要命的几条闭环却没有跟着向前。下面这条时间线，记录的就是这段距离。&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>长程研究 Agent 的设计，从一次错判开始</title>
-      <link>http://localhost:63662/agentic-cry-harness-design/</link>
-      <pubDate>Fri, 06 Nov 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>http://localhost:63662/agentic-cry-harness-design/</guid>
-      <description>&lt;p&gt;三个研究项目都排到过队首，实际领到工作的是其中两个。Agentic-Cry 对开源协作框架 Cairn 的第 4 轮报告已经同时记下这两列，却用队首记录得出了公平的结论。下一轮重放派发过程，才找到了第三个项目一直在等的原因。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;&#xA;&lt;p&gt;研究 Agent 每天都会遇到这个错误的变体。进程重新上线，工作有没有接着做？模型保存了一份摘要，接手的人能不能找到原始结果？会话说任务完成，验收器依据哪条证据让它结束？这些问题各有一个能够回答它的系统组件。设计的难点在于让那些组件看到正确的量，还要在看不见时允许它们给出一个明确的答复。&lt;/p&gt;</description>
+      <title>当 Agent 能够执行之后：安全任务中的证据、授权与研究判断</title>
+      <link>https://blog.halois.cn/from-execution-to-assurance/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
+      <guid>https://blog.halois.cn/from-execution-to-assurance/</guid>
+      <description>&lt;p&gt;过去两年，安全领域关于“AI 到底能不能真的干活”的争论基本结束了。&lt;/p&gt;&#xA;&lt;p&gt;2025 年 8 月在 DEF CON 33 落幕的 &lt;a href=&#34;https://aicyberchallenge.com/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreffer &#34;&gt;DARPA AIxCC 决赛&lt;/a&gt;里，自主网络推理系统（CRS）在关键开源项目上拿下了 54/63（86%）的合成漏洞发现率与 43 个有效补丁（68%），还额外挖出了 18 个真实开源 0-day 并自动修补了其中 11 个，单个任务平均耗时 45 分钟、算力与 API 成本约 152 美元。同期，Google Project Zero 与 DeepMind 联合打造的 &lt;a href=&#34;https://googleprojectzero.blogspot.com/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreffer &#34;&gt;Big Sleep&lt;/a&gt; 提前拦截了在野利用的 SQLite 漏洞（CVE-2025-6965），随后在 FFmpeg、ImageMagick 等基础组件里批量交出 20 个真实漏洞。商业与研发侧同样在加速：自动化渗透平台 XBOW 靠可复现 PoC 冲上 HackerOne 美国季度声望榜首，OpenAI（从 Aardvark 演进至 Codex Security）与 Anthropic（Claude Code Security）也相继把自主安全审计接进了代码库与研发流。&lt;/p&gt;&#xA;&lt;p&gt;执行力已经跨过可用门槛。但把 Coding Agent 真正放进高对抗、长程、不可逆的安全研究与工程流水线之后，会很快撞上一堵更硬的墙：模型写得出脚本、调得动专业工具，依然可能把整场研究带进死胡同，或者在交付、权限和验收的接缝处静默翻车。安全 Agent 工程的重心正在从 &lt;strong&gt;Execution（能不能跑起来）&lt;/strong&gt; 转向 &lt;strong&gt;Assurance（结果凭什么可信、行动凭什么受控、完成凭什么算数）&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;下面把这段时间在长程安全自动化、漏洞复现、二进制逆向和密码分析里反复撞见的失效原型做脱敏抽象，结合 2025–2026 年最具代表性的系统论文与实证研究，整理出五个核心判断。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

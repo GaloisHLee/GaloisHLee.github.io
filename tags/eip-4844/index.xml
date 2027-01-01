@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Eip-4844 on As it was</title>
-    <link>https://galoishlee.github.io/tags/eip-4844/</link>
+    <link>https://blog.halois.cn/tags/eip-4844/</link>
     <description>Recent content in Eip-4844 on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,12 +10,12 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/eip-4844/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/eip-4844/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>KZG、BLS12-381 与 EIP-4844 Blob 工作流</title>
-      <link>https://galoishlee.github.io/kzg-bls12-381-eip-4844/</link>
+      <link>https://blog.halois.cn/kzg-bls12-381-eip-4844/</link>
       <pubDate>Tue, 16 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/kzg-bls12-381-eip-4844/</guid>
+      <guid>https://blog.halois.cn/kzg-bls12-381-eip-4844/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文给出 KZG 到 EIP-4844 的精确对象链：blob bytes、evaluation-form polynomial、commitment、versioned hash、blob proof、sidecar validation 与 &lt;code&gt;0x0a&lt;/code&gt; point-evaluation precompile。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;EIP-4844 没有把 blob 直接交给 EVM。consensus layer 传播 blob sidecars，execution payload 保存 commitment 的 versioned hash；KZG 将两者绑定，并提供点值验证接口。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; &lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;</description>
     </item>
   </channel>

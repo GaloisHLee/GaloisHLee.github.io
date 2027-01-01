@@ -2,66 +2,66 @@
     xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
     xmlns:xhtml="http://www.w3.org/1999/xhtml"
     ><url>
-            <loc>https://galoishlee.github.io/en/</loc><lastmod>2026-11-28T20:02:02&#43;08:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
+            <loc>https://blog.halois.cn/en/</loc><lastmod>2026-11-28T20:02:02&#43;08:00</lastmod><changefreq>weekly</changefreq><priority>0.6</priority><xhtml:link
                         rel="alternate"
                         hreflang="zh-cn"
-                        href="https://galoishlee.github.io/"
+                        href="https://blog.halois.cn/"
                         /><xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="https://galoishlee.github.io/en/"
+                    href="https://blog.halois.cn/en/"
                     /></url><url>
-            <loc>https://galoishlee.github.io/en/friends/</loc><lastmod>2026-11-28T20:02:02&#43;08:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
+            <loc>https://blog.halois.cn/en/friends/</loc><lastmod>2026-11-28T20:02:02&#43;08:00</lastmod><changefreq>weekly</changefreq><priority>0.6</priority><xhtml:link
                         rel="alternate"
                         hreflang="zh-cn"
-                        href="https://galoishlee.github.io/friends/"
+                        href="https://blog.halois.cn/friends/"
                         /><xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="https://galoishlee.github.io/en/friends/"
+                    href="https://blog.halois.cn/en/friends/"
                     /></url><url>
-            <loc>https://galoishlee.github.io/en/about/</loc><lastmod>2026-11-28T20:02:02&#43;08:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
+            <loc>https://blog.halois.cn/en/about/</loc><lastmod>2026-11-28T20:02:02&#43;08:00</lastmod><changefreq>weekly</changefreq><priority>0.6</priority><xhtml:link
                         rel="alternate"
                         hreflang="zh-cn"
-                        href="https://galoishlee.github.io/about/"
+                        href="https://blog.halois.cn/about/"
                         /><xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="https://galoishlee.github.io/en/about/"
+                    href="https://blog.halois.cn/en/about/"
                     /></url><url>
-            <loc>https://galoishlee.github.io/en/categories/</loc><lastmod>2026-11-28T20:02:02&#43;08:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
+            <loc>https://blog.halois.cn/en/categories/</loc><lastmod>2026-11-28T20:02:02&#43;08:00</lastmod><changefreq>weekly</changefreq><priority>0.6</priority><xhtml:link
                         rel="alternate"
                         hreflang="zh-cn"
-                        href="https://galoishlee.github.io/categories/"
+                        href="https://blog.halois.cn/categories/"
                         /><xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="https://galoishlee.github.io/en/categories/"
+                    href="https://blog.halois.cn/en/categories/"
                     /></url><url>
-            <loc>https://galoishlee.github.io/en/categories/documentation/</loc><lastmod>2026-11-28T20:02:02&#43;08:00</lastmod><changefreq>weekly</changefreq><priority>1</priority><xhtml:link
+            <loc>https://blog.halois.cn/en/categories/documentation/</loc><lastmod>2026-11-28T20:02:02&#43;08:00</lastmod><changefreq>weekly</changefreq><priority>0.6</priority><xhtml:link
                         rel="alternate"
                         hreflang="zh-cn"
-                        href="https://galoishlee.github.io/categories/documentation/"
+                        href="https://blog.halois.cn/categories/documentation/"
                         /><xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="https://galoishlee.github.io/en/categories/documentation/"
+                    href="https://blog.halois.cn/en/categories/documentation/"
                     /></url><url>
-            <loc>https://galoishlee.github.io/en/tags/</loc><changefreq>weekly</changefreq><priority>0.5</priority><xhtml:link
+            <loc>https://blog.halois.cn/en/tags/</loc><changefreq>weekly</changefreq><priority>0.5</priority><xhtml:link
                         rel="alternate"
                         hreflang="zh-cn"
-                        href="https://galoishlee.github.io/tags/"
+                        href="https://blog.halois.cn/tags/"
                         /><xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="https://galoishlee.github.io/en/tags/"
+                    href="https://blog.halois.cn/en/tags/"
                     /></url><url>
-            <loc>https://galoishlee.github.io/en/topics/</loc><changefreq>weekly</changefreq><priority>0.5</priority><xhtml:link
+            <loc>https://blog.halois.cn/en/topics/</loc><changefreq>weekly</changefreq><priority>0.5</priority><xhtml:link
                         rel="alternate"
                         hreflang="zh-cn"
-                        href="https://galoishlee.github.io/topics/"
+                        href="https://blog.halois.cn/topics/"
                         /><xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="https://galoishlee.github.io/en/topics/"
+                    href="https://blog.halois.cn/en/topics/"
                     /></url></urlset>

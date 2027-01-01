@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>LCG on As it was</title>
-    <link>https://galoishlee.github.io/tags/lcg/</link>
+    <link>https://blog.halois.cn/tags/lcg/</link>
     <description>Recent content in LCG on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,12 +10,12 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/lcg/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/lcg/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Fix Point</title>
-      <link>https://galoishlee.github.io/fix-point/</link>
+      <link>https://blog.halois.cn/fix-point/</link>
       <pubDate>Sat, 06 Apr 2024 20:43:19 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/fix-point/</guid>
+      <guid>https://blog.halois.cn/fix-point/</guid>
       <description></description>
     </item>
   </channel>

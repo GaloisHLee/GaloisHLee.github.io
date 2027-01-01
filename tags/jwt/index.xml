@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>JWT on As it was</title>
-    <link>https://galoishlee.github.io/tags/jwt/</link>
+    <link>https://blog.halois.cn/tags/jwt/</link>
     <description>Recent content in JWT on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,12 +10,12 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/jwt/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/jwt/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Jwt Note</title>
-      <link>https://galoishlee.github.io/jwt-note/</link>
+      <link>https://blog.halois.cn/jwt-note/</link>
       <pubDate>Thu, 04 Apr 2024 23:26:22 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/jwt-note/</guid>
+      <guid>https://blog.halois.cn/jwt-note/</guid>
       <description>&lt;p&gt;&lt;strong&gt;Jwt&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;json web token&lt;/p&gt;</description>
     </item>
   </channel>

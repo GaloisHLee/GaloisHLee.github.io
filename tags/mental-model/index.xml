@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Mental Model on As it was</title>
-    <link>https://galoishlee.github.io/tags/mental-model/</link>
+    <link>https://blog.halois.cn/tags/mental-model/</link>
     <description>Recent content in Mental Model on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,13 +10,13 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/mental-model/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/mental-model/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>当产出不再证明理解：Agent 时代的个人认知系统重构</title>
-      <link>https://galoishlee.github.io/cognition-first-agentic-learning/</link>
+      <link>https://blog.halois.cn/cognition-first-agentic-learning/</link>
       <pubDate>Tue, 18 Aug 2026 00:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/cognition-first-agentic-learning/</guid>
-      <description>&lt;p&gt;我过去很依赖一种笨重但可靠的学习方式：读论文，手推，写 Sage 或 Python，Debug，再把过程压成 Markdown、Notion 和 Blog。最后能运行的代码与能公开的文章，不只是成果，也是我用来判断“自己是否真的理解”的证据。&lt;/p&gt;&#xA;&lt;p&gt;Coding Agent 改变了这个判断。今天，一个结构完整的项目、一篇公式齐全的讲义、一组跑通的实验，都可以在我尚未形成相应 Mental Model 时出现。Artifact 仍然漂亮，理解却可能没有同步发生。&lt;/p&gt;&#xA;&lt;p&gt;这迫使我重写自己的学习系统：保留问题、预测、证据、纠错与判断，把搜索、实现、排版和实验吞吐交给 Agent；不再最大化产出数量，而是管理有限的认知算力，使机器生成的 Artifact 最终变成稳定、可迁移的 Mental Model。&lt;/p&gt;</description>
+      <guid>https://blog.halois.cn/cognition-first-agentic-learning/</guid>
+      <description>&lt;p&gt;我过去很依赖一种笨重但管用的学习方式。读完论文后手推一遍公式，用 Sage 或 Python 写个原型，顺着报错 Debug，最后把整个过程整理成 Markdown、Notion 笔记和一篇公开 Blog。能跑起来的代码和发出来的长文，既是成果，也是我判断自己有没有真正弄懂的依据。&lt;/p&gt;&#xA;&lt;p&gt;Coding Agent 打破了这种对应关系。现在，一个结构工整的代码仓库、一份公式齐全的长讲义，或者一组全绿的测试，都可以在我还没理顺核心逻辑之前就生成出来。成品很漂亮，理解却可能停在表面。&lt;/p&gt;&#xA;&lt;p&gt;把搜索、写代码和跑批量实验交给 Agent 之后，我花了一段时间重新拆解旧流程：哪些环节真的逼出了理解，哪些只是打包在一起的体力活，以及在产出变便宜以后，该怎么守住判断力。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Low-Degree-Testing on As it was</title>
-    <link>https://galoishlee.github.io/tags/low-degree-testing/</link>
+    <link>https://blog.halois.cn/tags/low-degree-testing/</link>
     <description>Recent content in Low-Degree-Testing on As it was</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -10,12 +10,12 @@
     <webMaster>maocred@gmail.com (Halois)</webMaster>
     <copyright>This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.</copyright>
     <lastBuildDate>Sat, 28 Nov 2026 20:02:02 +0800</lastBuildDate>
-    <atom:link href="https://galoishlee.github.io/tags/low-degree-testing/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.halois.cn/tags/low-degree-testing/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>STARK：AIR、低度测试与透明性</title>
-      <link>https://galoishlee.github.io/stark-air-fri/</link>
+      <link>https://blog.halois.cn/stark-air-fri/</link>
       <pubDate>Sun, 07 Dec 2025 08:00:00 +0800</pubDate><author>maocred@gmail.com (Halois)</author>
-      <guid>https://galoishlee.github.io/stark-air-fri/</guid>
+      <guid>https://blog.halois.cn/stark-air-fri/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Scope. 本文沿用上一篇算术化文章中的四行 Fibonacci trace，追踪它从 AIR 约束进入 composition oracle，再落到第一轮 FRI 查询。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;STARK 的证明对象是一张 execution trace。AIR 把 trace 的合法性写成多项式约束，composition polynomial 将多条约束合成一个受度数界约束的对象，FRI 再检查 prover 承诺的评值 oracle 是否接近相应的低度多项式。三部分通过承诺和 transcript 顺序连接：&lt;/p&gt;&#xA;\[&#xA;\text{trace} \longrightarrow \text{AIR constraints} \longrightarrow \text{composition polynomial} \longrightarrow \text{FRI low-degree test}.&#xA;\]</description>
     </item>
   </channel>
